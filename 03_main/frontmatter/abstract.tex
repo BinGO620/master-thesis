@@ -6,26 +6,41 @@
 %   「关键词」小四号黑体，关键词 3-5 个，分号隔开。
 %   ABSTRACT 标题三号 Times New Roman 加粗；「Key Words」小四加粗。
 %
-% 写作要求（官方模板原话）：中文摘要约 300 字左右，限一页，内容应包括研究目的、
-% 研究方法、成果和结论，突出创新点，语言精炼。中英文关键词须一一对应。
+% 写作要求（官方模板原话）：中文摘要约 300 字左右，**限一页**，内容应包括研究
+% 目的、研究方法、成果和结论，突出创新点，语言精炼。中英文关键词须一一对应。
 %
-% ⚠ 现在的正文是占位。三个研究内容定稿后重写这一页。
+% 2026-11-28 成文。两条格式约束：
+%   ① 本页顶部必须 \clearpage。缺了它，摘要会紧接在「授权声明」页的签名栏
+%      之后开始，实测已经出现（摘要正文被挤到两页、且与声明同页）。
+%   ② 正文控制在约 380 字，1.5 倍行距下恰好占一页。详细内容由各章承担。
 
+\clearpage
 \begin{center}
 {\heiti\zihao{3} 摘\quad 要}
 \end{center}
 
 \vspace{1\baselineskip}
 
-% TODO(内容): 研究目的 → 方法 → 成果 → 结论，约 300 字。
-% 不要写成摘要模板填空题，要说清这一篇到底解决了哪三个问题。
+本文研究动态场景下基于三维高斯泼溅的同时定位与地图构建。动态内容让这套表示在
+三个时刻失效，即地图成形之前的输入、成形之后的形态、被复用时的接受方式。本文
+把「哪些内容值得信」拆成三个可检验的命题。
 
-本文围绕动态场景下基于三维高斯泼溅的同时定位与地图构建展开研究。针对现有方法
-在动态干扰下位姿漂移严重的问题，本文从三个相互独立又彼此支撑的角度开展工作。
-第一部分……第二部分……第三部分……
+观测层以光学流与刚体流的不一致构造逐像素静态置信度，经稳健归一化与有下界的
+柯西降权进入跟踪与候选确认。权重只降不升、最多衰减十倍、永不移除，因此不会出现掩码出错
+连真实结构一并抹掉的风险。人群序列的轨迹误差从 86.5 与 147.5 厘米降到 2.3 与 2.2 厘米。
+
+地图层把运行后的地图当作独立对象。基元字节三成是渲染器不读的记账字段；
+三个免训练压缩工作点覆盖 6 到 15 倍，中间点 8.77 倍只掉 0.06 分贝；被抹除的
+动态内容值 17.9 到 22.2 分贝，离线修复以 21 格全部过门装回。
+
+状态层定义生命周期一致性契约，要求参数、账本与优化器统计量的基数
+全程一致，载入被当作参数变异的一种。缺陷定位到一行，修复后两对场景共六条
+接管运行全部跑满，守卫零触发。
+
+三层合起来说明，动态场景的高斯地图可以被系统地信任，前提是拆开检验。
 
 \vspace{1\baselineskip}
-\keywords{动态 SLAM；三维高斯泼溅；视觉里程计；地图压缩；关键词五}
+\keywords{动态同步定位与建图；三维高斯泼溅；可靠性加权；地图压缩；生命周期一致性}
 
 \newpage
 
@@ -36,7 +51,35 @@
 \vspace{1\baselineskip}
 
 This thesis studies simultaneous localization and mapping with 3D Gaussian
-splatting in dynamic scenes. \ldots
+splatting in dynamic scenes. Dynamic content makes this representation fail at
+three moments: the input from which the map is formed, the form the map takes
+after the run, and the way it is accepted when reused. We split the question of
+what should be trusted into three propositions that can be tested separately.
+
+The observation layer builds a per-pixel static confidence from the
+disagreement between observed optical flow and the flow a rigid scene would
+produce, and feeds it through robust normalisation and a floored Cauchy
+down-weight into tracking and candidate confirmation. The weight only
+decreases, attenuates by at most a factor of ten, and never removes an
+observation. On the crowd sequences the trajectory error falls from 86.5 and
+147.5\,cm to 2.3 and 2.2\,cm.
+
+The map layer treats the resulting map as an object in its own right. Three
+tenths of the primitive bytes are bookkeeping fields the rasteriser never
+reads; three compression operating points that need no retraining span 6 to 15
+times, with the middle point at 8.77 times losing 0.06\,dB; the dynamic content
+removed by the anti-dynamic paradigm is worth 17.9 to 22.2\,dB on a frozen map,
+and offline repair puts it back with all 21 cells passing their gates.
+
+The state layer defines a lifecycle state consistency contract that keeps the
+parameter tensors, the ledger and the optimiser statistics equal in
+cardinality, and it treats loading as one kind of parameter mutation. The defect
+reduces to a single line; after the repair, six takeover runs over two
+cross-session pairs complete their full sessions with zero guard triggers.
+
+Together the three layers show that a Gaussian map of a dynamic scene can be
+trusted systematically, provided that trust is split into parts that can be
+checked separately.
 
 \vspace{1\baselineskip}
-\keywordsen{Dynamic SLAM; 3D Gaussian Splatting; Visual odometry; Map compression; Keyword five}
+\keywordsen{Dynamic SLAM; 3D Gaussian splatting; reliability weighting; map compression; lifecycle consistency}
