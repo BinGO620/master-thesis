@@ -187,8 +187,28 @@ RoDyn-SLAM~\cite{rodynslam} & implicit & 8.47$\pm$0.31 & 11.90$\pm$0.21 & 5.60$\
 本方法的三个工作点不做任何重训练：近无损点 5.96 倍、全图只掉 0.01 分贝；中间点
 8.77 倍、掉 0.06 分贝，落在质量与码率的最优带；激进点 15.11 倍、全图掉 0.64 分贝，
 静态区掉约 2.7 分贝，held-out 序列上外推最差（负 1.77 分贝），如实报告。
+
+图~
+ef{fig:ch4-rd} 把这些数字摊开成曲线，两个面板的差异值得单独说。全图 PSNR
+在越过约 6 字节每基元之后基本进入平台，说明就该指标而言还有压缩余量。静态区
+PSNR 不是这样，它在约 10 到 12 字节处见顶，之后对若干序列转为下降。这条差异
+解释了为什么上文那个激进点在全图上只掉 0.64 分贝，在静态区却掉了 2.7 分贝。
+代价是不均匀的，它集中在静态区，而静态区恰好是反动态范式最想保住的部分。
 % 来源：tab_rd（scripts/gs_compress/paper2_codec_tables.py 生成；D2-025 L1/L2/L3 +
 % post-hoc generic + learned baselines 批次）。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/ch4_rd_curves.pdf}
+\caption{七条 Bonn 序列上的率失真曲线（三种子均值，横轴为压缩率，纵轴为渲染
+质量；子图 (a) 为全图 PSNR，子图 (b) 为静态区 PSNR；实线为基线臂，虚线为最终
+臂）。两个面板
+的形状不一致，这正是本条读数最值得注意的地方。子图 (a) 的曲线在低压缩率端上升很快，
+越过约 6 字节每基元之后进入平台，再压也不太掉。子图 (b) 的曲线在约 10 到 12 字节
+每基元处见顶，此后对若干序列转为下降。两图合起来说明激进压缩的代价首先落在
+静态区，而静态区恰恰是反动态范式最想保住的部分。}
+\label{fig:ch4-rd}
+\end{figure}
 
 \begin{table}[htbp]
 \centering
@@ -229,11 +249,21 @@ RoDyn-SLAM~\cite{rodynslam} & implicit & 8.47$\pm$0.31 & 11.90$\pm$0.21 & 5.60$\
 
 \subsection{反动态代价}
 
-表~\ref{tab:study2-dyncost} 测量反动态政策的代价，做法是把被抹掉的动态内容原样插回冻结
+表~\ref{tab:study2-dyncost} 与图~\ref{fig:ch4-dyncost} 测量反动态政策的代价，做法是把被抹掉的动态内容原样插回冻结
 地图，量的是天花板，不是任何在线系统的达成值。五条序列的动态区增益 17.9 到 22.2
 分贝，同区深度误差比 0.16 到 0.27，全图增益 5.4 到 12.0 分贝；静态区没有一条受损，
 变化全部为正。代价与拥挤度正相关，人群序列最高，跨序列在 6\% 到 29\% 之间，中位
 22\%。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/ch4_dyn_cost.pdf}
+\caption{反动态代价的逐序列读数（动态区 PSNR 增益，分贝）。三条人群序列最高，
+落在 21.0 到 22.2 分贝；person\_tracking 为 19.5；balloon2 最低，17.9。条形按
+拥挤度排序，读者可以直接看出代价与人群中动态内容占比的关系：人越多，抹掉的东西
+越值钱。这个排序不是判据，只是呈现方式。}
+\label{fig:ch4-dyncost}
+\end{figure}
 
 \begin{table}[htbp]
 \centering
