@@ -40,6 +40,13 @@
 
 \begin{document}
 
+% 首行缩进 2 字符（学校模板要求）。必须写在 \begin{document} 之后：
+% ujnthsis.sty 里虽然设了 \setlength{\parindent}{2em}，但 caption/ctex 等宏包
+% 在导言区结束时会把 \parindent 重置回 0，实测 \the\parindent = 0.0pt，
+% 导致全书正文段落顶格、读起来连成一片（2026-11-28 用最小样例定位）。
+% 放在这里之后不再有东西覆盖它。
+\setlength{\parindent}{2em}
+
 % ---------------------------------------------------------------- 前置部分
 \frontmatterpagenumbering
 \input{frontmatter/cover}

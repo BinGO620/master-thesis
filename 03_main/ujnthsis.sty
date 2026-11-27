@@ -63,6 +63,8 @@
 \RequirePackage{caption}
 \RequirePackage{graphicx}
 \RequirePackage{booktabs}
+\RequirePackage{array}      % 表格列格式 >{\raggedright\arraybackslash}
+\RequirePackage{tabularx}   % 第 5 章契约状态表按版心定宽
 \RequirePackage{amsmath,amssymb}
 \RequirePackage{setspace}
 
@@ -114,8 +116,12 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[CE]{\songti\zihao{5}济南大学硕士学位论文}
-\fancyhead[CO]{\songti\zihao{5}\ujnthesistitle}
+% 原文（本文件上方 111 行）：「奇数页页眉为『济南大学硕士学位论文』，
+% 偶数页页眉为论文题目」。fancyhdr 的 O/E 指物理页的奇偶，与要求一致：
+% 奇数页（O）放固定校名，偶数页（E）放题目。2026-11-28 修正——此前 CE/CO
+% 写反了（奇数页显示题目、偶数页显示校名），与模板要求相反。
+\fancyhead[CO]{\songti\zihao{5}济南大学硕士学位论文}
+\fancyhead[CE]{\songti\zihao{5}\ujnthesistitle}
 \fancyfoot[C]{\zihao{5}\thepage}
 \renewcommand{\headrulewidth}{0pt}          % 用下面自绘的双线代替默认单线
 \renewcommand{\footrulewidth}{0pt}
