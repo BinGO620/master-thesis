@@ -1,0 +1,238 @@
+% 全部条目的核实 provenance 统一登记于 paper3/results/evidence/literature_verification_lessons.md
+% （§3 事件指针 + §4 本会话核实补记 2026-11-15）；新增条目须先过该文件 §2 流程。
+@article{kerbl3dgs,
+  author = {Kerbl, Bernhard and Kopanas, Georgios and Leimk{\"u}hler, Thomas and Drettakis, George},
+  title = {{3D Gaussian Splatting for Real-Time Radiance Field Rendering}},
+  journal = {ACM Transactions on Graphics},
+  volume = {42}, number = {4}, pages = {1--14}, year = {2023},
+  doi = {10.1145/3592433}
+}
+@inproceedings{monogs,
+  author = {Matsuki, Hidenobu and Murai, Riku and Kelly, Paul H. J. and Davison, Andrew J.},
+  title = {{Gaussian Splatting SLAM}},
+  booktitle = {{CVPR}}, year = {2024}, pages = {18039--18048},
+  doi = {10.1109/CVPR52733.2024.01708},
+  note = {arXiv:2312.06741}
+}
+@inproceedings{kilogs,
+  author = {Yu, Sicheng and Shen, Dongxu and Zhao, Beizhen and Ding, Guanzhi and Wang, Hao},
+  title = {{Robust and Efficient Monocular 3D Gaussian SLAM for Kilometer-Scale Outdoor Scenes}},
+  booktitle = {{ECCV}}, year = {2026}, pages = {164--182},
+  doi = {10.1007/978-3-032-37467-7_10},
+  note = {arXiv:2606.30436}
+}
+@inproceedings{chainslam,
+  author = {Li, Zhiheng and Liu, Xinhao and Zhang, Juexiao and Liang, Yongqing and Feng, Chen},
+  title = {{Chain-SLAM: Globally Consistent Backend for Multi-Session LiDAR SLAM via Chained Loop Closure}},
+  booktitle = {{IROS}}, year = {2026}, pages = {13881--13888},
+  doi = {10.1109/IROS61738.2026.11776546},
+  note = {arXiv:2609.12221}
+}
+% 核实（2026-11-25）：题名/作者逐字取 arXiv 2107.07712 权威字段；venue+页码+DOI 取
+% Seoul National University Elsevier Pure 出版页（ICRA 2022, pp. 7995--8002,
+% DOI 10.1109/ICRA46639.2022.9811916）；摘要逐字确认含 "change detection" 与
+% "change management"（本条目在 §2 Multi-session alignment 的引证依据）。
+@inproceedings{ltmapper,
+  author = {Kim, Giseop and Kim, Ayoung},
+  title = {{LT-mapper: A Modular Framework for LiDAR-based Lifelong Mapping}},
+  booktitle = {{ICRA}}, pages = {7995--8002}, year = {2022},
+  doi = {10.1109/ICRA46639.2022.9811916},
+  note = {arXiv:2107.07712}
+}
+@inproceedings{magicslam,
+  author = {Yugay, Vladimir and Gevers, Theo and Oswald, Martin R.},
+  title = {{MAGiC-SLAM: Multi-Agent Gaussian Globally Consistent SLAM}},
+  booktitle = {{CVPR}}, year = {2025}, pages = {6741--6750},
+  note = {arXiv:2411.16785}
+}
+@inproceedings{ominimag,
+  author = {Ding, Leqian and Li, Caibo and Guo, Yu and Wang, Fei},
+  title = {{OminiMAG-SLAM: Unified Online Dual Graph Optimization for Multi-Agent Gaussian SLAM}},
+  booktitle = {{CVPR Findings}}, year = {2026}, pages = {1431--1440},
+  doi = {10.1109/CVPRF71909.2026.00142}
+}
+
+% 2026-11-15 补充（P3-D2-069 ②）：核实来源 = paper3/results/evidence/lit_verify_pending_three_2026-11-14.md
+% （DynGS-SLAM：Springer 出版页逐字）+ arXiv 元数据当日抓取（tadgs/lidargsslam）。
+% 注：VAD-GS（arXiv 2510.09364, CVPR 2026）与 TAD-GS 的 VAD 组件为不同工作，本稿不引 VAD-GS。
+% 2026-11-17 复核（参考文献排查）：四条 2026 venue 均经 ECCV/IROS 官方 virtual poster 页确认；
+% LiDAR-GS-SLAM 官方 ECCV 题名带副标题 "via Geometry-Aware Covariance Coupling"
+% （ECCV virtual poster 3180 / LAIR publication 页 / 官方 GitHub），按 lessons §2
+% 「出版页优先于 arXiv 短版题名」更正；作者名沿用 arXiv 权威字段写法。
+@article{dyngsslam,
+  author = {Dai, Jiahui and Zhang, Hao and Zheng, Zhi and Zhang, Chengbao and Xiao, Hanguang and Xin, Hongguo},
+  title = {{DynGS-SLAM: Dynamic-Aware Gaussian Splatting for Robust Dense SLAM}},
+  journal = {Machine Vision and Applications},
+  volume = {37}, number = {5}, year = {2026},
+  doi = {10.1007/s00138-026-01887-w}
+}
+@inproceedings{tadgs,
+  author = {Sandu, Vikram and Pathak, Mayurdeep and Soundararajan, Rajiv},
+  title = {{Temporally Aware Densification for Dynamic 3D Gaussian Splatting}},
+  booktitle = {{ECCV}}, year = {2026}, pages = {58--75},
+  doi = {10.1007/978-3-032-37467-7_4},
+  note = {arXiv:2606.23212}
+}
+@inproceedings{lidargsslam,
+  author = {Tak, Seungjun and Jeon, Yewon and Hwang, Jaeik and Hwang, SukMin and Ha, Seongbo and Yu, Hyeonwoo},
+  title = {{Real-Time LiDAR Gaussian Splatting SLAM via Geometry-Aware Covariance Coupling}},
+  booktitle = {{ECCV}}, year = {2026}, pages = {620--637},
+  doi = {10.1007/978-3-032-37595-7_34},
+  note = {arXiv:2607.04127}
+}
+
+% 2026-11-15 扩引批次一（用户反馈"参考文献太少"；目标 = TVC 已发表样本 ~43 条量级的第一步）。
+% 核实流程 = literature_verification_lessons.md §2；本批 10 条全部 arXiv 权威字段当日抓取
+% （题名/作者逐字），venue 级：NeRF=ECCV 2020 / ORB-SLAM3=T-RO 2021 / GS-SLAM・SplaTAM=CVPR 2024 /
+% Point-SLAM=ICCV 2023 / WildGS-SLAM=CVPR 2025（CVPR virtual 页）/ ReFusion=IROS 2019 为公认 venue；
+% CVPR 页码来源 = Springer 章节/期刊参考文献页（二手出版方宿主，双源一致才入）。
+% StopThePop / Gaussian-SLAM(Yugay) / RobustSplat 的 venue 未核实 → 按纪律以 arXiv preprint 记，不入 venue。
+% 记忆中的 4 个 arXiv 号（Point-SLAM/Splat-SLAM/WildGS-SLAM/RobustSplat）经查证全部有误被拦下，零误入。
+@inproceedings{nerf,
+  author = {Mildenhall, Ben and Srinivasan, Pratul P. and Tancik, Matthew and Barron, Jonathan T. and Ramamoorthi, Ravi and Ng, Ren},
+  title = {{NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis}},
+  booktitle = {{ECCV}}, year = {2020},
+  note = {arXiv:2003.08934}
+}
+@article{orbslam3,
+  author = {Campos, Carlos and Elvira, Richard and G{\'o}mez Rodr{\'i}guez, Juan J. and Montiel, Jos{\'e} M. M. and Tard{\'o}s, Juan D.},
+  title = {{ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual-Inertial and Multi-Map SLAM}},
+  journal = {IEEE Transactions on Robotics}, volume = {37}, number = {6},
+  pages = {1874--1890}, year = {2021},
+  doi = {10.1109/TRO.2021.3075644},
+  note = {arXiv:2007.11898}
+}
+@inproceedings{gsslam,
+  author = {Yan, Chi and Qu, Delin and Xu, Dan and Zhao, Bin and Wang, Zhigang and Wang, Dong and Li, Xuelong},
+  title = {{GS-SLAM: Dense Visual SLAM with 3D Gaussian Splatting}},
+  booktitle = {{CVPR}}, year = {2024}, pages = {19595--19604},
+  doi = {10.1109/CVPR52733.2024.01853},
+  note = {arXiv:2311.11700}
+}
+@inproceedings{splatam,
+  author = {Keetha, Nikhil and Karhade, Jay and Jatavallabhula, Krishna Murthy and Yang, Gengshan and Scherer, Sebastian and Ramanan, Deva and Luiten, Jonathon},
+  title = {{SplaTAM: Splat, Track \& Map 3D Gaussians for Dense RGB-D SLAM}},
+  booktitle = {{CVPR}}, year = {2024}, pages = {21357--21366},
+  doi = {10.1109/CVPR52733.2024.02018},
+  note = {arXiv:2312.02126}
+}
+@inproceedings{pointslam,
+  author = {Sandstr{\"o}m, Erik and Li, Yue and Van Gool, Luc and Oswald, Martin R.},
+  title = {{Point-SLAM: Dense Neural Point Cloud-based SLAM}},
+  booktitle = {{ICCV}}, year = {2023}, pages = {18387--18398},
+  doi = {10.1109/ICCV51070.2023.01690},
+  note = {arXiv:2304.04278}
+}
+@article{gaussianslam,
+  author = {Yugay, Vladimir and Li, Yue and Gevers, Theo and Oswald, Martin R.},
+  title = {{Gaussian-SLAM: Photo-realistic Dense SLAM with Gaussian Splatting}},
+  journal = {arXiv preprint}, year = {2023},
+  note = {{arXiv:2312.10070}}
+}
+@inproceedings{wildgsslam,
+  author = {Zheng, Jianhao and Zhu, Zihan and Bieri, Valentin and Pollefeys, Marc and Peng, Songyou and Armeni, Iro},
+  title = {{WildGS-SLAM: Monocular Gaussian Splatting SLAM in Dynamic Environments}},
+  booktitle = {{CVPR}}, year = {2025}, pages = {11461--11471},
+  doi = {10.1109/CVPR52734.2025.01070},
+  note = {arXiv:2504.03886}
+}
+@article{stopthepop,
+  author = {Radl, Lukas and Steiner, Michael and Parger, Mathias and Weinrauch, Alexander and Kerbl, Bernhard and Steinberger, Markus},
+  title = {{StopThePop: Sorted Gaussian Splatting for View-Consistent Real-Time Rendering}},
+  journal = {ACM Transactions on Graphics},
+  volume = {43}, number = {4}, pages = {1--17}, year = {2024},
+  doi = {10.1145/3658187},
+  note = {{SIGGRAPH} 2024; arXiv:2402.00525}
+}
+@inproceedings{robustsplat,
+  author = {Fu, Chuanyu and Zhang, Yuqi and Yao, Kunbin and Chen, Guanying and Xiong, Yuan and Huang, Chuan and Cui, Shuguang and Cao, Xiaochun},
+  title = {{RobustSplat: Decoupling Densification and Dynamics for Transient-Free 3DGS}},
+  booktitle = {{ICCV}}, year = {2025}, pages = {27126--27136},
+  doi = {10.1109/ICCV51701.2025.02518},
+  note = {arXiv:2506.02751}
+}
+@inproceedings{refusion,
+  author = {Palazzolo, Emanuele and Behley, Jens and Lottes, Philipp and Gigu{\`e}re, Philippe and Stachniss, Cyrill},
+  title = {{ReFusion: 3D Reconstruction in Dynamic Environments for RGB-D Cameras Exploiting Residuals}},
+  booktitle = {{IROS}}, year = {2019}, pages = {7855--7862},
+  doi = {10.1109/IROS40897.2019.8967590},
+  note = {arXiv:1905.02082}
+}
+
+% 2026-11-15 方式 A（用户拍板甲）：引用已录用的 paper1（TVC 单盲合规）。
+% 作者列表来自 MMM2027 camera-ready（用户提供 PDF，已存 papers/MMM2027_RoGS-SLAM_camera_ready.pdf）：
+% Bin Chen, Jie Su, Jing Zhang；录用 = 2026-10-20 邮件确认（大论文仓 annote）。
+@inproceedings{rogsslam,
+  author = {Chen, Bin and Su, Jie and Zhang, Jing},
+  title = {{RoGS-SLAM: Robust Gaussian Splatting SLAM in Dynamic Environments via Reliability-Guided Weighting}},
+  booktitle = {{MMM}}, year = {2027},
+  note = {To appear}
+}
+
+% 2026-11-15 扩引批次二（核实同 lessons §2 流程）：
+% SGS-SLAM/CG-SLAM = arXiv 权威字段当日抓取（venue = ECCV 2024 公认）；
+% DynaSLAM/Co-SLAM/Umeyama/evo 的条目字段 = paper1（MMM2027 camera-ready）已发表参考文献表逐字；
+% CVMJ 综述 = DOI 10.1007/s41095-024-0436-y 解析 + 作者列表 arXiv 2403.11134 逐字。
+@inproceedings{sgs-slam,
+  author = {Li, Mingrui and Liu, Shuhong and Zhou, Heng and Zhu, Guohao and Cheng, Na and Deng, Tianchen and Wang, Hongyu},
+  title = {{SGS-SLAM: Semantic Gaussian Splatting For Neural Dense SLAM}},
+  booktitle = {{ECCV}}, year = {2024}, pages = {163--179},
+  doi = {10.1007/978-3-031-72751-1_10},
+  note = {arXiv:2402.03246}
+}
+@inproceedings{cgslam,
+  author = {Hu, Jiarui and Chen, Xianhao and Feng, Boyin and Li, Guanglin and Yang, Liangjing and Bao, Hujun and Zhang, Guofeng and Cui, Zhaopeng},
+  title = {{CG-SLAM: Efficient Dense RGB-D SLAM in a Consistent Uncertainty-aware 3D Gaussian Field}},
+  booktitle = {{ECCV}}, year = {2024}, pages = {93--112},
+  doi = {10.1007/978-3-031-72698-9_6},
+  note = {arXiv:2403.16095}
+}
+@article{dynaslam,
+  author = {Bescos, Berta and F{\'a}cil, Jos{\'e} M. and Civera, Javier and Neira, Jos{\'e}},
+  title = {{DynaSLAM: Tracking, Mapping and Inpainting in Dynamic Scenes}},
+  journal = {IEEE Robotics and Automation Letters}, volume = {3}, number = {4},
+  pages = {4076--4083}, year = {2018},
+  note = {arXiv:1806.05620}
+}
+@inproceedings{coslam,
+  author = {Wang, Hengyi and Wang, Jingwen and Agapito, Lourdes},
+  title = {{Co-SLAM: Joint Coordinate and Sparse Parametric Encodings for Neural Real-Time SLAM}},
+  booktitle = {{CVPR}}, year = {2023}, pages = {13293--13302},
+  note = {arXiv:2304.14377}
+}
+@article{gsurvey,
+  author = {Wu, Tong and Yuan, Yu-Jie and Zhang, Ling-Xiao and Yang, Jie and Cao, Yan-Pei and Yan, Ling-Qi and Gao, Lin},
+  title = {{Recent Advances in 3D Gaussian Splatting}},
+  journal = {Computational Visual Media},
+  volume = {10}, number = {4}, pages = {613--642}, year = {2024},
+  doi = {10.1007/s41095-024-0436-y}
+}
+@article{umeyama,
+  author = {Umeyama, Shinji},
+  title = {{Least-Squares Estimation of Transformation Parameters Between Two Point Patterns}},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume = {13}, number = {4}, pages = {376--380}, year = {1991}
+}
+@misc{evo,
+  author = {Grupp, Michael},
+  title = {{evo: Python Package for the Evaluation of Odometry and SLAM}},
+  howpublished = {\url{https://github.com/MichaelGrupp/evo}},
+  year = {2017}
+}
+% 2026-11-18 新增（关卡② G2 重大-3 整改：Mask R-CNN 具名披露须有引文）。
+% 核实：maskrcnn = ICCV 2017 原文（He et al., Mask R-CNN, pp. 2961--2969，
+% arXiv:1703.06870，CVF Open Access 官方 bibtex 字段）；torchvision = 官方仓库
+% README 与 PyPI（0.16.0+cu118，本仓环境实测）。语义 = 前端实现来源，不作贡献主张。
+@inproceedings{maskrcnn,
+  author = {He, Kaiming and Gkioxari, Georgia and Doll{\'a}r, Piotr and Girshick, Ross},
+  title = {{Mask R-CNN}},
+  booktitle = {{ICCV}}, year = {2017}, pages = {2961--2969},
+  note = {arXiv:1703.06870}
+}
+@misc{torchvision,
+  author = {{TorchVision maintainers}},
+  title = {{TorchVision: PyTorch Computer Vision Library}},
+  howpublished = {\url{https://github.com/pytorch/vision}},
+  year = {2024},
+  note = {version 0.16.0+cu118 used in this work}
+}
