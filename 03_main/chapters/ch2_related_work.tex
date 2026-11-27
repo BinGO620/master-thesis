@@ -94,7 +94,7 @@ SLAM~\cite{lidargsslam} 用几何感知的协方差耦合处理稀疏点云的�
 表示从被动产物变成了可优化的变量。
 
 新的问题随之而来。渲染误差对像素级扰动高度敏感，动态物体造成的光度残差若不处理，
-会同时污染位姿和地图。DG-SLAM~\cite{dgslam} 把高斯表示引入动态环境，在剔除动态
+会同时污染位姿和地图。DG-SLAM~\cite{dgslam} 把高斯表示引入动态场景，在剔除动态
 区域的同时保留完整地图。WildGS-SLAM~\cite{wildgsslam} 为像素引入不确定性，让
 残差大的区域自动降权，把「信多少」交给数据本身。BDGS-SLAM~\cite{BDGSS} 从概率
 框架的角度处理同一件事。本文作者此前的工作 RoGS-SLAM~\cite{RoGSSLAM} 沿同一条
