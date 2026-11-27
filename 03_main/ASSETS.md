@@ -83,16 +83,52 @@ sha256 是 `a11532f2d976`，但磁盘（及 HEAD）上的
 
 详细口径与读法见 `02_resources/assets_numbers/README.md`。
 
-## 二、待建部分（第 3、4 章）
+## 二、第 3、4 章资产（2026-11-28 建立）
 
-| 章 | 权威源 | 状态 |
+### 2.1 第 3 章图（2 张）
+
+| 图 | 源 | 生成方式 |
 |---|---|---|
-| 第 3 章 | `/data/RoGS-SLAM`（MMM 2027 录用） | 图/表索引**未建** |
-| 第 4 章 | `/data/RoGS-Map/papers/paper2/`（CVM 2027 在投） | 图/表索引**未建** |
+| 图 3.1 可靠性信号通路 | MMM2027 camera-ready PDF 第 5 页，Fig. 2 区域 | 从 PDF 裁切渲染为 220dpi PDF（`figures/ch3_reliability_signal.pdf`） |
+| 图 3.2 各配置的最终地图 | 同上，第 6 页 Fig. 3 区域 | 从 PDF 裁切渲染为 300dpi PDF（`figures/ch3_map_appearance.pdf`） |
 
-第 4 章现有表 4.1~4.4 是手写嵌在 `chapters/ch4_study2.tex` 里的（数字来自
-`RoGS-Map/papers/paper2/tables/*.tex` 的程序化提取）。按本索引纪律，后续应把
-生成器与源工件登记进来——**待办**。
+**说明**：论文一的图是 TikZ 矢量绘图，源仓 `RoGS-SLAM/` 内没有独立图文件，
+`01_small_papers/MMM2027/paper_rev1_camera_ready/body.tex` 里是绘图代码。
+因此采用「从 camera-ready PDF 高分辨率裁切」的方式取图，不是从数据重绘。
+两张图都不是数据图（一张是通路示意，一张是渲染对比），裁切不影响数字可追溯性。
+**若要矢量源，需从 `body.tex` 的 TikZ 代码重新编译**——待办。
+
+### 2.2 第 4 章图（2 张）
+
+| 图 | 源（`RoGS-Map/papers/paper2/figs/`） | 生成器 |
+|---|---|---|
+| 图 4.1 率失真曲线 | `fig_rd_curves.pdf` | `scripts/gs_compress/paper2_codec_tables.py` |
+| 图 4.2 反动态代价逐序列 | `fig8_dyn_cost.pdf` | 同上（源 `dyn_cost_5seq_2026-10-05.json`） |
+
+### 2.3 第 3、4 章表（7 张）
+
+| 章 | 表 | 源 |
+|---|---|---|
+| 3 | 表 3.1 四场景轨迹精度 | `RoGS-SLAM/results/evidence/table1_18seq_ate.csv` + MMM2027 camera-ready Table 1 |
+| 3 | 表 3.2 因子消融 | `wpa_factorial_verdict.md`（120 run） |
+| 3 | 表 3.3 线索拆解 | `p7_cuesplit_verdict.md`（48 run） |
+| 4 | 表 4.1 公共序列基线 | `RoGS-Map/papers/paper2/tables/*.tex`（程序化提取，239 处逐格核验） |
+| 4 | 表 4.2 压缩率与质量 | 同上（`tab_rd`） |
+| 4 | 表 4.3 反动态代价 | 同上（`tab_dyncost_seq`） |
+| 4 | 表 4.4 在线/离线放置对照 | 同上（`tab_dynport`） |
+
+第 3、4 章的表目前是**手写嵌在章节 tex 里**，不像第 5 章那样由生成器输出。
+数字来自源仓的程序化提取件，`RoGS-Map/PROVENANCE.md` 记录了逐格核验。
+若要达到第 5 章那种「生成器可复跑」的标准，需要把生成器搬进来——**待办**。
+
+### 2.4 第 1 章图（1 张）
+
+| 图 | 生成器 |
+|---|---|
+| 图 1.1 三研究内容的系统定位 | `03_main/figure_src/fig1_architecture.py`（matplotlib 框图，非数据图） |
+
+2026-11-28 修正：图内标签曾与现役工作不符（研究内容二写成 SWBA、三写成致密化），
+已按第 1 章 §1.3 重写并与正文/摘要/结论逐字对齐。
 
 ## 三、抽检记录（2026-11-28 实测）
 
