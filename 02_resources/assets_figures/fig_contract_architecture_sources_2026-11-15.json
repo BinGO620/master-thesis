@@ -1,0 +1,20 @@
+{
+ "figure": "papers/paper3/figs/contract_architecture.pdf",
+ "generator": "scripts/paper3_bpw/fig_contract_architecture.py",
+ "sources": {
+  "paper3/results/evidence/prereg_lifecycle_contract_2026-11-14.md": {
+   "sha256": "5351e86b9391"
+  }
+ },
+ "labels": {
+  "append": "append: anchored at creation",
+  "shrink": "shrink: same mask",
+  "load": "load: first-class citizen",
+  "selfheal": "self-heal: three counted sites",
+  "guard": "runtime guard: fail-loud",
+  "suite": "regression suite: replay + negative control",
+  "repair": "repair counters: healthy = 0",
+  "defoff": "disabled = bitwise identical"
+ },
+ "anchors_checked": true
+}

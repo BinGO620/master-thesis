@@ -1,0 +1,31 @@
+{
+ "figure": "papers/paper3/figs/cost_transient.pdf",
+ "generator": "scripts/paper3_bpw/fig_cost_transient.py",
+ "sources": {
+  "results/paper3_probe/probeBprime_crowd3_BE/datasets_bonn/contract_full_crowd3_BE/seed_0/2026-11-14-15-36-57/per_frame_ape.csv": {
+   "sha256": "b848cc6d7648"
+  },
+  "results/paper3_probe/probeBprime_crowd3_BE/datasets_bonn/contract_full_crowd3_BE/seed_1/2026-11-14-16-32-46/per_frame_ape.csv": {
+   "sha256": "ae0188547ea5"
+  },
+  "results/paper3_probe/probeBprime_crowd3_BE/datasets_bonn/contract_full_crowd3_BE/seed_2/2026-11-14-17-29-14/per_frame_ape.csv": {
+   "sha256": "26376f8997af"
+  },
+  "results/paper3_probe/probeBprime_crowd3_BX/datasets_bonn/contract_full_crowd3_BX/seed_0/2026-11-14-16-34-56/per_frame_ape.csv": {
+   "sha256": "18e7ac9efbfc"
+  },
+  "results/paper3_probe/probeBprime_crowd3_BX/datasets_bonn/contract_full_crowd3_BX/seed_1/2026-11-14-17-30-55/per_frame_ape.csv": {
+   "sha256": "98551d577747"
+  },
+  "results/paper3_probe/probeBprime_crowd3_BX/datasets_bonn/contract_full_crowd3_BX/seed_2/2026-11-14-18-26-50/per_frame_ape.csv": {
+   "sha256": "f19c6f6c0d4a"
+  }
+ },
+ "n_frames": 854,
+ "segments": {
+  "early": 2.03,
+  "mid": 1.0,
+  "late": 0.29
+ },
+ "consistency_check": "segment medians == contract_cost_analysis JSON (2dp)"
+}

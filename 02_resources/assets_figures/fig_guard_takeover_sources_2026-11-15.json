@@ -1,0 +1,51 @@
+{
+ "figure": "papers/paper3/figs/guard_takeover.pdf",
+ "generator": "scripts/paper3_bpw/fig_guard_takeover.py",
+ "sources": {
+  "paper3/results/evidence/contract_w1_repro/repro_ledger_desync_2026-11-14.json": {
+   "sha256": "40b630084f98"
+  },
+  "paper3/results/evidence/contract_full_judge_2026-11-14.json": {
+   "sha256": "b2968bb86f31"
+  },
+  "paper3/results/evidence/contract_pair2_judge_2026-11-15.json": {
+   "sha256": "32e97303940d"
+  },
+  "paper3/results/evidence/probeBprime_blocked_verdict_2026-11-13.md": {
+   "sha256": "bb6ef7a40c30"
+  },
+  "paper3/results/evidence/probeBp_BX3.log": {
+   "sha256": "2c9b6f3237e7"
+  }
+ },
+ "panel_a": {
+  "param_lineage": [
+   0,
+   5822,
+   20408,
+   10917
+  ],
+  "ledger_lineage": [
+   0,
+   5822,
+   20408,
+   25503
+  ],
+  "guard_reject": {
+   "expected": 10917,
+   "ledger": 25503
+  }
+ },
+ "panel_b": {
+  "blocked_attempt_frames": 5,
+  "takeover_frames": {
+   "crowd3 s0": 854,
+   "crowd3 s1": 854,
+   "crowd3 s2": 854,
+   "crowd s0": 928,
+   "crowd s1": 928,
+   "crowd s2": 928
+  },
+  "c_j3_takeover": true
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "figure": "papers/paper3/figs/map_appearance.pdf",
+ "generator": "scripts/paper3_bpw/fig_map_appearance.py",
+ "renderer": "scripts/02_analysis/render_compare.py (interval=1, forward-only)",
+ "frames": [
+  100,
+  427,
+  800
+ ],
+ "arms": [
+  "BE",
+  "BX"
+ ],
+ "note": "appearance only; no rendering-quality claim",
+ "offline_metrics_seed0": {
+  "BE": {
+   "psnr_full": 13.3489,
+   "psnr_static": 21.2424,
+   "ssim_full": 0.7073,
+   "lpips_full": 0.4498
+  },
+  "BX": {
+   "psnr_full": 14.7854,
+   "psnr_static": 23.6745,
+   "ssim_full": 0.7168,
+   "lpips_full": 0.4308
+  }
+ },
+ "nan_root_cause": "run-time eval_rendering used interval=5, coinciding with the keyframe grid; every sampled frame hit `continue`, so the aggregate was empty (NaN). Offline rendering with interval=1 bypasses this and yields valid readings.",
+ "sources": {
+  "paper3/results/evidence/render_metrics_seed0/png/be/cmp_f00100.png": {
+   "sha256": "5cf4cb20773b"
+  },
+  "paper3/results/evidence/render_metrics_seed0/png/be/cmp_f00427.png": {
+   "sha256": "bd9054e2fc45"
+  },
+  "paper3/results/evidence/render_metrics_seed0/png/be/cmp_f00800.png": {
+   "sha256": "c79b75e80c97"
+  },
+  "paper3/results/evidence/render_metrics_seed0/png/bx/cmp_f00100.png": {
+   "sha256": "3072716d29d7"
+  },
+  "paper3/results/evidence/render_metrics_seed0/png/bx/cmp_f00427.png": {
+   "sha256": "3b141623a070"
+  },
+  "paper3/results/evidence/render_metrics_seed0/png/bx/cmp_f00800.png": {
+   "sha256": "79cdddd4f4ab"
+  }
+ },
+ "source_root": "paper3/results/evidence/render_metrics_seed0/png"
+}

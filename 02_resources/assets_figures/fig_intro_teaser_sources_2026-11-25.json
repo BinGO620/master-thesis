@@ -1,0 +1,32 @@
+{
+  "figure": "intro_teaser",
+  "generator": "scripts/paper3_bpw/fig_intro_teaser.py",
+  "sources": {
+    "paper3/results/evidence/contract_w1_repro/repro_ledger_desync_2026-11-14.json": "40b630084f98",
+    "paper3/results/evidence/contract_full_judge_2026-11-14.json": "b2968bb86f31",
+    "paper3/results/evidence/contract_pair2_judge_2026-11-15.json": "32e97303940d"
+  },
+  "readings": {
+    "param_lineage": [
+      0,
+      5822,
+      20408,
+      10917
+    ],
+    "ledger_lineage": [
+      0,
+      5822,
+      20408,
+      25503
+    ],
+    "takeover_runs": {
+      "crowd3 s0": 854,
+      "crowd3 s1": 854,
+      "crowd3 s2": 854,
+      "crowd s0": 928,
+      "crowd s1": 928,
+      "crowd s2": 928
+    }
+  },
+  "note": "No new measurements: (a) reuses the W1 replay series, (c) reuses the judge JSON integrity blocks and C-J3."
+}

@@ -6,9 +6,33 @@
 |---|---|---|
 | `ujn_biyelunwen_muban/` | 学校官方论文模板 `济南大学硕士学位论文模板（学术学位）-理工类.doc` | 已更正为硕士版（此前误放本科模板） |
 | `biyelunwen_references/` | 通用参考文献（跨章节复用的那类） | 空，待填 |
+| `assets_figures/` | 论文三 5 张图的 PDF 副本 + 各自 provenance JSON 快照 | 2026-11-28 建立 |
+| `assets_tables/` | 论文三 8 张表的 `.tex` 副本（含生成器写入的源路径与 sha256 头） | 2026-11-28 建立 |
+| `assets_numbers/` | 关键数字 → 工件路径对照 | 2026-11-28 建立 |
+| `refs_pool/` | 三篇论文的原始 bib，不合并、只留档 | 2026-11-28 建立 |
 | `MMM2027_录用反馈.pdf` | MMM 2027 录用通知与四份审稿意见 | 2026-10-19 收到 |
 | `MMM2027_review_analysis.md` | 审稿反馈 + camera-ready 要求的结构化分析：意见归类、整改动作、资料清点、时间安排 | 2026-10-23 整理 |
 | `MMM 2027 Camera-Ready Instructions.pdf` | 官方 camera-ready 通知（2026-10-23 收到）：交三份文件、页数、匿名解除、页眉页脚等 | 含 Licence-to-Publish 模板附件 |
+
+## 资产副本与 03_main 的分工（2026-11-28）
+
+- `03_main/figures/`、`03_main/tables/` = **要编译进论文的定稿件**（按章前缀命名）
+- `02_resources/assets_figures|tables/` = **源仓资产的留档副本**，用于核对
+  「毕业论文里的这张图，源头是哪个仓的哪个文件、用的哪个版本的生成器」
+
+copy 是单向的：源仓（`monogs-ours`、`RoGS-SLAM`、`RoGS-Map`）改动后重新 copy 过来，
+**不在本目录里编辑**。完整的三点对照（源 → 生成器 → 数据）见 `03_main/ASSETS.md`。
+
+### provenance 的读法
+
+`assets_figures/*_sources_*.json` 由对应生成器在出图时写出，字段含义：
+`figure` / `generator` 是图与生成它的脚本（路径相对源仓根目录），`sources` 是消费的
+输入文件 + sha256 前 12 位。`assets_tables/*.tex` 文件头的
+`%   [key] path (sha256 xxxxxxxxxxxx)` 行同义。核对方式：在源仓对源文件跑
+`sha256sum` 比对。
+
+**已知陈旧项**：8 张表的 `[sens]` 项 sha256 与磁盘实际值不符（成因与影响面见
+`03_main/ASSETS.md` §1.3）。表格数字本身零改动，属 provenance 记录滞后。
 
 ## 模板里的格式要求（已抽取，供写样式时核对）
 
