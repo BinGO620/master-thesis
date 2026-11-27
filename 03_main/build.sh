@@ -19,8 +19,10 @@ if [ "${1:-}" = "clean" ]; then
 fi
 
 mkdir -p build
-# tectonic 的 --outdir 只放产物，源文件仍在当前目录，相对路径不会乱
-"$TECTONIC" -X compile --keep-logs --outdir build main.tex
+# tectonic 的 --outdir 只放产物，源文件仍在当前目录，相对路径不会乱。
+# --keep-intermediates：留 main.aux，to_docx.sh 要从里面读交叉引用的真实编号
+# （pandoc 会把 \ref 静默丢掉，没有 aux 就只能导出「表 」+ 空白）。
+"$TECTONIC" -X compile --keep-logs --keep-intermediates --outdir build main.tex
 
 if [ -f build/main.log ] && grep -q "^!" build/main.log; then
     echo "❌ LaTeX 报错："

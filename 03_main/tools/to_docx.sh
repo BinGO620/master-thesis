@@ -20,14 +20,15 @@ FLAT="build/flat.tex"
 
 mkdir -p build
 
-# 先确保源文件能编译通过，避免拿一份本身就坏的稿子去转
-if [ ! -f build/main.pdf ]; then
-    echo "编译一次以验证源文件……"
-    ./build.sh >/dev/null || { echo "❌ LaTeX 编译失败，先修源文件" >&2; exit 1; }
-fi
+# 先确保源文件能编译通过，避免拿一份本身就坏的稿子去转。
+# 每次都重编：main.aux 里的交叉引用编号必须与当前源同步，否则 docx 里的
+# 「表 3.1」可能指向旧编号。build.sh 用 --keep-intermediates 保留 aux。
+echo "编译（同时产出 main.aux 供交叉引用解析）……"
+./build.sh >/dev/null || { echo "❌ LaTeX 编译失败，先修源文件" >&2; exit 1; }
+[ -f build/main.aux ] || { echo "❌ 缺 build/main.aux，交叉引用无法解析" >&2; exit 1; }
 
-# pandoc 不展开 \input，必须先拍平
-python3 tools/flatten.py main.tex "$FLAT"
+# pandoc 不展开 \input，必须先拍平；aux 用于把 \ref 换成真实编号
+python3 tools/flatten.py main.tex "$FLAT" build/main.aux
 
 # 注意 reader 必须是 latex，不能加 raw_tex 扩展：
 # raw_tex 会把 titlepage 里的排版命令整块当原始 TeX 丢弃，封面会整个消失（实测踩过）。
@@ -45,6 +46,12 @@ if [ "$PARAS" -lt 50 ]; then
     echo "❌ docx 内容过少（$PARAS 个文本节点），转换可能失败" >&2
     exit 1
 fi
+
+# 交付质量门（2026-11-28 增补）。每一项都对应一次实测踩过的坑：
+#   ① 图必须是 PNG——pandoc 会把 .pdf 原样塞进 docx，Word 显示空白
+#   ② 交叉引用不能留 ??——pandoc 静默丢弃 \ref，正文只剩「表 」+ 空白
+#   ③ 不能残留 LaTeX 命令
+python3 tools/check_docx.py "$OUT" || exit 1
 
 echo "✅ 导出完成：$OUT（$PARAS 个文本节点）"
 echo "⚠ 记得在 Word 里套学校模板、更新目录、核对公式与图表编号。"
