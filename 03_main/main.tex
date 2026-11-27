@@ -16,6 +16,12 @@
 
 \usepackage{ujnthsis}
 \usepackage{xeCJK}
+% 国标参考文献：bst 走 bibtex + gbt7714-numeric，但 \cite 的编号制由
+% gbt7714.sty 接管（它加载 natbib 并把 \bibliographystyle 钩到 \bibpunct）。
+% 不加载本宏包时，bbl 里 \bibitem[作者(年)…] 的可选标签会被当成正文显示，
+% 引注退化为整串作者-年份，超链接矩形越出页面 ⇒ xdvipdfmx 报
+% 「Maybe incorrect paper size specified」（页面尺寸本身是 A4，提示是误导）。
+\usepackage{refs/gbt7714}
 \usepackage{hyperref}
 \hypersetup{
   colorlinks = true,
