@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import re
 import sys
+import pathlib
 import zipfile
 from pathlib import Path
 
@@ -25,6 +26,8 @@ from pathlib import Path
 MIN_PARAGRAPHS = 200
 MIN_FORMULAS = 50
 MIN_TABLES = 5
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 ALLOWED_IMG = (".png", ".jpg", ".jpeg", ".gif", ".bmp", ".tiff", ".emf", ".wmf")
 
@@ -86,8 +89,36 @@ def main() -> int:
         fails.append(f"段落数 {n_paras} < {MIN_PARAGRAPHS}，疑似转换不全")
     if n_math < MIN_FORMULAS:
         warns.append(f"公式数 {n_math} < {MIN_FORMULAS}，确认公式是否丢失（本稿实测 126）")
-    if n_tables < MIN_TABLES:
-        fails.append(f"表格数 {n_tables} < {MIN_TABLES}，疑似表格转换失败")
+    # 表格数与源文件对齐：统计 chapters/*.tex 里的 \begin{table} 个数（+封面 1 张），
+    # 少了就说明有表被 pandoc 丢掉。2026-11-28 实测：两张 8 列表整表消失时
+    # 表格数只是从 14 掉到 12，靠固定的 MIN_TABLES 抓不到。
+    src_tables = 0
+    for f in (ROOT / "chapters").glob("*.tex"):
+        src_tables += len(re.findall(r"\\begin\{table\}", f.read_text(encoding="utf-8")))
+    expected = src_tables + 1          # +1 = 封面那张两列表
+    if n_tables < expected:
+        fails.append(
+            f"表格数 {n_tables} < 源文件的 {expected}（chapters 内 {src_tables} + 封面 1），"
+            "说明有表被 pandoc 丢弃——常见原因是 \\resizebox 或 "
+            "\\multicolumn{}{@{}l}{}（两者都已由 flatten.py 处理，检查是否漏匹配）"
+        )
+    elif n_tables > expected:
+        warns.append(f"表格数 {n_tables} > 源文件 {expected}，确认是否多出预期外的表")
+
+    # 表格行数下限：\resizebox 与 \multicolumn{}{@{}l}{} 都曾让 pandoc 整表丢弃，
+    # 但表格「数」不一定变（会被转成纯文本段落）。这里抽查几张关键表的行数，
+    # 行数明显偏少即报警。2026-11-28 实测：表 4.1/4.2 曾整表消失而表格数未变。
+    tbls = re.findall(r"<w:tbl>.*?</w:tbl>", xml, re.S)
+    slim = []
+    for t in tbls:
+        rows = t.count("<w:tr")
+        head = "".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", t))[:20]
+        if rows <= 2:                      # 只有表头 + 一行 ⇒ 大概率被截断
+            slim.append((rows, head))
+    if slim:
+        fails.append(f"疑似表格被截断（行数<=2）：{slim}")
+    if len(tbls) != n_tables:
+        fails.append(f"w:tbl 数 {len(tbls)} 与正则计数 {n_tables} 不一致")
 
     print("\n=== docx 交付质量门 ===")
     print(f"  段落 {n_paras} | 公式 {n_math} | 表格 {n_tables} | "

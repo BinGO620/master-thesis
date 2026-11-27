@@ -259,6 +259,72 @@ def main():
 
     text = re.sub(r"(?m)^\s*%[^\n]*\n", "", text)  # 注释行（pandoc 会当空行）
 
+    # ★ \resizebox{宽}{高}{内容}：pandoc **静默丢弃整块**（实测：内部表格
+    # 完全不出现在 docx 里，也不报错）。docx 侧没有等比缩放的等价物，正确做法
+    # 是剥掉包装、保留内容——Word 里表格本来就会按页面宽度自动排。
+    # 2026-11-28 实测：表 4.1 与表 4.2 因此从 docx 中消失，靠质量门的
+    # 「表格数下限」才发现。
+    # 用配平扫描剥掉 \resizebox{A}{B}{ ... } 的外壳，保留第三个参数里的内容。
+    def strip_resizebox(s: str) -> str:
+        out = []
+        i = 0
+        pat = re.compile(r"\\resizebox\*?\s*")
+        while True:
+            m = pat.search(s, i)
+            if not m:
+                out.append(s[i:])
+                break
+            out.append(s[i:m.start()])
+            j = m.end()
+            # 跳过两个必选参数
+            for _ in range(2):
+                while j < len(s) and s[j] in " \t\n":
+                    j += 1
+                if j < len(s) and s[j] == "{":
+                    depth = 0
+                    while j < len(s):
+                        if s[j] == "{":
+                            depth += 1
+                        elif s[j] == "}":
+                            depth -= 1
+                            if depth == 0:
+                                j += 1
+                                break
+                        j += 1
+            # 第三个参数 = 要保留的内容
+            while j < len(s) and s[j] in " \t\n":
+                j += 1
+            if j < len(s) and s[j] == "{":
+                depth = 0
+                start = j + 1
+                while j < len(s):
+                    if s[j] == "{":
+                        depth += 1
+                    elif s[j] == "}":
+                        depth -= 1
+                        if depth == 0:
+                            break
+                    j += 1
+                body = s[start:j]
+                # 原作者常写成 `{%` ... `%}`（用 % 吃掉换行）。剥掉外壳之后
+                # 这两个 % 会变成孤立的注释行，把 \begin{table} 与
+                # \begin{tabular} 隔开，pandoc 就不再把它们认成一张表。
+                body = re.sub(r"^\s*%\s*", "", body)
+                body = re.sub(r"\s*%\s*$", "", body)
+                out.append(body)
+                i = j + 1
+            else:
+                i = j
+        return "".join(out)
+
+    text = strip_resizebox(text)
+
+    # ★ \multicolumn{N}{@{}l}{...} 会让 pandoc **放弃整张表**（实测：
+    # 换成 {l} 就正常）。这是 pandoc 的 LaTeX 表格解析缺陷，只影响 docx 导出，
+    # 不影响 LaTeX 编译。docx 里有没有 @{} 的差别只是左对齐留白，可以接受。
+    # 2026-11-28 实测：表 4.1（8 列，含 4 个分组行）因此整表消失。
+    text = re.sub(r"(\\multicolumn\{\d+\})\{@\{\}([^{}]*)\}", r"\1{\2}", text)
+
     # 形如 `{一、在校期间发表的科研成果}` 的裸分组（\noindent{\heiti\zihao{4} …}
     # 被删掉外框后剩的）在 pandoc 里是空组，末尾那个会报 unexpected end of input。
     # 转成纯文本行。
