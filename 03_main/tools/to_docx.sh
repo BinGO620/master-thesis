@@ -27,6 +27,14 @@ echo "编译（同时产出 main.aux 供交叉引用解析）……"
 ./build.sh >/dev/null || { echo "❌ LaTeX 编译失败，先修源文件" >&2; exit 1; }
 [ -f build/main.aux ] || { echo "❌ 缺 build/main.aux，交叉引用无法解析" >&2; exit 1; }
 
+# pandoc 会把 .pdf 图原样塞进 docx（Word 打不开内嵌 PDF，显示空白）。
+# flatten.py 的做法是：同目录有同名 .png 就改用 png。
+# ⇒ PNG 必须**先于** flatten 生成，否则 flatten 看到的还是「没有 png」的状态。
+# 2026-11-28 增补：此前靠人工记得转换，实测漏了 8 张，质量门才抓到；改成自动后
+# 第一次仍因顺序颠倒失败（PNG 生在 flatten 之后），故在此明确顺序依赖。
+PY_PNG="${PY_PNG:-/data/conda_envs/monogs-ours/bin/python}"
+"$PY_PNG" tools/make_docx_pngs.py || { echo "❌ PNG 生成失败" >&2; exit 1; }
+
 # pandoc 不展开 \input，必须先拍平；aux 用于把 \ref 换成真实编号
 python3 tools/flatten.py main.tex "$FLAT" build/main.aux
 
