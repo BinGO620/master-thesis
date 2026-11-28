@@ -163,6 +163,142 @@ SLAM 都成立。第三项是端到端演示与代价刻画，它回答两个后
 \section{缺陷定位与修复}
 \label{sec:rootcause}
 
+\subsection{契约的形式化}
+\label{sec:contract-formal}
+
+前面三小节用自然语言描述了契约。这一小节把它写成可以证明的形式，目的是让
+「契约成立」这句话有确切含义，而不是一句工程上的口头承诺。
+
+\subsubsection{状态的表示}
+
+设在某一时刻，地图的三族张量记为
+\begin{equation}
+\mathcal{S} = \left(P,\; L,\; O\right),
+\end{equation}
+其中 $P=(P_1,\dots,P_6)$ 是六个参数张量，$L=(L_1,\dots,L_9)$ 是九个账本字段，
+$O=(O_1,O_2)$ 是两项优化器统计量。每个张量都是一维数组，长度记作
+$n(\cdot)$。契约的核心条件是一个等式：
+\begin{equation}
+n(P_1)=\cdots=n(P_6)=n(L_1)=\cdots=n(L_9)=n(O_1)=n(O_2)=N .
+\label{eq:invariant}
+\end{equation}
+记式~\eqref{eq:invariant} 成立为谓词 $\Phi(\mathcal{S})$。契约要求 $\Phi$ 在
+系统的全部可观察状态上恒真。
+
+用一个统一的长度 $N$ 概括式~\eqref{eq:invariant} 是有代价的：它把十五条等式
+压成了一条，代价是丢失了「哪个字段与哪个字段对应」的信息。这在工程上可以接受，
+因为对应关系由写入顺序保证，而写入顺序由变异算子定义。
+
+\subsubsection{变异算子}
+
+参数张量的变化由三类算子产生。定义
+
+**追加**算子 $\mathrm{Append}$：给定新基元的参数块 $p\in\mathbb{R}^{m\times6}$
+与账本块 $\ell\in\mathbb{R}^{m\times9}$，
+\begin{equation}
+\mathrm{Append}(\mathcal{S}, p, \ell) = \left(P \oplus p,\; L \oplus \ell,\;
+O \oplus o\right),
+\end{equation}
+其中 $\oplus$ 表示沿基元维拼接，$o$ 是优化器为新基元分配的统计量。
+追加算子保持 $\Phi$ 的条件很直接：三个拼接的增量行数都是 $m$。
+
+**收缩**算子 $\mathrm{Prune}$：给定掩码 $M\in\{0,1\}^N$，
+\begin{equation}
+\mathrm{Prune}(\mathcal{S}, M) = \left(P[M],\; L[M],\; O[M]\right),
+\end{equation}
+$P[M]$ 表示按掩码保留的行。只要三个族用同一个 $M$，$\Phi$ 自动保持。
+这里的条件是「同一个 $M$」，而不是「三个族各用一个合法的 $M$」。后者会让
+长度相同而内容错位，比长度不等更难发现。
+
+**载入**算子 $\mathrm{Load}$：给定一张存档地图的参数块 $p^*$ 与账本块 $\ell^*$，
+\begin{equation}
+\mathrm{Load}(\mathcal{S}, p^*, \ell^*) =
+\left(p^*,\; \mathcal{I}(\ell^*),\;
+\mathrm{Rebuild}(p^*)\right),
+\end{equation}
+其中 $\mathcal{I}$ 是账本的载入初始化，$\mathrm{Rebuild}$ 从参数重建优化器
+统计量。载入算子与追加算子的区别在于它**替换**而非拼接，因此必须显式保证
+$n(p^*)=n(\mathcal{I}(\ell^*))=n(\mathrm{Rebuild}(p^*))$。
+
+\subsubsection{不变量在三条路径上的保持}
+
+命题：若初始状态满足 $\Phi$，且 $\mathcal{I}$ 与 $\mathrm{Rebuild}$ 的输出
+长度都等于 $n(p^*)$，则对任意算子序列，$\Phi$ 恒真。
+
+证明按算子逐个验证。追加与收缩的情形如上所述，只需增量或掩码在各族间一致。
+载入的情形依赖一个额外前提：优化器统计量必须从**载入后的参数**重建，而不是
+沿用载入前的。这一点正是第 5.4 节那个缺陷的所在。
+
+把三条路径并起来看，契约的保持条件可以写成一句更抽象的话：
+\begin{equation}
+\forall \text{ 算子 } T,\quad \Phi(\mathcal{S}) \implies \Phi(T(\mathcal{S}))
+\end{equation}
+只要 $T$ 对其作用的三族采用同一套索引变换，$\Phi$ 就是 $T$ 的一个不变量。
+这个说法比逐条验证更本质，它把「契约」翻译成了「不变量」这个数学对象。
+
+\subsubsection{载入的同构性}
+
+契约里最不显然的一条是「载入的基元与原生生长的基元不可区分」。用形式语言
+可以写得更准。设 $\mathcal{S}_{\text{load}}$ 是载入后的状态，
+$\mathcal{S}_{\text{native}}$ 是在同一会话里由追加算子造出同样多基元后的状态。
+两者的参数内容不同（一个来自存档，一个是新生的），但在下游算子看来应当等价：
+\begin{equation}
+\forall T \in \{\mathrm{Append}, \mathrm{Prune}\},\quad
+\Phi(T(\mathcal{S}_{\text{load}})) = \Phi(T(\mathcal{S}_{\text{native}})) = \text{true},
+\end{equation}
+且两者的账本字段在**语义**上同构，即归属关键帧都是整数且终身不变、观测计数
+都从零开始、谱系都标为未跟踪。这里的同构不是数值相等，而是「字段的语义类型
+一致」。这正是修复时把归属关键帧从占位语义改成整数语义的原因：语义类型不对，
+下游路径就得写特例。
+
+\subsubsection{守卫的完备性边界}
+
+守卫在每个外部变异之后检查 $\Phi$。它能抓住的是「检查时刻」的不一致，抓不住
+两类情况。
+
+第一类是检查之间的瞬态。若某个算子在内部先改一族再改另一族，中间那段状态
+不满足 $\Phi$ 但从未被观察到，守卫不会报错。这不是漏洞，而是设计上接受的：
+把检查放在算子边界，代价是不能定位算子内部的中间态。
+
+第二类是位于三处修复路径上的不一致。那三处会在状态已经不一致时把它修回来，
+守卫在其后检查会看到一致，因此不报。契约对此的处置不是禁止，而是计数：
+\begin{equation}
+\text{健康} \iff \Phi \text{ 恒真} \;\wedge\; \sum_{j=1}^{3} c_j = 0 ,
+\end{equation}
+其中 $c_j$ 是第 $j$ 处修复的触发计数。这个定义比单纯的 $\Phi$ 更强，因为它
+要求状态**从未**需要被修复。
+
+\begin{table}[htbp]
+\centering
+\caption{契约的形式化要点与对应的工程实现}
+\label{tab:contract-formal}
+\small
+\begin{tabular}{@{}p{0.22\textwidth}p{0.32\textwidth}p{0.36\textwidth}@{}}
+\toprule
+形式化概念 & 数学表述 & 工程落点 \\
+\midrule
+契约条件 & $\Phi$：十五条张量长度相等 &
+运行期守卫逐次校验 \\
+追加 & 沿基元维拼接，增量行数一致 &
+致密化与候选准入两处 \\
+收缩 & 三族共用同一掩码 &
+剪枝、谱系淘汰、非有限清理 \\
+载入 & 替换 + 账本初始化 + 统计量重建 &
+载入路径（默认关闭）\\
+载入同构 & 下游算子对两种来源不可区分 &
+一等公民化：整数语义、零观测、未跟踪 \\
+守卫边界 & 不覆盖算子内部瞬态 &
+接受：检查在算子边界 \\
+健康定义 & $\Phi \wedge \sum c_j = 0$ &
+三处修复点计数写入载入摘要 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表~\ref{tab:contract-formal} 把形式化的七个概念与工程落点一一对应。这张表的
+作用是让读者能判断契约到底覆盖了什么、没覆盖什么，而不是只看一句「我们定义
+了一个契约」。
+
 \subsection{一个可复现的失败模式}
 
 最早两次接管尝试都崩在同一条逐帧插入路径上。定位下来，根因只有一行。
@@ -306,6 +442,7 @@ BX 为载入位置正确的先验图，BCneg 为载入平移 0.6\,m 的对照图
 守卫零触发与跑满是本章的能力主张，也是这一节唯一的主张。误差差异留到第 5.5 节
 分析，那里会看到接管的代价是正的，本节不掩盖这一点。
 
+
 先验图本身带误差。6.63\,cm 是它在自己那场会话上的读数，这个误差随地图一起进入
 第二次会话。接管之后早期帧在带有偏差的几何上跟踪，这是代价的来源之一，第 5.5 节
 会把它拆到逐帧。
@@ -342,6 +479,17 @@ BX 为载入位置正确的先验图，BCneg 为载入平移 0.6\,m 的对照图
 \setlength{\tabcolsep}{3pt}
 \input{tables/tab_gates}
 \end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig5_gates.pdf}
+\caption{两个判据的逐种子差值，箱体为三分位，白点为中位。红色虚线是预注册的
+0.5 厘米幅度门，灰色虚线是零线。第一对上两个判据都稳稳落在门内，说明仪器在这个
+场景下工作正常。第二对的情况不同：C-J4 判别力的三个种子是 $-0.83$、$5.09$ 与
+$0.04$，箱体跨过零线，说明位移对照在这个场景上已经分不开位置正确与位移后的
+先验图。这个读数与第 5.5 节正文的说法一致，本章据此把对照登记为探针级仪器。}
+\label{fig:study3-gates}
+\end{figure}
 
 \subsection{接管的代价}
 \label{sec:cost}
@@ -389,6 +537,15 @@ BX 为载入位置正确的先验图，BCneg 为载入平移 0.6\,m 的对照图
 6.63\,cm 的 RMSE 在接管开始时表现为约 2\,cm 的逐帧超出量，到后半段降到约
 0.3\,cm。分段中位数从 2.03 降到 1.00 再降到 0.29\,cm。逐帧中位数本身并非逐帧
 单调，所以本章报分段汇总，不主张单调性。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fig5_transient.pdf}
+\caption{第一对上逐帧超出量的三段中位数，误差线为四分位距。早段 2.03 厘米、
+中段 1.00 厘米、晚段 0.29 厘米，单调下降。这是 ATE 差距的分解，不是第二个精度
+指标：量本身是逐帧平移误差之差，分段中位展示它如何随会话推进而衰减。}
+\label{fig:study3-transient-bar}
+\end{figure}
 
 有效样本量限制了能做的推断。相邻帧强自相关，滞后一阶相关系数约 0.75，按
 $n(1-\rho)/(1+\rho)$ 估计，原始逐帧序列的有效样本量约 120 而不是 854。这个估计
