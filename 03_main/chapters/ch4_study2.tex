@@ -197,7 +197,7 @@ RoDyn-SLAM~\cite{rodynslam} & implicit & 8.47$\pm$0.31 & 11.90$\pm$0.21 & 5.60$\
 }
 \end{table}
 
-\subsection{系统横比：渲染质量与运行效率}
+\subsection{渲染质量与运行效率的系统横比}
 \label{sec:study2-crossmethod}
 
 第 4.3.1 节用 11 个系统的轨迹误差交代了底图的来源，但轨迹只是这张地图的一半。
@@ -328,7 +328,9 @@ WildGS-SLAM 的轨迹最好而外观平平，RGD-SLAM 外观最好而深度最�
 而是给出三个问题的答案：量化误差如何随位宽下降、比特预算应当怎样在通道间分配、
 熵编码的下界在哪里。有了这三条，第 4.3.3 节的读数就有了参照系。
 
-\subsubsection{均匀量化的误差}
+
+\vspace{0.3\baselineskip}
+\noindent\textbf{均匀量化的误差}。
 
 设某个属性通道的取值范围为 $[a,b]$，用 $q$ 比特均匀量化，量化步长为
 \begin{equation}
@@ -353,7 +355,9 @@ WildGS-SLAM 的轨迹最好而外观平平，RGD-SLAM 外观最好而深度最�
 位宽每加一位，PSNR 理论上提升约 6 分贝。实测的曲线没有这么陡，原因是
 渲染误差不只有量化误差一个来源，深度与位姿误差在低比特端之前就已经主导了。
 
-\subsubsection{比特分配的拉格朗日解}
+
+\vspace{0.3\baselineskip}
+\noindent\textbf{比特分配的拉格朗日解}。
 
 六个通道的比特数之和固定为 $B$，如何分配使总失真最小。设第 $k$ 个通道的
 失真函数为 $D_k(q_k)$，问题写成
@@ -371,7 +375,9 @@ WildGS-SLAM 的轨迹最好而外观平平，RGD-SLAM 外观最好而深度最�
 因此前者分到的比特多。表~\ref{tab:study2-rd} 里的 16/8/8/8/8 与 8/4/4/4/4
 就是按这个原则试出来的，不是穷举搜索的结果。
 
-\subsubsection{熵编码的下界}
+
+\vspace{0.3\baselineskip}
+\noindent\textbf{熵编码的下界}。
 
 无损压缩的上界由信源熵决定。把量化后的残差看作离散随机变量，其零阶熵为
 \begin{equation}
@@ -382,7 +388,9 @@ H = -\sum_{i} p_i \log_2 p_i ,
 平均码长也不会低于残差的熵。实测无损层最高只有 1.62 倍（lzma），距这个
 天花板还有距离，说明残差的熵本身就偏高，进一步压缩必须靠有损。
 
-\subsubsection{体素合并的误差传播}
+
+\vspace{0.3\baselineskip}
+\noindent\textbf{体素合并的误差传播}。
 
 体素合并把空间邻近的多个基元替换为一个。设合并前有 $m$ 个基元，位置分别为
 $\boldsymbol{\mu}_i$，合并后位置取加权中心
