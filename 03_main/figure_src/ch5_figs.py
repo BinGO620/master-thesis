@@ -96,58 +96,6 @@ def _ate_from_csv(run_dir: str) -> float | None:
     return (sum(v * v for v in vals) / len(vals)) ** 0.5
 
 
-def fig_takeover_ate() -> None:
-    """两对场景 × 三臂 × 三 seed 的 ATE，从 per_frame_ape.csv 现算。"""
-    # 只画第一对：第二对的原始 per-frame_ape.csv 留在远程 3090 未回传
-    # （项目惯例：重数据不回传，只回判据件）。第二对读数见表 tab:takeover。
-    srcs = [
-        ("第一对 crowd2→crowd3",
-         MONOGS / "paper3/results/evidence/contract_full_judge_2026-11-14.json"),
-    ]
-    arms = ["BE", "BX", "BCneg"]
-    arm_lbl = {"BE": "自建 BE", "BX": "接管 BX", "BCneg": "位移对照 BCneg"}
-    colors = {"BE": C_BE, "BX": C_BX, "BCneg": C_NEG}
-
-    fig, ax = plt.subplots(figsize=(5.4, 3.4))
-    width = 0.22
-    labels = []
-    for i, (pair_lbl, path) in enumerate(srcs):
-        d = json.loads(path.read_text())
-        seen: set[tuple[str, int]] = set()
-        for r in d["runs"]:
-            key = (r["arm"], r["seed"])
-            if key in seen or r["arm"] not in arms:
-                continue
-            seen.add(key)
-            ate = _ate_from_csv(r["dir"])
-            if ate is None:
-                continue
-            j = arms.index(r["arm"])
-            # 同臂三种子沿 x 微错开，避免相同值完全重合看不出个数
-            jitter = (r["seed"] - 1) * 0.055
-            ax.scatter(i + (j - 1) * width + jitter, ate, s=36,
-                       color=colors[r["arm"]], alpha=0.9,
-                       edgecolors="white", linewidths=0.8, zorder=3)
-        labels.append(pair_lbl)
-    ax.set_xticks(range(len(labels)))
-    ax.set_xticklabels(labels, fontsize=9.5)
-    ax.set_ylabel("ATE RMSE (cm)", fontsize=10.5)
-    ax.set_ylim(0, None)
-    ax.grid(axis="y", ls=":", lw=0.6, alpha=0.6)
-    ax.set_axisbelow(True)
-    for sp in ("top", "right"):
-        ax.spines[sp].set_visible(False)
-    handles = [plt.Line2D([], [], marker="o", ls="", color=colors[a],
-                          label=arm_lbl[a], markersize=7) for a in arms]
-    ax.legend(handles=handles, fontsize=9, frameon=False, ncol=3,
-              loc="upper left")
-    fig.tight_layout()
-    for ext in ("pdf", "png"):
-        fig.savefig(OUT / f"fig5_takeover_ate.{ext}", dpi=300, bbox_inches="tight")
-    plt.close(fig)
-    print("saved fig5_takeover_ate")
-
-
 def fig_transient() -> None:
     seg_rows = parse_simple_table(PAPER3 / "tab_transient.tex")
     labels, meds, iqrs = [], [], []
@@ -251,6 +199,5 @@ def fig_gates() -> None:
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    fig_takeover_ate()
     fig_transient()
     fig_gates()
