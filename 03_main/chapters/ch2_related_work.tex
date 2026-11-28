@@ -11,7 +11,7 @@
 % 用 awk 抽取比对）；不引未读过的文献，不引 paper2 未发表内容（硬约束 ④ 的反向：
 % 本章引 paper2 时按「本文作者的在投工作」处理）。
 
-\chapter{相关工作}
+\chapter{相关工作与理论基础}
 \label{ch:related}
 
 三维高斯泼溅把场景表示从隐式辐射场推向显式基元，这一步改变的不只是渲染速度，
@@ -174,6 +174,206 @@ SLAM~\cite{lidargsslam} 用几何感知的协方差耦合处理稀疏点云的�
 契约的形态与账本实现绑定，因此它不是通用方案，而是一条具体的、可检验的工程
 约束。这条线索在本文之前没有可对照的工作，第 5 章的写法因此以定义与验证为主，
 比较对象是同一系统在契约前后的行为。
+
+\section{三维高斯的数学表示与可微渲染}
+\label{sec:theory-3dgs}
+
+这一节把三维高斯泼溅的基本公式写清楚，后面三章都会用到。写法遵循原始工作
+\cite{kerbl3dgs}，只保留与本文有关的部分。
+
+\subsection{场景表示}
+
+场景由 $N$ 个各向异性三维高斯组成。第 $i$ 个基元写成
+\begin{equation}
+G_i(\mathbf{x}) = \exp\left(-\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu}_i)^{\top}
+\Sigma_i^{-1}(\mathbf{x}-\boldsymbol{\mu}_i)\right),
+\label{eq:gauss}
+\end{equation}
+其中 $\boldsymbol{\mu}_i \in \mathbb{R}^3$ 是中心，$\Sigma_i \in \mathbb{R}^{3\times3}$
+是协方差。为了让 $\Sigma_i$ 在优化过程中始终正定，实现上不直接优化它，而是优化
+一个旋转四元数 $\mathbf{q}_i$ 与一个尺度向量 $\mathbf{s}_i$，再令
+\begin{equation}
+\Sigma_i = R(\mathbf{q}_i)\,S(\mathbf{s}_i)\,S(\mathbf{s}_i)^{\top}R(\mathbf{q}_i)^{\top},
+\end{equation}
+$R$ 与 $S$ 分别是旋转矩阵与对角缩放矩阵。这样做的好处是梯度回传自动保持正定性，
+不必加约束项。
+
+每个基元另有颜色与不透明度。颜色用球谐展开表示，自由度与阶数 $L$ 有关：
+$3(L+1)^2$ 个系数。$L=0$ 时是一个常数颜色（本文的字节分析里称零阶），
+$L=3$ 时是 48 个系数。不透明度记作 $\alpha_i \in [0,1]$。
+
+\subsection{投影与光栅化}
+
+渲染时先把三维高斯投影到图像平面。设世界到相机的变换为 $\mathbf{W}$，投影的
+雅可比为 $J$，则屏幕空间的二维协方差是
+\begin{equation}
+\Sigma_i' = J\,\mathbf{W}\,\Sigma_i\,\mathbf{W}^{\top}J^{\top}.
+\end{equation}
+这一步是标准的一阶近似，视线方向变化剧烈时会有误差，这也是高斯泼溅在超大
+视场角下需要特殊处理的原因。
+
+像素 $\mathbf{p}$ 的颜色按深度排序后做 alpha 混合
+\begin{equation}
+C(\mathbf{p}) = \sum_{i\in\mathcal{N}(\mathbf{p})} c_i\,\alpha_i'(\mathbf{p})
+\prod_{j<i}\left(1-\alpha_j'(\mathbf{p})\right),
+\end{equation}
+其中 $\alpha_i'(\mathbf{p})$ 是投影后高斯在像素处的值乘不透明度，$\mathcal{N}(\mathbf{p})$
+是按深度排序后覆盖该像素的基元集合。求和顺序依赖深度，这一点决定了整个渲染
+过程不可交换，也决定了反向传播里累加顺序的敏感性。第 5 章的确定性栅格化讨论
+正是从这里来的。
+
+\subsection{光栅化的计算量}
+
+一次渲染的代价正比于覆盖像素的基元数。设图像有 $P$ 个像素，平均每个像素被
+$k$ 个基元覆盖，则前向代价是 $O(Pk)$，排序是 $O(N\log N)$。这个结构解释了
+两个现象：地图规模 $N$ 增大时排序先成为瓶颈，然后是显存；而逐像素的重叠深度
+决定了 $k$，也就决定了画面复杂处更贵。
+
+本文第 4 章关心的存储问题与此不同。存储只与 $N$ 和每个基元的字段数有关，与
+渲染时的重叠无关。两者可以分开优化，这也是第 4 章能把压缩当作独立问题处理的
+前提。
+
+\begin{table}[htbp]
+\centering
+\caption{三维高斯地图的字段构成与本文后续章节的对应关系}
+\label{tab:theory-fields}
+\small
+\begin{tabular}{@{}llcl@{}}
+\toprule
+字段 & 维度 & 作用 & 本文何处使用 \\
+\midrule
+位置 \_xyz & 3 & 基元中心 & 字节普查、压缩（第 4 章）\\
+尺度 \_scaling & 3 & 轴长 & 各向同性统计（第 4 章）\\
+旋转 \_rotation & 4 & 四元数 & 冗余自由度分析（第 4 章）\\
+不透明度 \_opacity & 1 & $\alpha$ & 量化位宽分配（第 4 章）\\
+直流分量 \_features\_dc & 3 & 零阶颜色 & 量化与熵编码（第 4 章）\\
+高阶分量 \_features\_rest & $3(L{+}1)^2-3$ & 视角相关色 & 压缩率的主要来源（第 4 章）\\
+\midrule
+归属 unique\_kfIDs & 1 & 生命周期账本 & 状态契约（第 5 章）\\
+观测计数 n\_obs & 1 & 生命周期账本 & 状态契约（第 5 章）\\
+梯度累加 & 1 & 优化器统计 & 状态契约（第 5 章）\\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}
+\raggedright\footnotesize 上半部分是参数张量，下半部分是随参数并排存储的账本与
+优化器状态。第 5 章的契约之所以必须覆盖后两族，就是因为它们与参数张量共享
+同一个长度。
+\end{table}
+
+\section{鲁棒估计与几何一致性}
+\label{sec:theory-robust}
+
+本文第 3 章的可靠性加权建立在鲁棒估计之上，这里把要用到的结论整理成一套。
+这部分内容在统计与视觉几何里都是经典的，写在这里是为了让第 3 章的公式有出处，
+不是为了重新论证。
+
+\subsection{M 估计与影响函数}
+
+设残差为 $r$，鲁棒估计把最小二乘的 $\rho(r)=r^2/2$ 换成增长更慢的函数。
+定义影响函数
+\begin{equation}
+\psi(r) = \frac{\mathrm{d}\rho(r)}{\mathrm{d}r},
+\end{equation}
+它衡量一个观测对估计量的影响力。最小二乘的 $\psi(r)=r$ 无界，一个任意大的
+残差就能把估计拉偏。Huber 的取法是
+\begin{equation}
+\rho_H(r) =
+\begin{cases}
+r^2/2, & |r|\le \delta,\\
+\delta(|r|-\delta/2), & |r|>\delta,
+\end{cases}
+\qquad
+\psi_H(r) =
+\begin{cases}
+r, & |r|\le\delta,\\
+\delta\,\operatorname{sgn}(r), & |r|>\delta.
+\end{cases}
+\end{equation}
+影响函数在 $|r|>\delta$ 之后被截断为常数，这就是「大残差不再增加影响力」的
+数学含义。第 3 章用的 $\delta=0.1$ 就是这个截断点。
+
+Cauchy 估计走得更远，它的影响函数会回落：
+\begin{equation}
+\rho_C(r) = \frac{c^2}{2}\log\left(1+\frac{r^2}{c^2}\right),
+\qquad
+\psi_C(r) = \frac{r}{1+r^2/c^2}.
+\end{equation}
+$\psi_C$ 在 $|r|=c$ 处取极大值，之后随 $|r|$ 增大而下降。这一性质称为
+**红降（redescending）**：极大的残差反而几乎不影响估计。第 3 章的降权形式
+$w=1/(1+(d/\tau)^2)$ 就是 $\psi_C(r)/r$ 在 $c=\tau$ 时的取值。
+
+\subsection{迭代重加权最小二乘}
+
+把 $\psi$ 写成 $w(r)\cdot r$ 的形式，权重
+\begin{equation}
+w(r) = \frac{\psi(r)}{r}
+\end{equation}
+就定义了迭代重加权最小二乘（IRLS）。每轮用上一轮的残差算权重，再解一个加权
+最小二乘问题
+\begin{equation}
+\hat{\boldsymbol{\theta}}^{(t+1)} = \arg\min_{\boldsymbol{\theta}}
+\sum_i w\left(r_i(\hat{\boldsymbol{\theta}}^{(t)})\right) r_i(\boldsymbol{\theta})^2 .
+\end{equation}
+它的不动点满足 $\sum_i \psi(r_i)\,\partial r_i/\partial\boldsymbol{\theta}=0$，
+即 M 估计的正规方程。收敛性要求 $w$ 连续且有界，Huber 与 Cauchy 都满足。
+第 3 章强调「权重每次迭代重算」，就是让权重跟着残差走，而不是固定在图上的
+一张逐帧权重图。
+
+\subsection{稳健尺度与崩溃点}
+
+权重的尺度不能预先给定，因为不同场景的残差分布差别很大。常用做法是用中位数
+绝对偏差
+\begin{equation}
+\mathrm{MAD}(a) = \operatorname{median}\left(|a_i - \operatorname{median}(a)|\right),
+\end{equation}
+再乘 1.4826 使其在正态假设下与标准差一致：
+$\hat\sigma = 1.4826\,\mathrm{MAD}(a)$。
+
+选 MAD 而不是标准差的理由是崩溃点。标准差在有一个任意大的离群值时就会失效，
+崩溃点为 0；中位数的崩溃点是 50\%，MAD 继承了这个性质。第 3 章用它做归一化，
+正是为了让阈值不被少数极大残差带跑。
+
+第 3 章还加了一个地板值，因为 MAD 在近静态帧上会塌到零。这一点在数学上对应
+尺度估计的下界缺失，工程上用常数下限补偿。
+
+\subsection{几何一致性判据}
+
+物体的运动在图像上表现为观测光流与刚体流的不一致。设像素 $\mathbf{p}$ 在帧
+$t$ 的光流为 $\mathbf{f}_{\text{obs}}(\mathbf{p})$，由深度与自运动重投影得到的
+刚体流为 $\mathbf{f}_{\text{static}}(\mathbf{p})$，则不一致量为
+\begin{equation}
+a(\mathbf{p}) = \left\|\mathbf{f}_{\text{obs}}(\mathbf{p}) -
+\mathbf{f}_{\text{static}}(\mathbf{p})\right\|_2 .
+\end{equation}
+若场景完全静态且深度与位姿都准确，$a$ 应为零，实际中它被深度噪声、光流误差与
+遮挡边界抬高。因此 $a$ 不能直接当判据，必须先按帧归一化。第 3 章的
+$e_{\text{flow}}=1-\exp(-\tilde a/\sigma)$ 就是归一化之后的版本，其中
+$\tilde a=[a-\operatorname{median}(a)]_+$ 先扣掉本帧的本底，再用稳健尺度除。
+
+\subsection{轨迹对齐}
+
+评测轨迹误差前要把估计轨迹与真值对齐。本文统一用 Umeyama~\cite{umeyama} 的
+SE(3) 解，即在不改变尺度的前提下最小化
+\begin{equation}
+\min_{R\in SO(3),\,\mathbf{t}\in\mathbb{R}^3}
+\sum_{k}\left\|\mathbf{q}_k - R\,\mathbf{p}_k - \mathbf{t}\right\|^2,
+\end{equation}
+其中 $\mathbf{p}_k$ 与 $\mathbf{q}_k$ 是第 $k$ 帧的估计与真值位置。解由两组点
+的协方差矩阵的 SVD 给出，需处理反射的情况。单目方法若要不带尺度地比较，
+须改用 Sim(3)，本文所有读数都是 SE(3)，两类对齐不混引。
+
+\subsection{绝对轨迹误差}
+
+对齐之后，逐帧绝对位姿误差定义为
+\begin{equation}
+\mathrm{APE}_k = \left\|\operatorname{trans}\left(T_{\text{est},k}^{-1}T_{\text{gt},k}\right)\right\|_2,
+\end{equation}
+绝对轨迹误差是它的均方根
+\begin{equation}
+\mathrm{ATE} = \sqrt{\frac{1}{K}\sum_{k=1}^{K}\mathrm{APE}_k^2}.
+\end{equation}
+这两个量的关系要分清。ATE 是整个会话的一个数，APE 是逐帧的序列。本文第 5 章
+用逐帧 APE 之差做瞬态分解，那个量不是 ATE 的差，两者不能互换。
 
 \section{四条线的交汇与本文位置}
 \label{sec:related-convergence}
