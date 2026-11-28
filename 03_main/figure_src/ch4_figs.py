@@ -216,8 +216,44 @@ def fig_bytes() -> None:
     print("saved fig4_bytes")
 
 
+def fig_tail() -> None:
+    """取值范围膨胀比：全范围 vs 去尾稳健范围（14 张地图，逐通道）。"""
+    d = json.loads((MONOGS / "results/gs_compress/evidence/tail_census.json").read_text())
+    chans = {"xyz": "位置", "scale": "尺度", "rot3": "旋转", "f_dc": "直流色",
+             "opacity": "不透明度"}
+    names, xyz_v, sc_v = [], [], []
+    for key, label in chans.items():
+        vals = [m["groups"][key]["q0.1"]["inflation"] for m in d["maps"]
+                if key in m.get("groups", {})]
+        if vals:
+            names.append(label)
+            xyz_v.append(vals)
+
+    fig, ax = plt.subplots(figsize=(6.6, 3.2))
+    bp = ax.boxplot(xyz_v, tick_labels=names, patch_artist=True, widths=0.5,
+                    medianprops={"color": "#333", "lw": 1.4},
+                    flierprops={"marker": "o", "ms": 3.5, "alpha": 0.6,
+                                "markeredgewidth": 0})
+    for patch in bp["boxes"]:
+        patch.set_facecolor("#cfe0ee")
+        patch.set_edgecolor("#5b7d9a")
+    ax.axhline(1.0, color="#888", lw=0.8, ls="--")
+    ax.set_ylabel("范围膨胀比 ρ = 全范围 / 稳健范围", fontsize=10)
+    ax.tick_params(axis="x", labelsize=9.5)
+    ax.grid(axis="y", ls=":", lw=0.6, alpha=0.6)
+    ax.set_axisbelow(True)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    fig.tight_layout()
+    for ext in ("pdf", "png"):
+        fig.savefig(OUT / f"fig4_tail.{ext}", dpi=300, bbox_inches="tight")
+    plt.close(fig)
+    print("saved fig4_tail")
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     fig_anatomy()
     fig_tum_static()
     fig_bytes()
+    fig_tail()
