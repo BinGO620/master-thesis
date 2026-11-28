@@ -178,7 +178,7 @@ $C^+ \ge 2 \wedge C^+ > C^-$ 时晋升，在 $C^- \ge 2 \wedge C^- > C^+$ 时整
 
 \subsection{可选的语义掩码}
 
-组合配置里，一个 Mask R-CNN~\cite{maskrcnn} 人像掩码（膨胀 7 像素）有三个消费点：
+组合配置里，一个 Mask R-CNN~\cite{maskrcnn} 人像掩码（膨胀 7 像素）有三个消费点，掩码由 torchvision~\cite{torchvision} 的官方实现与预训练权重产生：
 建图损失、关键帧插入门、跟踪残差。最后一项只在跟踪的前
 $\text{warmup\_iters}$ 次迭代里起硬掩码作用，之后由软权重接管人像区域。
 
