@@ -105,6 +105,39 @@ sha256 是 `a11532f2d976`，但磁盘（及 HEAD）上的
 | 图 4.1 率失真曲线 | `fig_rd_curves.pdf` | `scripts/gs_compress/paper2_codec_tables.py` |
 | 图 4.2 反动态代价逐序列 | `fig8_dyn_cost.pdf` | 同上（源 `dyn_cost_5seq_2026-10-05.json`） |
 
+### 2.3a 基线指标总库（★ 全项目最大的单一资产）
+
+**位置**：`monogs-ours/resources/baselines/baselines_result/`
+
+**规模**：11 方法 × 18 序列 × 3 种子 = 594 条记录（每方法 54 行 × 3 个 CSV）。
+方法 = Co-SLAM / DG-SLAM / DynaGSLAM / DynaSLAM / MonoGS / NGD-SLAM /
+ORB-SLAM3 / RGD-SLAM / RoDyn-SLAM / SplaTAM / WildGS-SLAM。
+序列 = BONN 8（balloon/balloon2/crowd/crowd2/mv_no_box/mv_no_box2/person_t/person_t2）
++ TUM 10（f1_desk/f2_xyz/f3_office/f2_person/f3_wk_*/f3_st_*）。
+
+**每方法三个 CSV 的字段**：
+
+| 文件 | 字段 |
+|---|---|
+| `tracking_raw.csv` | `ate_rmse_cm`、`ate_error_std_cm`、`rpe_trans_rmse_cm`、`path_length_ratio`、`success_by_threshold`、`success_threshold_cm`、`keyframe_ate_rmse_cm` |
+| `mapping_raw.csv` | `psnr`、`ssim`、`lpips`、`depth_l1_cm`、`accuracy_cm`、`mask_type`、`method_raw_completion_cm/ratio` |
+| `efficiency_raw.csv` | `fps_end_to_end`、`tracking_fps`、`mapping_fps`、`tracking_time_ms`、`mapping_time_ms`、`gpu_memory_gb`、`num_gaussians` |
+
+每方法另有 4 个 Excel（`main_results.xlsx` 等）作人类可读版。
+
+**已消费的下游**：
+- 第 4 章表 4.1（ATE 横比）← `results/paper2_fulltable/evidence/baseline_compare.json`
+- 第 4 章表 4.2–4.6（PSNR/SSIM/LPIPS/Depth-L1/FPS/显存/基元数）← 本库直读聚合
+- 论文一表 1（18 序列 × 4 方法）← `/data/RoGS-SLAM/results/evidence/table1_18seq_ate.csv`
+- `results/paper2_fulltable/evidence/latex/` 9 张机生成表
+
+**入表前必须处理的口径（`05-coverage_report_2026-10-10.md` §5）**：
+1. 序列集不一致：基线有 `mv_no_box/mv_no_box2`，本文 stack 有 `crowd3`；公共集只有 6 条。
+2. mask 口径：**DG-SLAM 是 `static` 口径，其余是 `full`**，不可并列（实测差 4–5 dB）。
+3. 关键点方法（ORB-SLAM3/DynaSLAM/NGD-SLAM）无 mapping/显存/基元数字段，属方法不支持。
+4. `Sim(3)` 尺度列**已撤回不得使用**（`verdict_sim3_scale.md`）。
+5. DynaGSLAM 跟踪外包给 DynoSAM，3 seed 逐位相同，std=0 以单值呈现。
+
 ### 2.3 第 3、4 章表（7 张）
 
 | 章 | 表 | 源 |

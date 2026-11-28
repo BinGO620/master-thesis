@@ -1,0 +1,31 @@
+% 由 resources/baselines/baselines_result/*/efficiency_raw.csv 聚合（3 seed × 6 序列）
+% 口径：fps_end_to_end / gpu_memory_gb / num_gaussians；只报实测，不做跨方法判效
+\begin{table}[htbp]
+\centering
+\caption{六个公共 BONN 序列上的运行效率（三 seed 平均）}
+\label{tab:study2-efficiency}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+方法 & 端到端 FPS & 峰值显存 (GB) & 末态基元数 \\
+\midrule
+MonoGS & 1.79 & 0.33 & 40k \\
+SplaTAM & 0.30 & 3.83 & 3.02$\times10^6$ \\
+Co-SLAM & 1.65 & 1.11 & --- \\
+ORB\_SLAM3 & 68.14 & --- & --- \\
+RGD-SLAM & 0.66 & 6.87 & 13k \\
+WildGS-SLAM & 0.35 & 12.37 & 120k \\
+DynaGSLAM & 0.66 & 1.92 & 198k \\
+DynaSLAM & 6.42 & --- & --- \\
+NGD-SLAM & 54.75 & --- & --- \\
+RoDyn-SLAM & 1.65 & 0.89 & --- \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}
+\raggedright\footnotesize
+端到端 FPS 覆盖完整在线管线（含分段、跟踪、建图、候选准入），不含离线精修与渲染评测。
+显存与基元数只对建立稠密地图的方法有意义，关键点管线记作 ---。
+ORB-SLAM3、NGD-SLAM 与 DynaSLAM 是纯 CPU 的关键点管线，帧率高但地图是稀疏路标，
+与稠密方法不可直接比较，列入本表只为交代同批评测的范围。
+本表与跟踪精度表同批同机，但硬件负载逐次波动，FPS 只作量级参考，不作判据。
+\end{table}

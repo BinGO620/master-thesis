@@ -1,0 +1,25 @@
+% 由 resources/baselines/baselines_result/*/mapping_raw.csv 聚合（3 seed）
+\begin{table}[htbp]
+\centering
+\caption{六个公共 BONN 序列上的结构相似度 SSIM（越高越好；三 seed 均值±标准差）}
+\label{tab:study2-render-ssim}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccr@{}}
+\toprule
+方法 & balloon & balloon2 & crowd & crowd2 & person\_t & person\_t2 & 平均 \\
+\midrule
+MonoGS & 0.766$\pm$0.002 & 0.736$\pm$0.004 & 0.654$\pm$0.016 & 0.648$\pm$0.031 & 0.717$\pm$0.016 & 0.743$\pm$0.005 & 0.711 \\
+SplaTAM & 0.789$\pm$0.025 & 0.671$\pm$0.019 & 0.580$\pm$0.085 & 0.600$\pm$0.020 & 0.771$\pm$0.097 & 0.848$\pm$0.031 & 0.710 \\
+Co-SLAM & 0.504$\pm$0.006 & 0.460$\pm$0.017 & 0.337$\pm$0.009 & 0.338$\pm$0.067 & 0.426$\pm$0.011 & 0.428$\pm$0.004 & 0.416 \\
+RGD-SLAM & 0.896$\pm$0.001 & 0.892$\pm$0.003 & 0.905$\pm$0.002 & 0.915$\pm$0.000 & 0.855$\pm$0.000 & 0.834$\pm$0.004 & 0.883$^{\dagger}$ \\
+WildGS-SLAM & 0.838$\pm$0.000 & 0.796$\pm$0.003 & 0.782$\pm$0.002 & 0.745$\pm$0.004 & 0.846$\pm$0.001 & 0.844$\pm$0.001 & 0.809 \\
+DynaGSLAM & 0.824$\pm$0.000 & 0.774$\pm$0.000 & 0.700$\pm$0.001 & 0.768$\pm$0.002 & 0.512$\pm$0.002 & 0.425$\pm$0.001 & 0.667 \\
+RoDyn-SLAM & 0.591$\pm$0.006 & 0.502$\pm$0.009 & 0.558$\pm$0.003 & 0.535$\pm$0.005 & 0.554$\pm$0.011 & 0.545$\pm$0.005 & 0.547 \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{2pt}
+\raggedright\footnotesize 上标 $\dagger$ 标出序列平均最高者。与表~\ref{tab:study2-render-psnr} 同源同批。
+\end{table}

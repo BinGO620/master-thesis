@@ -1,0 +1,26 @@
+% 由 resources/baselines/baselines_result/*/mapping_raw.csv 聚合（3 seed 均值±标准差）
+% 口径：mask_type=full（全图）；DG-SLAM 为 static 口径，单列于表注说明
+\begin{table}[htbp]
+\centering
+\caption{六个公共 BONN 序列上的渲染质量：PSNR（dB，越高越好；三 seed 均值±标准差）}
+\label{tab:study2-render-psnr}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccr@{}}
+\toprule
+方法 & balloon & balloon2 & crowd & crowd2 & person\_t & person\_t2 & 平均 \\
+\midrule
+MonoGS & 19.30$\pm$0.19 & 19.17$\pm$0.10 & 15.84$\pm$0.63 & 16.51$\pm$1.17 & 17.81$\pm$0.53 & 19.68$\pm$0.56 & 18.05 \\
+SplaTAM & 17.85$\pm$0.32 & 16.82$\pm$0.30 & 15.76$\pm$1.06 & 15.39$\pm$0.67 & 18.68$\pm$1.96 & 20.69$\pm$0.76 & 17.53 \\
+Co-SLAM & 17.83$\pm$0.12 & 16.93$\pm$0.17 & 14.16$\pm$0.55 & 14.47$\pm$1.72 & 16.04$\pm$0.23 & 16.00$\pm$0.10 & 15.91 \\
+RGD-SLAM & 25.14$\pm$0.15 & 24.36$\pm$0.15 & 24.21$\pm$0.21 & 24.36$\pm$0.05 & 24.11$\pm$0.05 & 22.76$\pm$0.28 & 24.16$^{\dagger}$ \\
+WildGS-SLAM & 18.31$\pm$0.07 & 16.52$\pm$0.06 & 16.43$\pm$0.07 & 15.64$\pm$0.11 & 18.74$\pm$0.16 & 18.58$\pm$0.10 & 17.37 \\
+DynaGSLAM & 22.14$\pm$0.02 & 18.81$\pm$0.07 & 15.30$\pm$0.06 & 20.35$\pm$0.15 & 9.80$\pm$0.04 & 6.97$\pm$0.02 & 15.56 \\
+RoDyn-SLAM & 15.89$\pm$0.04 & 14.22$\pm$0.20 & 15.56$\pm$0.01 & 14.31$\pm$0.10 & 15.67$\pm$0.33 & 14.99$\pm$0.01 & 15.11 \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{2pt}
+\raggedright\footnotesize 上标 $\dagger$ 标出序列平均最高者。全部行为同一台机器、同一套复现流程、同一渲染协议（全图口径，采样子集避开关键帧格点）。DG-SLAM 的建图记录采用静态区口径（其实现只对静态背景建图），与其余各行不可直接比较，故不列入本表；它与本文第 4 章的静态区读数属同一口径，仅供内部对照。
+\end{table}

@@ -95,6 +95,9 @@ def main() -> int:
     src_tables = 0
     for f in (ROOT / "chapters").glob("*.tex"):
         src_tables += len(re.findall(r"\\begin\{table\}", f.read_text(encoding="utf-8")))
+    # tables/ 下的独立表文件由章节 \input 引入，不计入 chapters 的统计
+    for f in (ROOT / "tables").glob("*.tex"):
+        src_tables += len(re.findall(r"\\begin\{table\}", f.read_text(encoding="utf-8")))
     expected = src_tables + 1          # +1 = 封面那张两列表
     if n_tables < expected:
         fails.append(
