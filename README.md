@@ -1,56 +1,103 @@
 # master-thesis
 
-硕士学位论文写作区 + 论文史档案。对应三个研究内容，分别由三个代码仓库承载：
+硕士学位论文写作区 + 论文史档案。
+
+**《动态场景下基于 3D 高斯泼溅的可靠建图与地图维护方法研究》**
+（题目待最终定稿，见文末「待决」）
+
+## 当前状态（2026-11-30）
+
+| 项 | 数值 |
+|---|---|
+| 页数 | 102 页（A4） |
+| 正文 | 约 5.0 万汉字（50,253，不含摘要、致谢、参考文献） |
+| 图 | 18 张 |
+| 表 | 27 张 |
+| 参考文献 | 86 条，**全部被正文引用**（零僵尸条目） |
+| 编译 | 零 error、零 undefined 引用、**零 overfull box** |
+| 交付物 | `03_main/build/main.pdf`、`03_main/build/thesis.docx`（质量门通过） |
+| 进度 | 六章全部成文并已打磨；待作者通读、题目定稿、致谢本人改写 |
+
+## 三项研究内容 ↔ 四个代码仓
+
+论文的三项研究内容各对应一篇会议/期刊论文，各有一个公开的发布快照仓
+（快照仓只收已判据确认的成果，实验一律在主仓 `monogs-ours` 做）。
+
+| 章 | 研究内容 | 层 | 小论文 | 状态 | 代码仓 |
+|---|---|---|---|---|---|
+| 第 3 章 | 动态场景下的可靠性引导观测处理 | 观测层 | MMM 2027 | **已录用**（camera-ready 已交付） | [RoGS-SLAM](https://github.com/BinGO620/RoGS-SLAM) |
+| 第 4 章 | 动态场景高斯地图的表示、压缩与离线修复 | 地图层 | CVM 2027 | **在投** | [RoGS-Map](https://github.com/BinGO620/RoGS-Map) |
+| 第 5 章 | 生命周期状态一致性契约与跨会话地图接管 | 状态层 | TVC | **已投稿**（v049） | [RoGS-Takeover](https://github.com/BinGO620/RoGS-Takeover) |
+
+### 已停线（不构成本论文的研究内容）
+
+| 仓 | 内容 | 状态 |
+|---|---|---|
+| [RoGS-Densify](https://github.com/BinGO620/RoGS-Densify) | 时间感知致密化（早期研究内容三） | **2026-11-27 停线**：装置自差 96.8%（关确定性）/ 65.3%（开确定性）高于待测效应量，该轴上厘米级臂间差不可判。仓保留作探索记录 |
+
+> 早于 2026-11-28 的任何文档若把研究内容三写成「时间感知致密化」或把第 5 章
+> 指向 RoGS-Densify，均为过期描述。旧第 5 章全文已归档到
+> `04_archive/ch5_densification_2026-11-28/`。
+
+### 继承关系
 
 ```
-                 ┌────────────────────────────────────────────┐
-                 │              master-thesis（本仓）           │
-                 │   03_main/  大论文（第3/4/5章 = 三个研究内容）  │
-                 └──────┬──────────────┬──────────────┬────────┘
-                        │              │              │
-        第3章 可靠观测    │   第4章 地图表示与维护        │  第5章 地图生长
-                        ▼              ▼              ▼
-                 RoGS-SLAM        RoGS-Map        RoGS-Densify
-                (MMM 2027 录用)  (CVM 2027 在投)    (论文3 进行中)
+RoGS-SLAM（可靠观测）→ RoGS-Map（地图表示与维护）→ RoGS-Takeover（地图复用/跨会话接管）
 ```
 
-继承关系：**可靠观测 → 地图表示与维护 → 地图生长**（RoGS-Map 的 baseline 臂 =
-RoGS-SLAM 完整方法；RoGS-Densify 的实验臂继承同一方法平台）。
+- RoGS-Map 的 baseline 臂 = RoGS-SLAM 的完整方法。
+- RoGS-Takeover 的实验臂继承同一方法平台。
+- 三环是**同一张地图在三个时刻**的处理：成形之前的输入、成形之后的形态、被复用时如何被接受。
 
 ## 目录（真身 vs 副本）
 
 | 路径 | 身份 | 说明 |
 |---|---|---|
-| `03_main/` | **唯一真身** | 大论文：`main.tex` + `chapters/`（第3/4/5章）、`OUTLINE.md`（章节规划与写作纪律）、`WRITING_RULES.md`、`TERMS.md` |
-| `01_small_papers/MMM2027/` | **唯一真身** | 论文1 camera-ready 工作区（编译/图/交付物/evidence）；代码复现见 RoGS-SLAM |
-| `01_small_papers/CVM2027/` | **冻结副本** | 论文2 源已迁至 **RoGS-Map `papers/paper2/`**（唯一真身），本目录只读，勿改 |
-| `02_resources/` | 参考资料 | 审稿分析、模板、CFP |
-| `05_submission/` | **唯一真身**（2026-11-10 建） | 学位流程提交件：`school_forms/` = 中期检查报告（2026-12-14 窗）内容稿 + 官方表样副本；定稿誊入官方 Word 表后签字送审 |
-| `04_archive/` | 历史快照 | 两篇小论文的 v0–v6 版本链（只增不改） |
+| `03_main/` | **唯一真身** | 大论文：`main.tex` + `chapters/`（六章）、`OUTLINE.md`、`WRITING_RULES.md`、`TERMS.md`、`ASSETS.md`、`figures/`、`tables/`、`figure_src/` |
+| `01_small_papers/MMM2027/` | **唯一真身** | 论文一 camera-ready 工作区（编译/图/交付物/evidence）；代码复现见 RoGS-SLAM |
+| `01_small_papers/CVM2027/` | **冻结副本** | 论文二源已迁至 **RoGS-Map `papers/paper2/`**（唯一真身），本目录只读，勿改 |
+| `02_resources/` | 参考资料 | 审稿分析、学校模板、资产副本（`assets_figures` / `assets_tables` / `assets_numbers`）、三篇论文原始 bib |
+| `05_submission/` | **唯一真身**（2026-11-10 建） | 学位流程提交件：`school_forms/` = 中期检查报告（2026-12-14 窗）内容稿 + 官方表样副本 |
+| `04_archive/` | 历史快照 | 两篇小论文的 v0–v6 版本链、旧第 5 章（致密化）、Markdown 时代写作区（只增不改） |
 
 ## 各章 ↔ 证据链
 
-每章的数字与判据件在对应代码仓库内（`results/` + `evidence/`），大论文引用时按
-`OUTLINE.md` 的口径纪律注明批次与来源仓，不把数字搬进本仓。
+每章的数字与判据件在对应代码仓库内（`results/` + `evidence/`）。大论文引用时按
+`03_main/OUTLINE.md` 的口径纪律注明批次与来源仓，不把数字搬进本仓。
 
-- 第3章 ↔ RoGS-SLAM：Table 1（18 序列）由 `results/evidence/verify_table1.py` 重算核对。
-- 第4章 ↔ RoGS-Map：R33 主表 / R-D / 修复 L3 的单一事实源为其 `results/*/evidence/`。
-- 第5章 ↔ RoGS-Densify：Phase 0 / FDose 预注册与判决在 `paper3/`（预注册即判据先锁）。
+| 章 | 权威源 | 说明 |
+|---|---|---|
+| 第 3 章 | `/data/RoGS-SLAM/results/evidence/` | `table1_18seq_ate.csv`（18 序列）由 `verify_table1.py` 重算核对；因子消融见 `wpa_factorial_*` |
+| 第 4 章 | `/data/RoGS-Map/results/` + `papers/paper2/tables/` | R33 主表 / R-D / 修复 L3 的单一事实源；基线库聚合见 `monogs-ours/results/paper2_fulltable/evidence/` |
+| 第 5 章 | `monogs-ours/paper3/results/evidence/` | 两份判读 JSON（`contract_full_judge_2026-11-14.json`、`contract_pair2_judge_2026-11-15.json`）、契约预注册件、W1 缺陷重放 |
 
-## 已知过期引用（如实登记）
+**跨章数字纪律**：第 3 章（MMM 批次，4 场景）与第 4 章（CVM 批次，7 序列）的读数
+不可直接并列；第 5 章的仪器口径与部署口径永不混引。批次差异在结论章（`ch6`）
+有显式交代。
 
-`03_main/OUTLINE.md` 等文件里指向 monogs-ours 内部路径的引用（如 `../../paper3/PROBLEM.md`）
-在新仓结构下已过期——对应内容已分别迁往 RoGS-Densify（`paper3/`）与本仓。修订章节时顺手更新。
-
-## 编译
+## 编译与导出
 
 ```bash
-cd 03_main && ./build.sh          # 大论文
-cd 01_small_papers/MMM2027/paper_rev1_camera_ready && TECTONIC=/data/conda_envs/tex/bin/tectonic ./build.sh
+cd 03_main && ./build.sh          # 大论文 → build/main.pdf
+cd 03_main && ./tools/to_docx.sh  # → build/thesis.docx（含质量门）
+
+# 论文一 camera-ready
+cd 01_small_papers/MMM2027/paper_rev1_camera_ready && \
+  TECTONIC=/data/conda_envs/tex/bin/tectonic ./build.sh
 ```
 
 ## 纪律
 
 - 两篇小论文的会议源与大论文章节的关系见 `03_main/OUTLINE.md` §六（会议论文不直接搬入）。
+- 数字零手抄：正文每个实验数字都要能追到具体工件（`WRITING_RULES.md` 六）。
 - `04_archive/` 只增不改：每到一个里程碑整份冻结快照。
-- MMM2027 camera-ready 硬截止 2026-11-01，交付前不动 `deliverable/`。
+- MMM2027 camera-ready 硬截止 2026-11-01，交付后不动 `deliverable/`。
+
+## 待决
+
+| 事项 | 现状 |
+|---|---|
+| **论文题目** | `main.tex` 现用「基于 3D 高斯泼溅的动态场景 SLAM 研究」（标注为占位）；中期报告（2026-12-14）登记的开题题目是「动态场景下基于 3D 高斯泼溅的可靠建图与地图维护方法研究」，并声明「题目无变更」。两者需对齐，改题是否走学校变更流程待定 |
+| **致谢** | `03_main/frontmatter/acknowledgement.tex` 为 AI 起草稿，须由作者本人逐句改写（`WRITING_RULES.md` 十一） |
+| **封面与附录** | 封面学号/培养单位、附录「参加项目」「获奖情况」仍为占位，须本人填 |
+| **push** | 本地 `main` 领先 `origin/main` 若干提交（`git rev-list --count origin/main..main` 查看），待作者核对后推送 |
