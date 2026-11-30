@@ -21,24 +21,28 @@
 
 \vspace{1\baselineskip}
 
-本文研究动态场景下基于三维高斯泼溅的同时定位与地图构建。动态内容让这套表示在
-三个时刻失效，即地图成形之前的输入、成形之后的形态、被复用时的接受方式。本文
-把「哪些内容值得信」拆成三个可检验的命题。
+动态场景下的同时定位与地图构建需在大量非刚体运动干扰中维持位姿估计与场景重建。
+三维高斯泼溅以显式基元表示场景，渲染效率与几何可解释性俱佳，但逐基元参数迭代
+与在线生长使系统对不可信观测格外敏感。
 
-观测层以光流与刚体流的不一致构造逐像素静态置信度，经稳健归一化与有下界的
-柯西降权进入跟踪与候选确认。权重只降不升、最多衰减十倍、永不移除，掩码出错
-也不会抹掉真实结构。人群序列的轨迹误差从 86.5 与 147.5 厘米降到 2.3 与 2.2 厘米。
+现有做法主要在运行期以语义分割或几何判据把动态观测二值剔除。这类方案依赖类别先验，
+在动态占比高或先验失效时退化；被剔除的区域不产生地图内容，掩码出错便不可恢复。
+留存的地图缺少错误来源分析，跨会话复用时逐基元状态没有初始化规范。
 
-地图层把运行后的地图当作独立对象。基元字节三成是渲染器不读的记账字段；
-三个免训练压缩工作点覆盖 6 到 15 倍，中间点 8.77 倍只掉 0.06 分贝；被抹除的
-动态内容值 17.9 到 22.2 分贝，离线修复以 21 格全部过门装回。
+本文把高斯地图视为同一对象在成形之前、成形之后与被复用三个时刻上的处理，提出三层
+机制。观测层以光流与刚体流的不一致构造逐像素静态置信度，经稳健归一化与有下界的
+柯西降权进入跟踪与候选确认，权重只降不升、最多衰减十倍、永不移除，掩码误判因而不致
+抹除真实结构。地图层把运行后的地图作为独立对象，刻画字节构成与几何统计，给出三个
+免训练压缩工作点与一个离线动态修复算子。状态层定义生命周期一致性契约，要求参数张量、
+账本与优化器统计量的基数全程一致，并把载入当作参数变异的一种。
 
-状态层定义生命周期一致性契约，要求参数、账本与优化器统计量的基数
-全程一致，载入被当作参数变异的一种。缺陷定位到一行，修复后两对场景共六条
-接管运行全部跑满，守卫零触发。
+实验覆盖十八条序列与十一套可复现系统，含一百二十次预注册因子消融。人群序列轨迹误差
+从 86.5 与 147.5 厘米降到 2.3 与 2.2 厘米；压缩 8.77 倍时全图仅损失 0.06 分贝；被抹除
+的动态内容值 17.9 到 22.2 分贝，离线修复二十一格全部过门；两对跨会话场景六条接管
+运行全部完成，守卫零触发。
 
-结论建立在十八条序列、十一套复现系统与一百二十次预注册消融上。
-三层合起来说明，动态场景的高斯地图可以被系统地信任，前提是拆开检验。
+三层机制表明，动态场景的高斯地图可以被系统地信任，前提是把「可信」拆成输入、形态
+与状态三个可分别检验的部分。
 
 \vspace{1\baselineskip}
 \keywords{动态场景同时定位与建图；三维高斯泼溅；可靠性加权；地图压缩；生命周期一致性}
@@ -51,38 +55,38 @@
 
 \vspace{1\baselineskip}
 
-This thesis studies simultaneous localization and mapping with 3D Gaussian
-splatting in dynamic scenes. Dynamic content makes this representation fail at
-three moments: the input from which the map is formed, the form the map takes
-after the run, and the way it is accepted when reused. We split the question of
-what should be trusted into three propositions that can be tested separately.
+Simultaneous localization and mapping in dynamic scenes must maintain pose
+estimation and scene reconstruction under substantial non-rigid motion. 3D
+Gaussian splatting represents a scene with explicit primitives, but its
+per-primitive updates and online growth make it unusually sensitive to
+untrustworthy observations.
 
-The observation layer builds a per-pixel static confidence from the
-disagreement between observed optical flow and the flow a rigid scene would
-produce, and feeds it through robust normalisation and a floored Cauchy
-down-weight into tracking and candidate confirmation. The weight only
-decreases, attenuates by at most a factor of ten, and never removes an
-observation. On the crowd sequences the trajectory error falls from 86.5 and
-147.5\,cm to 2.3 and 2.2\,cm.
+Existing approaches remove dynamic observations binary-wise using semantic
+segmentation or a geometric criterion. Such schemes depend on category priors
+and degrade when the dynamic fraction is high or the prior fails; the removed
+regions contribute no map content, and an erroneous mask cannot be undone. The
+retained map is rarely analysed for error provenance, and no initialisation rule
+exists for its per-primitive state when reused.
 
-The map layer treats the resulting map as an object in its own right. Three
-tenths of the primitive bytes are bookkeeping fields the rasteriser never
-reads; three compression operating points that need no retraining span 6 to 15
-times, with the middle point at 8.77 times losing 0.06\,dB; the dynamic content
-removed by the anti-dynamic paradigm is worth 17.9 to 22.2\,dB on a frozen map,
-and offline repair puts it back with all 21 cells passing their gates.
+This thesis treats that map as one object at three moments: before formation,
+after formation, and on reuse. The observation layer builds a per-pixel static
+confidence from the disagreement between optical flow and rigid-body flow, and
+feeds it through robust normalisation and a floored Cauchy down-weight into
+tracking and candidate confirmation; the weight only decreases, attenuates by at
+most ten times, and never removes an observation, so an erroneous mask cannot
+erase real structure. The map layer characterises the retained map's byte
+composition and geometry, and provides three training-free compression points
+plus an offline repair operator. The state layer defines a lifecycle consistency
+contract requiring parameter tensors, the ledger and optimiser statistics to
+keep equal cardinality, and treats map loading as one kind of parameter
+mutation.
 
-The state layer defines a lifecycle state consistency contract that keeps the
-parameter tensors, the ledger and the optimiser statistics equal in
-cardinality, and it treats loading as one kind of parameter mutation. The defect
-reduces to a single line; after the repair, six takeover runs over two
-cross-session pairs complete their full sessions with zero guard triggers.
-
-Every conclusion above rests on measured readings from eighteen sequences,
-eleven reproduced systems and one hundred and twenty preregistered ablation
-runs. Together the three layers show that a Gaussian map of a dynamic scene can
-be trusted systematically, provided that trust is split into parts that can be
-checked separately.
-
-\vspace{1\baselineskip}
+The experiments cover eighteen sequences and eleven reproduced systems, with one
+hundred and twenty preregistered factor ablations. On the crowd sequences the
+trajectory error falls from 86.5 and 147.5\,cm to 2.3 and 2.2\,cm; compression
+at 8.77 times loses only 0.06\,dB; erased dynamic content is worth 17.9 to
+22.2\,dB on a frozen map, and offline repair passes all twenty-one gates; six
+takeover runs complete with zero guard triggers. The three layers show that such
+a map can be trusted systematically once trust is split into inputs, form and
+state.
 \keywordsen{Dynamic SLAM; 3D Gaussian splatting; reliability weighting; map compression; lifecycle consistency}

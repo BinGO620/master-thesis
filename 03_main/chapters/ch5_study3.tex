@@ -190,7 +190,7 @@ n(P_1)=\cdots=n(P_6)=n(L_1)=\cdots=n(L_9)=n(O_1)=n(O_2)=N .
 
 参数张量的变化由三类算子产生。定义
 
-**追加**算子 $\mathrm{Append}$：给定新基元的参数块 $p\in\mathbb{R}^{m\times6}$
+\textbf{追加算子} $\mathrm{Append}$：给定新基元的参数块 $p\in\mathbb{R}^{m\times6}$
 与账本块 $\ell\in\mathbb{R}^{m\times9}$，
 \begin{equation}
 \mathrm{Append}(\mathcal{S}, p, \ell) = \left(P \oplus p,\; L \oplus \ell,\;
@@ -199,7 +199,7 @@ O \oplus o\right),
 其中 $\oplus$ 表示沿基元维拼接，$o$ 是优化器为新基元分配的统计量。
 追加算子保持 $\Phi$ 的条件很直接：三个拼接的增量行数都是 $m$。
 
-**收缩**算子 $\mathrm{Prune}$：给定掩码 $M\in\{0,1\}^N$，
+\textbf{收缩算子} $\mathrm{Prune}$：给定掩码 $M\in\{0,1\}^N$，
 \begin{equation}
 \mathrm{Prune}(\mathcal{S}, M) = \left(P[M],\; L[M],\; O[M]\right),
 \end{equation}
@@ -207,14 +207,14 @@ $P[M]$ 表示按掩码保留的行。只要三个族用同一个 $M$，$\Phi$ �
 这里的条件是「同一个 $M$」，而不是「三个族各用一个合法的 $M$」。后者会让
 长度相同而内容错位，比长度不等更难发现。
 
-**载入**算子 $\mathrm{Load}$：给定一张存档地图的参数块 $p^*$ 与账本块 $\ell^*$，
+\textbf{载入算子} $\mathrm{Load}$：给定一张存档地图的参数块 $p^*$ 与账本块 $\ell^*$，
 \begin{equation}
 \mathrm{Load}(\mathcal{S}, p^*, \ell^*) =
 \left(p^*,\; \mathcal{I}(\ell^*),\;
 \mathrm{Rebuild}(p^*)\right),
 \end{equation}
 其中 $\mathcal{I}$ 是账本的载入初始化，$\mathrm{Rebuild}$ 从参数重建优化器
-统计量。载入算子与追加算子的区别在于它**替换**而非拼接，因此必须显式保证
+统计量。载入算子与追加算子的区别在于它替换而非拼接，因此必须显式保证
 $n(p^*)=n(\mathcal{I}(\ell^*))=n(\mathrm{Rebuild}(p^*))$。
 
 \paragraph{不变量在三条路径上的保持}
@@ -223,7 +223,7 @@ $n(p^*)=n(\mathcal{I}(\ell^*))=n(\mathrm{Rebuild}(p^*))$。
 长度都等于 $n(p^*)$，则对任意算子序列，$\Phi$ 恒真。
 
 证明按算子逐个验证。追加与收缩的情形如上所述，只需增量或掩码在各族间一致。
-载入的情形依赖一个额外前提：优化器统计量必须从**载入后的参数**重建，而不是
+载入的情形依赖一个额外前提：优化器统计量必须从载入后的参数重建，而不是
 沿用载入前的。这一点正是第 5.4 节那个缺陷的所在。
 
 把三条路径并起来看，契约的保持条件可以写成一句更抽象的话：
@@ -243,7 +243,7 @@ $\mathcal{S}_{\text{native}}$ 是在同一会话里由追加算子造出同样�
 \forall T \in \{\mathrm{Append}, \mathrm{Prune}\},\quad
 \Phi(T(\mathcal{S}_{\text{load}})) = \Phi(T(\mathcal{S}_{\text{native}})) = \text{true},
 \end{equation}
-且两者的账本字段在**语义**上同构，即归属关键帧都是整数且终身不变、观测计数
+且两者的账本字段在语义上同构，即归属关键帧都是整数且终身不变、观测计数
 都从零开始、谱系都标为未跟踪。这里的同构不是数值相等，而是「字段的语义类型
 一致」。这正是修复时把归属关键帧从占位语义改成整数语义的原因：语义类型不对，
 下游路径就得写特例。
@@ -263,7 +263,7 @@ $\mathcal{S}_{\text{native}}$ 是在同一会话里由追加算子造出同样�
 \text{健康} \iff \Phi \text{ 恒真} \;\wedge\; \sum_{j=1}^{3} c_j = 0 ,
 \end{equation}
 其中 $c_j$ 是第 $j$ 处修复的触发计数。这个定义比单纯的 $\Phi$ 更强，因为它
-要求状态**从未**需要被修复。
+要求状态从未需要被修复。
 
 \begin{table}[htbp]
 \centering

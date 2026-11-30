@@ -195,7 +195,7 @@ NeRF-SLAM~\cite{nerslam} 则把辐射场与稠密单目 SLAM 结合。这些工�
 LT-mapper~\cite{ltmapper}，它用多会话位姿图组织不同时段的点云；
 多会话高斯地图一侧有 Chain-SLAM~\cite{chainslam}、MAGiC-SLAM~\cite{magicslam}
 与 OminiMAG-SLAM~\cite{ominimag}，它们把不同会话或不同智能体的高斯子图对齐
-后统一优化。这些工作的共同关注点是**几何对齐**，即怎样把两张图摆到同一个
+后统一优化。这些工作的共同关注点是几何对齐，即怎样把两张图摆到同一个
 坐标系里；它们都默认各子图内部的逐基元状态是自洽的，因此没有处理载入时的
 状态初始化问题。
 
@@ -343,7 +343,7 @@ Cauchy 估计走得更远，它的影响函数会回落：
 \psi_C(r) = \frac{r}{1+r^2/c^2}.
 \end{equation}
 $\psi_C$ 在 $|r|=c$ 处取极大值，之后随 $|r|$ 增大而下降。这一性质称为
-**红降（redescending）**：极大的残差反而几乎不影响估计。第 3 章的降权形式
+红降（redescending）指极大的残差反而几乎不影响估计。第 3 章的降权形式
 $w=1/(1+(d/\tau)^2)$ 就是 $\psi_C(r)/r$ 在 $c=\tau$ 时的取值。
 
 \subsection{迭代重加权最小二乘}
