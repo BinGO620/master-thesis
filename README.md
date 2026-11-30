@@ -39,6 +39,34 @@
 > 指向 RoGS-Densify，均为过期描述。旧第 5 章全文已归档到
 > `04_archive/ch5_densification_2026-11-28/`。
 
+### 本地目录约定（2026-11-30 起）
+
+`/data/` 下五个仓并列，前四个是长期维护对象，第五个是实验大本营：
+
+| 路径 | 角色 | 维护方式 |
+|---|---|---|
+| `/data/RoGS-SLAM` | 研究内容一（MMM 2027 已录用） | **独立可复现**，本地 ↔ GitHub 双向 |
+| `/data/RoGS-Map` | 研究内容二（CVM 2027 在投） | 同上 |
+| `/data/RoGS-Takeover` | 研究内容三（TVC 已投稿 v049） | 同上 |
+| `/data/master-thesis` | 毕业论文 | 同上 |
+| `/data/monogs-ours` | **实验大本营**（唯一做实验的地方） | 按需取用与查阅；不作发布仓 |
+
+**独立可复现的含义**：三个研究内容仓各自带代码、配置、回归测试与复现文档
+（`README.md` + `REPRODUCING.md` + `PROVENANCE.md`），可以在不访问
+`monogs-ours` 的前提下 clone、建环境、跑出论文主张对应的读数。
+
+**已知的非自足部分**（如实登记，不视为缺陷）：
+
+| 项 | 说明 |
+|---|---|
+| 逐 run 原始数据 | 三个仓均不含 `results/**`（体量 10–20 GB 级）。跑批数据在 `monogs-ours/results/`，按 `PROVENANCE.md` 的路径指针回查 |
+| 内部研究记录 | 判决件、预注册件、账本、会话笔记留在 `monogs-ours`，属研究过程记录，不进发布仓；TVC 的逐帧轨迹另作 Online Resource 1 随稿提交 |
+| CUDA 子模块 | `diff-gaussian-rasterization` 与 `simple-knn` 不 vendor，按 `REPRODUCING.md` 从上游 clone |
+| 数据集 | Bonn RGB-D Dynamic / TUM RGB-D 由用户自行下载，仓内只留 `datasets/` 链接位 |
+
+> 因此「独立可复现」指**代码与协议层自足**（读论文主张所需的一切都能在仓内找到
+> 入口），不指**产出层自足**（重新产出全部原始读数需要 `monogs-ours` 的数据）。
+
 ### 继承关系
 
 ```
