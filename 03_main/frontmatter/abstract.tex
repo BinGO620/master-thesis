@@ -25,9 +25,9 @@
 三个时刻失效，即地图成形之前的输入、成形之后的形态、被复用时的接受方式。本文
 把「哪些内容值得信」拆成三个可检验的命题。
 
-观测层以光学流与刚体流的不一致构造逐像素静态置信度，经稳健归一化与有下界的
-柯西降权进入跟踪与候选确认。权重只降不升、最多衰减十倍、永不移除，因此不会出现掩码出错
-连真实结构一并抹掉的风险。人群序列的轨迹误差从 86.5 与 147.5 厘米降到 2.3 与 2.2 厘米。
+观测层以光流与刚体流的不一致构造逐像素静态置信度，经稳健归一化与有下界的
+柯西降权进入跟踪与候选确认。权重只降不升、最多衰减十倍、永不移除，掩码出错
+也不会抹掉真实结构。人群序列的轨迹误差从 86.5 与 147.5 厘米降到 2.3 与 2.2 厘米。
 
 地图层把运行后的地图当作独立对象。基元字节三成是渲染器不读的记账字段；
 三个免训练压缩工作点覆盖 6 到 15 倍，中间点 8.77 倍只掉 0.06 分贝；被抹除的
@@ -37,10 +37,11 @@
 全程一致，载入被当作参数变异的一种。缺陷定位到一行，修复后两对场景共六条
 接管运行全部跑满，守卫零触发。
 
+结论建立在十八条序列、十一套复现系统与一百二十次预注册消融上。
 三层合起来说明，动态场景的高斯地图可以被系统地信任，前提是拆开检验。
 
 \vspace{1\baselineskip}
-\keywords{动态同步定位与建图；三维高斯泼溅；可靠性加权；地图压缩；生命周期一致性}
+\keywords{动态场景同时定位与建图；三维高斯泼溅；可靠性加权；地图压缩；生命周期一致性}
 
 \newpage
 
@@ -77,8 +78,10 @@ cardinality, and it treats loading as one kind of parameter mutation. The defect
 reduces to a single line; after the repair, six takeover runs over two
 cross-session pairs complete their full sessions with zero guard triggers.
 
-Together the three layers show that a Gaussian map of a dynamic scene can be
-trusted systematically, provided that trust is split into parts that can be
+Every conclusion above rests on measured readings from eighteen sequences,
+eleven reproduced systems and one hundred and twenty preregistered ablation
+runs. Together the three layers show that a Gaussian map of a dynamic scene can
+be trusted systematically, provided that trust is split into parts that can be
 checked separately.
 
 \vspace{1\baselineskip}

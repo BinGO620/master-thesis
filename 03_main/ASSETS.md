@@ -1,10 +1,12 @@
 # 资产索引（ASSETS）
 
 > 本文件是毕业论文所有图、表、关键数字的**可追溯索引**。每一行必须能按
-> 「源 → 生成器 → 数据」三点走通：任取一张图，用生成器脚本能重新生成，
-> 且抽出的文本与入库版本一致。
+> 「源 → 生成器 → 数据」三点走通：任取一张图，能指出它由哪个脚本、哪份工件产出，
+> 或者从哪个仓复制而来（见 §2.2a 的 8 张跨仓/裁切图）。
 >
-> 状态：**第 5 章（研究内容三）已完成**（2026-11-28）；第 3、4 章待建。
+> 状态：**六章全部成文并已打磨**（2026-11-30）；第 3、4、5 章图表均已建立。
+> 18 图 27 表中，第 5 章的 5 图 4 表由生成器可复跑，其余为跨仓复制、
+> PDF 裁切或本仓 `figure_src/` 脚本产出（详见 §三）。
 >
 > 数字零手抄纪律（`WORKFLOW.md` 铁律 2）：本索引里的数字一律指出自哪个
 > 工件文件，不复制数值本体——数值本体在源工件里，避免两处维护。
@@ -12,7 +14,11 @@
 ## 一、第 5 章资产（来源仓 = `monogs-ours`，对应 TVC 论文 v049）
 
 章归属说明：第 5 章改写为「生命周期状态一致性契约与跨会话地图接管」，
-以 `papers/paper3/`（TVC 投稿件 v049）为权威源。下表 5 图 8 表**全部**归第 5 章。
+以 `papers/paper3/`（TVC 投稿件 v049）为权威源。下表 5 图 8 表来源仓为 paper3；
+毕业论文实际采用其中 4 图（guard_takeover、contract_architecture、cost_transient、
+map_appearance）与 4 表（takeover、gates、transient、map_composition），
+`intro_teaser` 未进论文，`tab_baselines`/`tab_rootcause`/`tab_efficiency` 改由
+论文内联手写或另源聚合。
 
 ### 1.1 图（5 张）
 
@@ -85,25 +91,41 @@ sha256 是 `a11532f2d976`，但磁盘（及 HEAD）上的
 
 ## 二、第 3、4 章资产（2026-11-28 建立）
 
-### 2.1 第 3 章图（2 张）
+### 2.1 第 3 章图（4 张）
 
 | 图 | 源 | 生成方式 |
 |---|---|---|
 | 图 3.1 可靠性信号通路 | MMM2027 camera-ready PDF 第 5 页，Fig. 2 区域 | 从 PDF 裁切渲染为 220dpi PDF（`figures/ch3_reliability_signal.pdf`） |
-| 图 3.2 各配置的最终地图 | 同上，第 6 页 Fig. 3 区域 | 从 PDF 裁切渲染为 300dpi PDF（`figures/ch3_map_appearance.pdf`） |
+| 图 3.2 因子消融 | `figure_src/ch3_figs.py::fig_factorial` | 读 `RoGS-SLAM/results/evidence/wpa_factorial_readout.json` |
+| 图 3.3 各配置的最终地图 | 同上，第 6 页 Fig. 3 区域 | 从 PDF 裁切渲染为 300dpi PDF（`figures/ch3_map_appearance.pdf`） |
+| 图 3.4 TUM 动态序列分布 | `figure_src/ch3_figs.py::fig_tum_dynamic` | 读 `resources/baselines/baselines_result/*/tracking_raw.csv` |
 
 **说明**：论文一的图是 TikZ 矢量绘图，源仓 `RoGS-SLAM/` 内没有独立图文件，
 `01_small_papers/MMM2027/paper_rev1_camera_ready/body.tex` 里是绘图代码。
 因此采用「从 camera-ready PDF 高分辨率裁切」的方式取图，不是从数据重绘。
 两张图都不是数据图（一张是通路示意，一张是渲染对比），裁切不影响数字可追溯性。
-**若要矢量源，需从 `body.tex` 的 TikZ 代码重新编译**——待办。
+矢量原件在 `01_small_papers/MMM2027/figures/`（`fig2_reliability.pdf`、
+`fig3_map_comparison.pdf`），可直接替换当前栅格版。
 
-### 2.2 第 4 章图（2 张）
+### 2.2 第 4 章图（6 张）
 
-| 图 | 源（`RoGS-Map/papers/paper2/figs/`） | 生成器 |
+| 图 | 源 | 生成器 |
 |---|---|---|
-| 图 4.1 率失真曲线 | `fig_rd_curves.pdf` | `scripts/gs_compress/paper2_codec_tables.py` |
-| 图 4.2 反动态代价逐序列 | `fig8_dyn_cost.pdf` | 同上（源 `dyn_cost_5seq_2026-10-05.json`） |
+| 图 4.1 五个属性通道的范围膨胀比 | `figure_src/ch4_figs.py::fig_tail` | 读 `anatomy_census.json` + `tail_census.json` |
+| 图 4.2 基元的字节构成 | `figure_src/ch4_figs.py::fig_bytes` | 硬编码 80 字节结构（无外部数据） |
+| 图 4.3 地图几何统计 | `figure_src/ch4_figs.py::fig_anatomy` | 读 `anatomy_census.json` |
+| 图 4.4 率失真曲线 | `RoGS-Map/papers/paper2/figs/fig_rd_curves.pdf` | 跨仓复制；源生成器 `scripts/gs_compress/make_figs.py` |
+| 图 4.5 TUM 静态序列分布 | `figure_src/ch4_figs.py::fig_tum_static` | 读 `resources/baselines/baselines_result/*/tracking_raw.csv` |
+| 图 4.6 反动态代价逐序列 | `RoGS-Map/papers/paper2/figs/fig8_dyn_cost.pdf` | 跨仓复制；源 `scripts/02_analysis/paper2_new_figs_2026_10_12.py` |
+
+### 2.2a 无本仓生成器的图（8 张）
+
+`ch3_reliability_signal`、`ch3_map_appearance`（MMM2027 PDF 裁切）、
+`ch4_rd_curves`、`ch4_dyn_cost`、`ch5_guard_takeover`、`ch5_contract_architecture`、
+`ch5_cost_transient`、`ch5_map_appearance`（跨仓复制）。
+这 8 张图在毕业论文仓内无法一键重生成，源头分别是
+`/data/RoGS-SLAM`、`/data/RoGS-Map`、`monogs-ours/papers/paper3/figs/`。
+矢量原件：第 3 章两张在 `01_small_papers/MMM2027/figures/` 下可直接替换。
 
 ### 2.3a 基线指标总库（★ 全项目最大的单一资产）
 
@@ -138,7 +160,7 @@ ORB-SLAM3 / RGD-SLAM / RoDyn-SLAM / SplaTAM / WildGS-SLAM。
 4. `Sim(3)` 尺度列**已撤回不得使用**（`verdict_sim3_scale.md`）。
 5. DynaGSLAM 跟踪外包给 DynoSAM，3 seed 逐位相同，std=0 以单值呈现。
 
-### 2.3 第 3、4 章表（7 张）
+### 2.3 第 3、4 章表（16 张：第 3 章 5 + 第 4 章 11）
 
 | 章 | 表 | 源 |
 |---|---|---|
@@ -154,23 +176,40 @@ ORB-SLAM3 / RGD-SLAM / RoDyn-SLAM / SplaTAM / WildGS-SLAM。
 数字来自源仓的程序化提取件，`RoGS-Map/PROVENANCE.md` 记录了逐格核验。
 若要达到第 5 章那种「生成器可复跑」的标准，需要把生成器搬进来——**待办**。
 
-### 2.4 第 1 章图（1 张）
+### 2.4 第 1 章图（2 张）
 
 | 图 | 生成器 |
 |---|---|
-| 图 1.1 三研究内容的系统定位 | `03_main/figure_src/fig1_architecture.py`（matplotlib 框图，非数据图） |
+| 图 1.1 四条线索的空缺与三项工作的对应 | `03_main/figure_src/fig1_gaps.py`（matplotlib 框图，非数据图） |
+| 图 1.2 三研究内容的系统定位 | `03_main/figure_src/fig1_architecture.py`（matplotlib 框图，非数据图） |
 
 2026-11-28 修正：图内标签曾与现役工作不符（研究内容二写成 SWBA、三写成致密化），
 已按第 1 章 §1.3 重写并与正文/摘要/结论逐字对齐。
 
+### 2.5 图生成器清单（本仓 5 个脚本，覆盖 10 张图）
+
+| 脚本 | 产出 |
+|---|---|
+| `fig1_gaps.py` | 图 1.1 |
+| `fig1_architecture.py` | 图 1.2 |
+| `ch3_figs.py` | 图 3.2、3.4 |
+| `ch4_figs.py` | 图 4.1、4.2、4.3、4.5 |
+| `ch5_figs.py` | 图 5.3、5.5 |
+
+其余 8 张见 §2.2a，无本仓生成器。
+
 ## 三、抽检记录（2026-11-28 实测）
 
-按方案验收标准「任取一张图能用脚本重新生成且文本一致」执行，全部通过：
+对 paper3 来源的 5 张图与 8 张表执行「重跑生成器、比对文本」抽检，全部通过：
 
 | 抽检项 | 操作 | 结果 |
 |---|---|---|
 | 5 张图重生成 | 逐个跑 `fig_*.py` | 全部正常产出；provenance JSON **逐字节不变**；PDF 仅元数据时间戳不同（字节数相同），`pdftotext` 抽出的文本**逐字相同** |
 | 8 张表重生成 | 跑 `gen_eval_tables.py` | 全部正常产出；仅 `[sens]` 注释行 sha256 变化，数字行零改动 |
+
+本仓 `figure_src/` 的 5 个脚本（覆盖 10 张图）未做同等严格抽检；
+其中 `ch3_figs.py`、`ch4_figs.py` 依赖 `/data/RoGS-SLAM`、`/data/RoGS-Map`
+与 `resources/baselines/` 的路径，跨机复跑前需先确认这些路径存在。
 
 复跑命令（在 `monogs-ours/` 根目录）：
 

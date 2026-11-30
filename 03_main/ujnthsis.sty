@@ -54,8 +54,14 @@
      {\relax}}   % 都没有就保持 ctex 默认西文字体
 
 \RequirePackage{geometry}
+% headheight 取 25pt（2026-11-30）。原值 15pt 是按「单线页眉」估的，但本样式在
+% 下方用 \fancyhead + 自绘双线（0.8pt 粗线 + 1pt 间隔 + 0.3pt 细线）重建页眉，
+% 实际占用比 15pt 多约 9.6pt，于是每个满页都报
+% 「Overfull \vbox (9.6pt too high)」（46 处）。把 headheight 提到 25pt 后，
+% 页眉盒与版心盒不再重叠；geometry 会相应缩小 \textheight，页数因此略增，
+% 属于预期，不是内容变多。
 \geometry{a4paper, top=2.5cm, bottom=2.5cm, left=3cm, right=2.5cm,
-          headheight=15pt, headsep=0.5cm, footskip=1cm}
+          headheight=25pt, headsep=0.5cm, footskip=1cm}
 
 \RequirePackage{fancyhdr}
 \RequirePackage{titlesec}

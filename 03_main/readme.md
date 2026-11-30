@@ -5,7 +5,7 @@
 | 路径 | 做什么 |
 |---|---|
 | `WRITING_RULES.md` | **动笔前必读**。降 AI 率的硬规则，最高写作约束 |
-| `OUTLINE.md` | 论文大纲与研究内容规划。三个研究内容尚未定稿，见其中「待决问题」 |
+| `OUTLINE.md` | 论文大纲与研究内容规划。三项研究内容已定稿，见其中 §三 |
 | `main.tex` | 主文件，串起所有章节 |
 | `ujnthsis.sty` | 版式定义，参数抄自学校硕士模板 |
 | `build.sh` | 编译，产物在 `build/` |
@@ -17,7 +17,8 @@
 
 ## 当前状态
 
-骨架可编译，15 页，全是占位内容。三个研究内容没定，章节标题都是临时的。
+六章全部成文并已定稿打磨：**102 页、18 图、27 表、86 条参考文献（零僵尸条目）**、
+正文约 4.97 万汉字。编译零 error、零 undefined 引用、零 overfull box。
 
 ## 常用命令
 
@@ -40,4 +41,4 @@ python3 tools/check_style.py chapters/     # 写作风格自检（标点/套话/
 - 编译器：`/data/conda_envs/tex/bin/tectonic`（0.17.0，xelatex 系，中文可用）
 - 字体：本机没有 SimSun/SimHei/Times New Roman，样式会自动回退到
   Noto Serif/Sans CJK SC 与 Latin Modern。**版面预览用，定稿排版要用真字体再排一次。**
-- 导出 docx：见 `tools/to_docx.sh`（待建）
+- 导出 docx：`./tools/to_docx.sh`（含质量门：图必须是 PNG、交叉引用不留 `??`、不残留 LaTeX 命令）
