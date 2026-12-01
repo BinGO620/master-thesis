@@ -29,17 +29,19 @@
 在动态占比高或先验失效时退化；被剔除的区域不产生地图内容，掩码出错便不可恢复。
 留存的地图缺少错误来源分析，跨会话复用时逐基元状态没有初始化规范。
 
-本文把高斯地图视为同一对象在成形之前、成形之后与被复用三个时刻上的处理，提出三层
-机制。观测层以光流与刚体流的不一致构造逐像素静态置信度，经稳健归一化与有下界的
-柯西降权进入跟踪与候选确认，权重只降不升、最多衰减十倍、永不移除，掩码误判因而不致
-抹除真实结构。地图层把运行后的地图作为独立对象，刻画字节构成与几何统计，给出三个
-免训练压缩工作点与一个离线动态修复算子。状态层定义生命周期一致性契约，要求参数张量、
-账本与优化器统计量的基数全程一致，并把载入当作参数变异的一种。
+针对观测不可信，本文在观测层以光流与刚体流的不一致构造逐像素静态置信度，经稳健
+归一化与有下界的柯西降权进入跟踪与候选确认；权重只降不升、最多衰减十倍、永不移除，
+掩码误判因而不致抹除真实结构。但降权只是压制而非消除，未判清的观测仍会随建图沉淀
+进地图，于是问题从「哪些观测可信」转为「这张地图留下了什么」。为此地图层把运行后的
+地图作为独立对象，刻画其字节构成与几何统计，给出三个免训练压缩工作点与一个离线
+动态修复算子。而地图能被反复分析的前提，是它能跨越会话继续使用；此前这一前提并不
+成立，载入即崩溃。状态层因此定义生命周期一致性契约，要求参数张量、账本与优化器
+统计量的基数全程一致，并把载入当作参数变异的一种。
 
 实验覆盖十八条序列与十一套可复现系统，含一百二十次预注册因子消融。人群序列轨迹误差
 从 86.5 与 147.5 厘米降到 2.3 与 2.2 厘米；压缩 8.77 倍时全图仅损失 0.06 分贝；被抹除
 的动态内容值 17.9 到 22.2 分贝，离线修复二十一格全部过门；两对跨会话场景六条接管
-运行全部完成，守卫零触发。
+运行全部完成，一致性校验零触发。
 
 三层机制表明，动态场景的高斯地图可以被系统地信任，前提是把「可信」拆成输入、形态
 与状态三个可分别检验的部分。
@@ -83,9 +85,9 @@ mutation.
 
 The experiments cover eighteen sequences and eleven reproduced systems, with one
 hundred and twenty preregistered factor ablations. On the crowd sequences the
-trajectory error falls from 86.5 and 147.5\,cm to 2.3 and 2.2\,cm; compression
-at 8.77 times loses only 0.06\,dB; erased dynamic content is worth 17.9 to
-22.2\,dB on a frozen map, and offline repair passes all twenty-one gates; six
+trajectory error falls from 86.5 and 147.5 cm to 2.3 and 2.2 cm; compression
+at 8.77 times loses only 0.06 dB; erased dynamic content is worth 17.9 to
+22.2 dB on a frozen map, and offline repair passes all twenty-one gates; six
 takeover runs complete with zero guard triggers. The three layers show that such
 a map can be trusted systematically once trust is split into inputs, form and
 state.

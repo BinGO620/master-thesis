@@ -132,14 +132,19 @@
 \renewcommand{\headrulewidth}{0pt}          % 用下面自绘的双线代替默认单线
 \renewcommand{\footrulewidth}{0pt}
 
-% 页眉双线：粗线在上、细线在下
-\makeatletter
-\def\@evenhead{\parbox{\textwidth}{%
-  \songti\zihao{5}\leftmark\hfill\rightmark\\[-2pt]
-  \rule[2pt]{\textwidth}{0.8pt}\\[-1pt]\rule{\textwidth}{0.3pt}}}
-\makeatother
-% 用 fancyhdr 的 CE/CO 更省事，这里覆盖 \@evenhead 会与 fancyhdr 打架，
-% 因此改为在下方用 \fancyhead 的 \rule 方案重建。
+% 页眉双线：粗线在上、细线在下。用 fancyhdr 的 \headrule 钩子实现，
+% 不要重定义 \@evenhead／\@oddhead——那样会绕过 \fancyhead[CE]/[CO] 的设置。
+%
+% 2026-12-01 修正：此前这里残留了一段 \makeatletter ... \def\@evenhead{...}
+% \makeatother，内容是 \leftmark\hfill\rightmark。它是早期「用 markboth 自动
+% 生成页眉」方案的遗留，本文件下方的注释当时已写明「会与 fancyhdr 打架，
+% 因此改为在下方用 \fancyhead 的 \rule 方案重建」，但旧定义没有删掉，于是：
+%   ① 偶数页页眉被 \leftmark\hfill\rightmark 顶替，论文题目（\fancyhead[CE]）
+%      根本不显示，跨章节的页面上出现「1 绪论      1.2 国内外研究现状」，
+%      目录页出现「目 录    目 录」；
+%   ② 那段 parbox 自带两条 \rule，与下方 \headrule 的双线叠加，并因高度
+%      超出 headheight 而压到正文首行，在第 6 页等处表现为段落开头的长横线。
+% 删除后，页眉完全由 \fancyhead[CO]/[CE] 与 \headrule 控制。
 \fancyheadoffset{0pt}
 \renewcommand{\headrule}{%
   \vspace{-2pt}\hrule height 0.8pt\vspace{1pt}\hrule height 0.3pt}
