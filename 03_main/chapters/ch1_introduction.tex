@@ -70,17 +70,17 @@
 \subsection{动态干扰的处理}
 
 最直接的做法是把动态像素找出来剔除。DynaSLAM~\cite{DynaSLAM} 用语义分割
-~\cite{sam2} 加多实例跟踪，把运动像素从数据关联里去掉，再对被遮挡的背景做补绘。
+~\cite{maskrcnn} 加多实例跟踪，把运动像素从数据关联里去掉，再对被遮挡的背景做补绘。
 这条路线把问题简化成二值判断，实现简单，代价也明确。掩码一旦出错，真实结构也跟着
 被抹掉；被剔除的区域不再产生任何地图内容。
 
-改进一步的做法是不剔除而加权。WildGS-SLAM~\cite{wildgsslam} 用预训练特征构造
+改进一步的做法是不剔除而加权。WildGS-SLAM~\cite{WildGS} 用预训练特征构造
 逐像素不确定性，再以马氏距离把不确定观测降权进跟踪损失，在 BONN 上达到 2.31
 厘米。它的优点是不做硬判断，缺点是依赖外部大模型，动态类别先验换一个数据集就要
-重新验证。BDGS-SLAM~\cite{bdgsslam} 从概率框架角度处理同一件事，把每个基元的
+重新验证。BDGS-SLAM~\cite{BDGSS} 从概率框架角度处理同一件事，把每个基元的
 观测当作带噪声的样本。
 
-免语义先验是另一条分支。Dy3DGS-SLAM~\cite{Dy3DGS,dy3dgsslam}、GGD-SLAM
+免语义先验是另一条分支。Dy3DGS-SLAM~\cite{Dy3DGS}、GGD-SLAM
 ~\cite{GGD} 与 GARAD-SLAM~\cite{garadslam} 换用几何一致性而不是类别标签来判别
 动态，因而换数据集不必重新训练判别器。它们的精度普遍比语义档低一档，原因是几何
 判据本身有噪声，遮挡边界与深度误差都会抬高判据值。本文作者此前的工作
@@ -94,7 +94,7 @@ RoGS-SLAM~\cite{RoGSSLAM} 也在这条分支上，用光流与刚体流的不一
 
 \subsection{表示方式与动态建模}
 
-三维高斯泼溅~\cite{kerbl3dgs,3dgs,gsurvey} 用各向异性的高斯基元表示场景，
+三维高斯泼溅~\cite{kerbl3dgs,gsurvey} 用各向异性的高斯基元表示场景，
 光栅化可以直接上 GPU，实时性来自这里。它的早期 SLAM 版本 Gaussian-SLAM
 ~\cite{gaussianslam} 与 SGS-SLAM~\cite{sgs-slam} 把子图组织成可独立优化的块，
 MonoGS~\cite{monogs} 与 SplaTAM~\cite{SplaTAM} 则把位姿与地图放进同一个可微
