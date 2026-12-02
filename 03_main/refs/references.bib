@@ -25,17 +25,6 @@
 % 样式：GB/T 7714-2015 顺序编码制，由 refs/gbt7714-numeric.bst 渲染，
 % 引注格式由 refs/gbt7714.sty（natbib）接管。生成器 = tools/merge_bibs.py。
 
-@article{3dgs,
-  title   = {{3D} {G}aussian Splatting for Real-Time Radiance Field Rendering},
-  author  = {Kerbl, Bernhard and Kopanas, Georgios and Leimk{\"u}hler, Thomas and
-             Drettakis, George},
-  journal = {ACM Transactions on Graphics},
-  volume  = {42},
-  number  = {4},
-  pages   = {1--14},
-  year    = {2023},
-}
-
 @inproceedings{absgs,
   author    = {Ye, Zongxin and Li, Wenyu and Liu, Sidun and Qiao, Peng and Dou, Yong},
   title     = {{AbsGS}: recovering fine details for {3D} {Gaussian} splatting},
@@ -77,32 +66,14 @@
              多视图概率更新 + 指数衰减聚合共视 KF，可恢复被误剪的静态高斯; 动态高斯用渲染惩罚约束}
 }
 
-@article{bdgsslam,
-  title   = {{BDGS-SLAM}: A Probabilistic {3D} {G}aussian Splatting Framework for
-             Robust {SLAM} in Dynamic Environments},
-  author  = {Yang, Tianyu and Wei, Shuangfeng and Nan, Jingxuan and Li, Mingyang and Li, Mingrui},
-  journal = {Sensors},
-  volume  = {25},
-  pages   = {6641},
-  year    = {2025},
-}
-
-@inproceedings{bonn,
-  title     = {{ReFusion}: {3D} Reconstruction in Dynamic Environments for {RGB-D} Cameras
-               Exploiting Residuals},
-  author    = {Palazzolo, Emanuele and Behley, Jens and Lottes, Philipp and
-               Gigu{\`e}re, Philippe and Stachniss, Cyrill},
-  booktitle = {IEEE/RSJ IROS},
-  pages     = {7855--7862},
-  year      = {2019},
-}
-
 @inproceedings{BonnDataset,
   author    = {Palazzolo, Emanuele and Behley, Jens and Lottes, Philipp and Gigu{\`e}re, Philippe and Stachniss, Cyrill},
   title     = {{ReFusion}: {3D} reconstruction in dynamic environments for {RGB-D} cameras exploiting residuals},
   booktitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
   pages     = {7855--7862},
   year      = {2019},
+  doi       = {10.1109/IROS40897.2019.8967590},
+  note      = {arXiv:1905.02082},
   annote    = {DOI 10.1109/IROS40897.2019.8967590; 逐字回源 2026-10-08（Crossref：ReFusion, p.7855-7862；
              **更正**：原写 DOI ...8967788 实为 ALTRO 论文，已改）。本稿 7 序列评测集出处}
 }
@@ -271,15 +242,6 @@
   annote    = {arXiv:2506.05965; authors verified from PDF 2026-09-19; 逐字回源 2026-10-08：
              **更正**原标 arXiv-only 系误 ⇒ 实为 **ICRA 2025 已录**（IEEE DOI 10.1109/ICRA55743.2025.11127324；
              作者 Mingrui Li 本人 Google Scholar 列 "ICRA 2025, pp.14572-14578"；dblp 同）}
-}
-
-@inproceedings{dy3dgsslam,
-  title     = {{Dy3DGS-SLAM}: Monocular {3D} {G}aussian Splatting {SLAM} for Dynamic Environments},
-  author    = {Li, Mingrui and Zhou, Yiming and Zhou, Hongxing and Hu, Xinggang and
-               Roemer, Florian and Wang, Hongyu and Osman, Ahmad},
-  booktitle = {IEEE ICRA},
-  pages     = {14572--14578},
-  year      = {2025},
 }
 
 @inproceedings{DynaGSLAM,
@@ -563,27 +525,6 @@
   year      = {2020},
 }
 
-@inproceedings{refusion,
-  author = {Palazzolo, Emanuele and Behley, Jens and Lottes, Philipp and Gigu{\`e}re, Philippe and Stachniss, Cyrill},
-  title = {{ReFusion: 3D Reconstruction in Dynamic Environments for RGB-D Cameras Exploiting Residuals}},
-  booktitle = {{IROS}}, year = {2019}, pages = {7855--7862},
-  doi = {10.1109/IROS40897.2019.8967590},
-  note = {arXiv:1905.02082}
-}
-
-@article{replica,
-  author  = {Straub, Julian and Whelan, Thomas and Ma, Lingfei and Chen, Yufan
-             and Wijmans, Erik and Green, Simon and Engel, Jakob and
-             Mur-Artal, Raul and Ren, Carl and Verma, Shobhit and Clarkson,
-             Anurag and Yan, Mingfei and Bao, Brian and Goode, Yajie and
-             Newcombe, Richard and Izadi, Shahram},
-  title   = {The {Replica} Dataset: A Digital Replica of Indoor Scenes},
-  journal = {arXiv preprint arXiv:1906.05797},
-  year    = {2019},
-  url = {https://arxiv.org/abs/1906.05797},
-  urldate = {2026-11-28}
-}
-
 @article{RGDSLAM,
   author  = {Wang, Haocheng and Shou, Yejun and Shen, Lingfeng and Li, Shuai and Cao, Yanlong},
   title   = {{RGD-SLAM}: robust {Gaussian} splatting {SLAM} for dynamic environments},
@@ -771,15 +712,6 @@
   annote    = {DOI 10.1109/IROS.2012.6385773; 逐字回源 2026-10-08（页码 573-580）。held-out TUM 面板出处}
 }
 
-@inproceedings{tumrgbd,
-  title     = {A Benchmark for the Evaluation of {RGB-D} {SLAM} Systems},
-  author    = {Sturm, J{\"u}rgen and Engelhard, Nikolas and Endres, Felix and
-               Burgard, Wolfram and Cremers, Daniel},
-  booktitle = {IEEE/RSJ IROS},
-  pages     = {573--580},
-  year      = {2012},
-}
-
 @article{umeyama,
   author     = {Umeyama, Shinji},
   title      = {{Least-Squares Estimation of Transformation Parameters Between Two Point Patterns}},
@@ -808,16 +740,6 @@
   year      = {2025},
   doi       = {10.1109/CVPR52734.2025.01070},
   annote    = {arXiv:2504.03886; code: github.com/GradientSpaces/WildGS-SLAM；页码/DOI 逐字回源 2026-10-09（Crossref + CVF）}
-}
-
-@inproceedings{wildgsslam,
-  author     = {Zheng, Jianhao and Zhu, Zihan and Bieri, Valentin and Pollefeys, Marc and Peng, Songyou and Armeni, Iro},
-  title      = {{WildGS-SLAM: Monocular Gaussian Splatting SLAM in Dynamic Environments}},
-  booktitle  = {{CVPR}},
-  year       = {2025},
-  pages      = {11461--11471},
-  doi        = {10.1109/CVPR52734.2025.01070},
-  note       = {arXiv:2504.03886}
 }
 
 @article{zhang,
