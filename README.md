@@ -5,18 +5,27 @@
 **《动态场景下基于 3D 高斯泼溅的可靠建图与地图维护方法研究》**
 （题目待最终定稿，见文末「待决」）
 
-## 当前状态（2026-11-30）
+## 项目定位与约束
+
+- 作者：陈彬；导师：苏洁；专业：计算机科学与技术；方向：视觉 SLAM。
+- 学术型硕士，大论文要求**三个研究内容**；**系统本身不作为研究内容**。
+- 写作约束以 `03_main/WRITING_RULES.md` 为最高规则，动笔前必读。
+- 禁止在开头、中间、结尾反复重申同一论述，不为「严谨」做公式化重复。
+- 会议论文不直接搬入大论文（改写纪律见 `03_main/OUTLINE.md` 六）。
+
+## 当前状态（2026-12-04）
 
 | 项 | 数值 |
 |---|---|
-| 页数 | 102 页（A4） |
-| 正文 | 约 5.0 万汉字（50,253，不含摘要、致谢、参考文献） |
+| 页数 | 101 页（A4） |
+| 正文 | 约 5.0 万汉字（不含摘要、致谢、参考文献） |
 | 图 | 18 张 |
 | 表 | 27 张 |
-| 参考文献 | 86 条，**全部被正文引用**（零僵尸条目） |
+| 参考文献 | 78 条，**全部被正文引用**（零僵尸条目） |
 | 编译 | 零 error、零 undefined 引用、**零 overfull box** |
 | 交付物 | `03_main/build/main.pdf`、`03_main/build/thesis.docx`（质量门通过） |
-| 进度 | 六章全部成文并已打磨；待作者通读、题目定稿、致谢本人改写 |
+| 版本归档 | `05_submission/builds/` 已封 v001–v004，INDEX 见该目录 |
+| 进度 | 六章全部成文并已打磨；第一批机械修错已落地（v004）；待作者通读、题目定稿、致谢本人改写 |
 
 ## 三项研究内容 ↔ 四个代码仓
 
@@ -84,9 +93,11 @@ RoGS-SLAM（可靠观测）→ RoGS-Map（地图表示与维护）→ RoGS-Takeo
 | `03_main/` | **唯一真身** | 大论文：`main.tex` + `chapters/`（六章）、`OUTLINE.md`、`WRITING_RULES.md`、`TERMS.md`、`ASSETS.md`、`figures/`、`tables/`、`figure_src/` |
 | `01_small_papers/MMM2027/` | **唯一真身** | 论文一 camera-ready 工作区（编译/图/交付物/evidence）；代码复现见 RoGS-SLAM |
 | `01_small_papers/CVM2027/` | **冻结副本** | 论文二源已迁至 **RoGS-Map `papers/paper2/`**（唯一真身），本目录只读，勿改 |
-| `02_resources/` | 参考资料 | 审稿分析、学校模板、资产副本（`assets_figures` / `assets_tables` / `assets_numbers`）、三篇论文原始 bib |
-| `05_submission/` | **唯一真身**（2026-11-10 建） | 学位流程提交件：`school_forms/` = 中期检查报告（2026-12-14 窗）内容稿 + 官方表样副本 |
-| `04_archive/` | 历史快照 | 两篇小论文的 v0–v6 版本链、旧第 5 章（致密化）、Markdown 时代写作区（只增不改） |
+| `02_resources/` | 参考资料 | 审稿分析、学校模板、资产副本（`assets_figures` / `assets_tables` / `assets_numbers`）、三篇论文原始 bib。⚠ `assets_tables` 与 `assets_figures` 是早期快照，**数字真身是 `03_main/tables` 与 `03_main/figures`**，两处已不同步，引用以 `03_main` 为准 |
+| `05_submission/` | **唯一真身**（2026-11-10 建） | 学位流程提交件：`school_forms/` = 中期检查报告（2026-12-14 窗）内容稿 + 官方表样副本；`builds/` = 论文版本归档（v001–v004，INDEX.md） |
+| `04_archive/` | 历史快照 | 两篇小论文的 v0–v6 版本链、旧第 5 章（致密化）、Markdown 时代写作区、已废止的会话交接件（只增不改） |
+
+根目录的 `README.md`（本文件）是唯一总入口；`WORKFLOW.md` 是四仓工作方式说明。
 
 ## 各章 ↔ 证据链
 
@@ -108,11 +119,34 @@ RoGS-SLAM（可靠观测）→ RoGS-Map（地图表示与维护）→ RoGS-Takeo
 ```bash
 cd 03_main && ./build.sh          # 大论文 → build/main.pdf
 cd 03_main && ./tools/to_docx.sh  # → build/thesis.docx（含质量门）
+cd 03_main && ./tools/snapshot.sh "vNNN：备注"   # 封一版到 05_submission/builds/
 
 # 论文一 camera-ready
 cd 01_small_papers/MMM2027/paper_rev1_camera_ready && \
   TECTONIC=/data/conda_envs/tex/bin/tectonic ./build.sh
 ```
+
+`tectonic` 与 `pandoc` 不在 PATH，路径为 `/data/conda_envs/tex/bin/`。
+本机没有 SimSun / SimHei / Times New Roman，样式回退到 Noto CJK 与 Latin Modern；
+**这些是预览字体，定稿须在 Windows 用真字体再排一次**，否则行宽与页数都会变。
+
+## 提交约定
+
+提交粒度沿用 `monogs-ours/DISCIPLINE.md` 的「最小单元原则」：写完一节、定稿一张图、
+收口一个阶段，就是一个 commit，不攒批。**一律用 `git add <显式路径>`，禁用 `git add -A`。**
+
+| 做完什么 | 提交什么 |
+|---|---|
+| 大论文写完一节 | `03_main/chapters/` + 同步改过的 `OUTLINE.md` / `refs` |
+| 小论文改到里程碑 | `01_small_papers/<篇名>/` 下改动的源、图、交付物 |
+| 版本收口 | 先 `snapshot.sh` 封版，再提交 `05_submission/builds/` |
+| 新增参考文献 | `03_main/refs/references.bib` + `ASSETS.md` 登记 |
+
+**什么不进 git**：`build.sh` 一条命令即可重建的中间件（`.gitignore` 有完整规则）——
+LaTeX 的 `aux/log/blg/out/toc`、`build/`、`__pycache__`、`figure_src/` 下 matplotlib
+顺带导出的 `png/svg`。例外：`main.bbl` 入库（期刊源码包要求）；
+`01_small_papers/MMM2027/figure_src/fig2_renders/` 的原始渲染图入库（脚本跑不出来，
+须重跑实验才能再生）。判据一句：删了能否只用本目录 + `build.sh` 复原。
 
 ## 纪律
 

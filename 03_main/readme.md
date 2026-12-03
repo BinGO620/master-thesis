@@ -6,19 +6,25 @@
 |---|---|
 | `WRITING_RULES.md` | **动笔前必读**。降 AI 率的硬规则，最高写作约束 |
 | `OUTLINE.md` | 论文大纲与研究内容规划。三项研究内容已定稿，见其中 §三 |
+| `ASSETS.md` | 图、表、关键数字的可追溯索引（源 → 生成器 → 数据） |
+| `TERMS.md` | 术语表。同一概念全文只用一种译法，新术语先加表再用 |
+| `THESIS_PLAN_2026-11-28.md` | 2026-11-28 的资产整理方案（历史决策件） |
 | `main.tex` | 主文件，串起所有章节 |
 | `ujnthsis.sty` | 版式定义，参数抄自学校硕士模板 |
 | `build.sh` | 编译，产物在 `build/` |
+| `tools/snapshot.sh` | 把当前产物封成一版，登记进 `05_submission/builds/INDEX.md` |
 | `chapters/` | 正文章节，一章一文件 |
 | `frontmatter/` | 封面、声明、摘要、参考文献、致谢、附录 |
-| `refs/` | 文献库 `references.bib`（50 条，两篇小论文合并）+ 国标样式 |
-| `figures/` | 图 |
-| `tools/` | 辅助脚本 |
+| `refs/` | 文献库 `references.bib` + 国标样式 |
+| `figures/` | 图（pdf 排版用，同名 png 供 docx） |
+| `figure_src/` | 图生成器（5 个脚本，覆盖 18 张图中的 10 张） |
+| `tables/` | 第 5 章表生成器产出的独立表文件 |
 
 ## 当前状态
 
-六章全部成文并已定稿打磨：**102 页、18 图、27 表、86 条参考文献（零僵尸条目）**、
-正文约 4.97 万汉字。编译零 error、零 undefined 引用、零 overfull box。
+六章全部成文并已定稿打磨：**101 页、18 图、27 表、78 条参考文献（零僵尸条目）**、
+正文约 5.0 万汉字。编译零 error、零 undefined 引用、零 overfull box。
+版本归档见 `../05_submission/builds/`（当前 v004）。
 
 ## 常用命令
 
@@ -27,6 +33,8 @@
 ./build.sh clean                # 清理
 
 python3 tools/check_style.py chapters/     # 写作风格自检（标点/套话/句长）
+./tools/to_docx.sh                         # 导出 docx（含质量门）
+./tools/snapshot.sh "vNNN：备注"            # 封版并登记 INDEX
 ```
 
 ## 写作流程（建议）
