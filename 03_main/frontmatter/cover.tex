@@ -1,39 +1,59 @@
-% frontmatter/cover.template.tex — 封面（占位，字段待填）
+% frontmatter/cover.tex — 中文封面
 %
-% 官方模板的封面字段（照抄自 02_resources/ujn_biyelunwen_muban 里的 .doc）：
-%   分类号（参考《中国图书馆分类法》，查询网站 https://www.clcindex.com/）
-%   学号 / 密级（公开、内部、秘密、机密、绝密）
-%   「硕 士 学 位 论 文（学 术 学 位）」字样
-%   中文题目（宋体小二，副标题小三，居中）、英文题目（Times 小二/小三，粗体）
-%   作者姓名、导师姓名（四号 Times，粗体）
-%   学科专业、研究方向、培养单位等（四号，分散对齐 / 小三楷体）
-%   日期
+% 字段与版式照抄官方模板《济南大学硕士学位论文模板（学术学位）-理工类》：
+%   顶部一行   分类号（左）/ 学号（右），五号宋体
+%   题头       「硕 士 学 位 论 文」「（学 术 学 位）」，小二/三号黑体居中
+%   中文题目   小二号宋体，副标题小三号，居中，单倍行距
+%   六行字段   作者姓名 / 指导教师 / 合作导师 / 专业名称 / 学位类别 / 答辩时间
+%              左列四号宋体，右列小三号楷体居中
 %
-% 这一页最终交付时建议在 Word 里对着官方 .doc 排版，或等我们把封面字段
-%    全部核对完再数字化成 LaTeX。现在先用一个能编译的占位版。
+% 字段名与顺序于 2026-12-05 从官方 .doc 逐字解码核对，与模板一致。
+% 旧版封面用的「论文作者 / 学科专业 / 研究方向 / 培养单位」不是模板字段名，已替换。
+%
+% ⚠ 三个空值待作者确认后填入下面的 \newcommand（正文与英文扉页同步生效）：
+%   \coverCLC          分类号。按《中国图书馆分类法》查（www.clcindex.com），
+%                     计算机视觉方向通常落在 TP391.41 一系，须作者确认
+%   \coverCoSup        合作导师。无则留空
+%   \coverDefenseDate  答辩时间。精确到日，如「2027年5月20日」
+
+\newcommand{\coverCLC}{}
+\newcommand{\coverCoSup}{}
+\newcommand{\coverDefenseDate}{}
+\newcommand{\coverTitleZh}{动态场景三维高斯 SLAM 的\\[0.25cm]可靠观测、地图维护与跨会话复用研究}
+\newcommand{\coverAuthorZh}{陈\quad 彬}
+\newcommand{\coverSupervisorZh}{苏\quad 洁}
+\newcommand{\coverMajor}{计算机科学与技术}
+\newcommand{\coverDegreeType}{工学硕士}
+\newcommand{\coverDateZh}{二〇二六年十二月}
 
 \begin{titlepage}
-\centering
-\vspace*{2cm}
+\begin{flushleft}
+{\songti\zihao{5}%
+ 分类号：\underline{\makebox[2.6cm][l]{\coverCLC}}\hfill
+ 学\quad 号：\underline{\makebox[3.4cm][l]{202421100478}}\hspace*{0.5cm}}
+\end{flushleft}
 
-{\heiti\zihao{2} 硕 士 学 位 论 文}\\[0.3cm]
-{\heiti\zihao{3}（学 术 学 位）}\\[2cm]
+\vspace{1.2cm}
 
-{\songti\zihao{2} 动态场景三维高斯 SLAM 的\\[0.3cm]
-可靠观测、地图维护与跨会话复用研究}\\[0.6cm]
+\begin{center}
+{\heiti\zihao{2} 硕 士 学 位 论 文}\\[0.35cm]
+{\heiti\zihao{3}（学 术 学 位）}\\[1.6cm]
 
-\begin{spacing}{1.8}
-{\songti\zihao{4}
-\begin{tabular}{rl}
-学\quad\quad 号 & \underline{\makebox[5cm]{202421100478}} \\
-论文作者 & \underline{\makebox[5cm]{陈\quad 彬}} \\
-指导教师 & \underline{\makebox[5cm]{苏\quad 洁}} \\
-学科专业 & \underline{\makebox[5cm]{计算机科学与技术}} \\
-研究方向 & \underline{\makebox[5cm]{视觉 SLAM}} \\
-培养单位 & \underline{\makebox[5cm]{信息科学与工程学院}} \\
+{\songti\zihao{2} \coverTitleZh}\\[1.6cm]
+
+{\renewcommand{\arraystretch}{1.9}%
+\begin{tabular}{r@{\hspace{0.8cm}}c}
+{\songti\zihao{4} 作者姓名} & \makebox[5.4cm][c]{\kaishu\zihao{3} \coverAuthorZh} \\
+{\songti\zihao{4} 指导教师} & \makebox[5.4cm][c]{\kaishu\zihao{3} \coverSupervisorZh} \\
+{\songti\zihao{4} 合作导师} & \makebox[5.4cm][c]{\kaishu\zihao{3} \coverCoSup} \\
+{\songti\zihao{4} 专业名称} & \makebox[5.4cm][c]{\kaishu\zihao{3} \coverMajor} \\
+{\songti\zihao{4} 学位类别} & \makebox[5.4cm][c]{\kaishu\zihao{3} \coverDegreeType} \\
+{\songti\zihao{4} 答辩时间} & \makebox[5.4cm][c]{\kaishu\zihao{3} \coverDefenseDate} \\
 \end{tabular}}
-\end{spacing}
+\end{center}
 
 \vfill
-{\songti\zihao{3} 二〇二六年十二月}
+\begin{center}
+{\songti\zihao{3} \coverDateZh}
+\end{center}
 \end{titlepage}
