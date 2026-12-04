@@ -6,15 +6,13 @@
 % 若学校要求著录格式与 gbt7714 有出入，改 refs/ 里的 .bst 或换 biblatex，
 % 不要手工排参考文献列表。
 
+% 标题由 thebibliography 环境自己输出（book 类下 \bibsection = \chapter*{参考文献}，
+% 自带 \clearpage 与正确的章标题位置）。此处不再手排居中标题，否则会先印一页只有
+% 标题的空页（2026-12-04 修正，原稿第 81 页整页只有「参考文献」三字）。
 \clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{参考文献}
 \markboth{参考文献}{参考文献}
-
-\begin{center}
-{\heiti\zihao{3} 参考文献}
-\end{center}
-\vspace{1\baselineskip}
 
 \begingroup
 \zihao{5}

@@ -122,9 +122,9 @@
 会话边界不再是同一房间的另一段录制，而涉及子图对齐与拼接，第 5 章的契约需要与
 位姿图层面的融合机制配合。
 
-评价口径方面，本文全部精度读数建立在仪器口径之上，即单线程加确定性栅格化。这个
-口径保证了轨迹类读数可复现，代价是它与部署口径存在系统性偏移。部署口径下的绝对
-数字会不同，因此本文的绝对值不与任何外部系统直接可比，比较只在同一口径内进行。
+评价口径方面，第 3、4 章采用部署口径，第 5 章的跨会话读数建立在仪器口径之上，
+即单线程加确定性栅格化。仪器口径保证了轨迹类读数可复现，代价是它与部署口径存在
+系统性偏移；两种口径下的绝对值不可混引，比较只在同一口径内进行。
 
 还有一条边界与方法论有关。第 5 章的能力主张建立在计数型读数上，包括一致性校验触发
 次数、修复计数、是否跑满，而不是建立在精度读数上。这不是偏好，是装置条件决定的。
@@ -144,7 +144,7 @@
 \caption{三项工作的量化收束}
 \label{tab:conclusion-summary}
 \small
-\begin{tabular}{@{}p{0.13\textwidth}p{0.20\textwidth}p{0.22\textwidth}p{0.20\textwidth}p{0.13\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}@{}}
 \toprule
 层次 & 处理对象 & 主要读数 & 代价 & 对应 \\
 \midrule
@@ -156,7 +156,7 @@
 静态区在激进点掉约 2.7 dB & 第 4 章 \\
 状态 & 跨会话载入的状态 &
 两对场景六条接管运行全部跑满，一致性校验零触发、修复零计数 &
-ATE 增量 +1.3~+1.6 cm，会话内衰减 & 第 5 章 \\
+ATE 增量 +1.3～+1.6 cm，会话内衰减 & 第 5 章 \\
 \bottomrule
 \end{tabular}
 \end{table}
