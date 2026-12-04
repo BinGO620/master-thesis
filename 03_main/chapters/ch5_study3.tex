@@ -173,20 +173,21 @@
 
 \paragraph{状态的表示}
 
-设在某一时刻，地图的受检状态由参数与账本两族张量构成，优化器侧的致密化统计量
-已经并入账本族统一计数，
+设在某一时刻，地图的状态由三族张量构成，
 \begin{equation}
-\mathcal{S} = \left(P,\; L\right),
+\mathcal{S} = \left(P,\; L,\; O\right),
 \end{equation}
-其中 $P=(P_1,\dots,P_6)$ 是六个参数张量，$L=(L_1,\dots,L_9)$ 是九个账本字段；
-$L$ 中的 \texttt{xyz\_gradient\_accum} 与 \texttt{denom} 两项同时承担优化器致密化
-统计的职责，也就是通常单列的 $O_1$、$O_2$，它们与其余七个纯账本字段一起受检，
-不重复计数。每个张量都是一维数组，长度记作
-$n(\cdot)$。契约的核心条件是十五条等式：
+其中 $P=(P_1,\dots,P_6)$ 是六个参数张量，$L=(L_1,\dots,L_9)$ 是九个账本字段，
+$O$ 是优化器内部的逐基元动量缓冲，在每次拼接、掩码收缩与重建时由同一算子
+同步维护。受检的基数等式只覆盖前两族：
 \begin{equation}
 n(P_1)=\cdots=n(P_6)=n(L_1)=\cdots=n(L_9)=N .
 \label{eq:invariant}
 \end{equation}
+优化器用于致密化判据的两项梯度统计（\texttt{xyz\_gradient\_accum} 与
+\texttt{denom}）已并入 $L$ 的九个受检字段统一校验，因此运行期一致性校验直接
+检查上述十五个张量的长度等式，不重复单列它们。当 $O$ 按同一算子维护时，
+$O$ 的基数随之与这十五个张量相等，但它本身不进入受检清单。
 记式~\eqref{eq:invariant} 成立为谓词 $\Phi(\mathcal{S})$。契约要求 $\Phi$ 在
 系统的全部可观察状态上恒真。
 
