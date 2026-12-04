@@ -198,7 +198,7 @@ $\text{warmup\_iters}$ 次迭代里起硬掩码作用，之后由软权重接管
 均匀覆盖、可靠性、插入门掩码与热身高斯硬跟踪掩码。全部十六个常数都在方法节里
 写明，其中一个是不起作用但如实披露的阈值。
 
-\subsection{三个设计选择的理由}
+\subsection{关键设计准则与机理分析}
 
 第一个选择是只降不升。式~\eqref{eq:cauchy} 的权重函数取值在 0.10 与 1 之间，
 且随 $d$ 单调递减。这意味着可靠性信号永远不会把本已可疑的观测抬得比原始观测更高。
@@ -483,7 +483,7 @@ person\_tracking & 困难人 & $-0.20$（混合） & $+0.41$（正） & $+0.11$�
 % 来源：wpa_factorial_verdict.md（A2-partial-redundant 判决，2026-08-14，120/120 run）
 % + wpa_factorial_readout.md（边际全表）。
 
-\subsection{十八条序列上的完整读数}
+\subsection{多场景基准序列综合评测}
 \label{sec:study1-fullreadout}
 
 前面的表只报了四个场景，因为那是与外部方法可比的公共子集。本文栈实际跑过的
@@ -491,7 +491,7 @@ person\_tracking & 困难人 & $-0.20$（混合） & $+0.41$（正） & $+0.11$�
 
 \begin{table}[htbp]
 \centering
-\caption{本文栈在十八条序列上的完整读数（ATE RMSE，厘米，三种子均值±标准差）}
+\caption{本文栈在十八条序列上的综合评测结果（ATE RMSE，厘米，三种子均值±标准差）}
 \label{tab:study1-allseq}
 \small
 \begin{tabular}{@{}llcc@{}}
