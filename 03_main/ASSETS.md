@@ -11,10 +11,10 @@
 > 数字零手抄纪律（`WORKFLOW.md` 铁律 2）：本索引里的数字一律指出自哪个
 > 工件文件，不复制数值本体——数值本体在源工件里，避免两处维护。
 
-## 一、第 5 章资产（来源仓 = `monogs-ours`，对应 TVC 论文 v049）
+## 一、第 5 章资产（来源仓 = `monogs-ours`，对应 TVC 论文 v049；该稿 2026-12-05 编辑评估退稿，未附外审意见）
 
 章归属说明：第 5 章改写为「生命周期状态一致性契约与跨会话地图接管」，
-以 `papers/paper3/`（TVC 投稿件 v049）为权威源。下表 5 图 8 表来源仓为 paper3；
+以 `papers/paper3/`（TVC 投稿件 v049；2026-12-05 退稿，正文数字不变、仍为第 5 章权威源）为权威源。下表 5 图 8 表来源仓为 paper3；
 毕业论文实际采用其中 4 图（guard_takeover、contract_architecture、cost_transient、
 map_appearance）与 4 表（takeover、gates、transient、map_composition），
 `intro_teaser` 未进论文，`tab_baselines`/`tab_rootcause`/`tab_efficiency` 改由

@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|
 | 第 3 章 | 动态场景下的可靠性引导观测处理 | 观测层 | MMM 2027 | **已录用**（camera-ready 已交付） | [RoGS-SLAM](https://github.com/BinGO620/RoGS-SLAM) |
 | 第 4 章 | 动态场景高斯地图的表示、压缩与离线修复 | 地图层 | CVM 2027 | **在投** | [RoGS-Map](https://github.com/BinGO620/RoGS-Map) |
-| 第 5 章 | 生命周期状态一致性契约与跨会话地图接管 | 状态层 | TVC | **已投稿**（v049） | [RoGS-Takeover](https://github.com/BinGO620/RoGS-Takeover) |
+| 第 5 章 | 生命周期状态一致性契约与跨会话地图接管 | 状态层 | TVC | **已投稿（v049）；2026-12-05 编辑评估退稿，未附外审意见，待转投** | [RoGS-Takeover](https://github.com/BinGO620/RoGS-Takeover) |
 
 ### 已停线（不构成本论文的研究内容）
 
@@ -56,7 +56,7 @@
 |---|---|---|
 | `/data/RoGS-SLAM` | 研究内容一（MMM 2027 已录用） | **独立可复现**，本地 ↔ GitHub 双向 |
 | `/data/RoGS-Map` | 研究内容二（CVM 2027 在投） | 同上 |
-| `/data/RoGS-Takeover` | 研究内容三（TVC 已投稿 v049） | 同上 |
+| `/data/RoGS-Takeover` | 研究内容三（TVC v049 已投，2026-12-05 退稿待转投） | 同上 |
 | `/data/master-thesis` | 毕业论文 | 同上 |
 | `/data/monogs-ours` | **实验大本营**（唯一做实验的地方） | 按需取用与查阅；不作发布仓 |
 
