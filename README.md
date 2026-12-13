@@ -168,4 +168,5 @@ LaTeX 的 `aux/log/blg/out/toc`、`build/`、`__pycache__`、`figure_src/` 下 m
 | **封面三个空值** | 分类号、合作导师、答辩时间留空，集中在 `cover.tex` 文件头的 `\newcommand`；填值后中文封面与英文扉页同步生效 |
 | **Word 套模板** | `thesis.docx` 是 pandoc 转换稿，须在 Word 里套官方模板、更新目录、核对公式与图表编号 |
 | **签名与查重** | 声明页签名、导师签字、正式查重、答辩申请，均属学校流程 |
+| **研究内容三投稿** | 目标 MVA（Machine Vision and Applications）。现稿摘要 334 词，超该刊 250 词上限，须先压摘要再投；`papers/paper3_rewrite/` 未投 |
 | **附录第二篇署名** | 论文二 CVM 2027 为匿名投稿件，作者列表无法核实，现为「陈彬，苏洁」；若张菁为共同作者需补 |
