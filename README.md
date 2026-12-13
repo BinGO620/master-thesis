@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|
 | 第 3 章 | 动态场景下的可靠性引导观测处理 | 观测层 | MMM 2027 | **已录用**（camera-ready 已交付） | [RoGS-SLAM](https://github.com/BinGO620/RoGS-SLAM) |
 | 第 4 章 | 动态场景高斯地图的表示、压缩与离线修复 | 地图层 | CVM 2027 | **在投** | [RoGS-Map](https://github.com/BinGO620/RoGS-Map) |
-| 第 5 章 | 生命周期状态一致性契约与跨会话地图接管 | 状态层 | TVC | **已投稿（v049）；2026-12-05 编辑评估退稿，未附外审意见，待转投** | [RoGS-Takeover](https://github.com/BinGO620/RoGS-Takeover) |
+| 第 5 章 | 跨会话地图接管的坐标修正与代价界 | 状态层 | MVA（主选） | **新稿改写中**（`papers/paper3_rewrite/`，2026-12-13 起）；TVC v049 于 2026-12-05 编辑评估退稿，未附外审意见 | [RoGS-Takeover](https://github.com/BinGO620/RoGS-Takeover) |
 
 ### 已停线（不构成本论文的研究内容）
 
@@ -47,6 +47,10 @@
 > 早于 2026-11-28 的任何文档若把研究内容三写成「时间感知致密化」或把第 5 章
 > 指向 RoGS-Densify，均为过期描述。旧第 5 章全文已归档到
 > `04_archive/ch5_densification_2026-11-28/`。
+>
+> **2026-12-13 起**：研究内容三再次换线（TVC 拒稿后），第 5 章改为「坐标修正与
+> 代价界」。旧契约主线归档 `04_archive/ch5_contract_2026-12-13/`。凡把第 5 章写成
+> 「契约主线」的文档均为过期描述。
 
 ### 本地目录约定（2026-11-30 起）
 
@@ -95,7 +99,7 @@ RoGS-SLAM（可靠观测）→ RoGS-Map（地图表示与维护）→ RoGS-Takeo
 | `01_small_papers/CVM2027/` | **冻结副本** | 论文二源已迁至 **RoGS-Map `papers/paper2/`**（唯一真身），本目录只读，勿改 |
 | `02_resources/` | 参考资料 | 审稿分析、学校模板、资产副本（`assets_figures` / `assets_tables` / `assets_numbers`）、三篇论文原始 bib。⚠ `assets_tables` 与 `assets_figures` 是早期快照，**数字真身是 `03_main/tables` 与 `03_main/figures`**，两处已不同步，引用以 `03_main` 为准 |
 | `05_submission/` | **唯一真身**（2026-11-10 建） | 学位流程提交件：`school_forms/` = 中期检查报告（2026-12-14 窗）内容稿 + 官方表样副本；`builds/` = 论文版本归档（v001–v007，INDEX.md） |
-| `04_archive/` | 历史快照 | 两篇小论文的 v0–v6 版本链、旧第 5 章（致密化）、Markdown 时代写作区、已废止的会话交接件（只增不改） |
+| `04_archive/` | 历史快照 | 两篇小论文的 v0–v6 版本链、旧第 5 章两代（致密化、契约）、Markdown 时代写作区、已废止的会话交接件（只增不改） |
 
 根目录的 `README.md`（本文件）是唯一总入口；`WORKFLOW.md` 是四仓工作方式说明。
 
@@ -108,10 +112,10 @@ RoGS-SLAM（可靠观测）→ RoGS-Map（地图表示与维护）→ RoGS-Takeo
 |---|---|---|
 | 第 3 章 | `/data/RoGS-SLAM/results/evidence/` | `table1_18seq_ate.csv`（18 序列）由 `verify_table1.py` 重算核对；因子消融见 `wpa_factorial_*` |
 | 第 4 章 | `/data/RoGS-Map/results/` + `papers/paper2/tables/` | R33 主表 / R-D / 修复 L3 的单一事实源；基线库聚合见 `monogs-ours/results/paper2_fulltable/evidence/` |
-| 第 5 章 | `monogs-ours/paper3/results/evidence/` | 两份判读 JSON（`contract_full_judge_2026-11-14.json`、`contract_pair2_judge_2026-11-15.json`）、契约预注册件、W1 缺陷重放 |
+| 第 5 章 | `monogs-ours/papers/paper3_rewrite/` + `results/paper3_probe/` | `CLAIMS.md` F0–F8 为唯一主张源；五表由 `gen_rewrite_tables.py` 直出；四图由 `gen_rewrite_figures.py` 直出并带 sha256 provenance |
 
 **跨章数字纪律**：第 3 章（MMM 批次，4 场景）与第 4 章（CVM 批次，7 序列）的读数
-不可直接并列；第 5 章的仪器口径与部署口径永不混引。批次差异在结论章（`ch6`）
+不可直接并列；第 5 章的残余读数只与同会话自建的种子极差相比，不与第 3、4 章的数字并列。批次差异在结论章（`ch6`）
 有显式交代。
 
 ## 编译与导出

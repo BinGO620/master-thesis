@@ -11,83 +11,71 @@
 > 数字零手抄纪律（`WORKFLOW.md` 铁律 2）：本索引里的数字一律指出自哪个
 > 工件文件，不复制数值本体——数值本体在源工件里，避免两处维护。
 
-## 一、第 5 章资产（来源仓 = `monogs-ours`，对应 TVC 论文 v049；该稿 2026-12-05 编辑评估退稿，未附外审意见）
+## 一、第 5 章资产（来源仓 = `monogs-ours/papers/paper3_rewrite/`，2026-12-13 起）
 
-章归属说明：第 5 章改写为「生命周期状态一致性契约与跨会话地图接管」，
-以 `papers/paper3/`（TVC 投稿件 v049；2026-12-05 退稿，正文数字不变、仍为第 5 章权威源）为权威源。下表 5 图 8 表来源仓为 paper3；
-毕业论文实际采用其中 4 图（guard_takeover、contract_architecture、cost_transient、
-map_appearance）与 4 表（takeover、gates、transient、map_composition），
-`intro_teaser` 未进论文，`tab_baselines`/`tab_rootcause`/`tab_efficiency` 改由
-论文内联手写或另源聚合。
+**主线变更说明**：第 5 章原主线为「生命周期状态一致性契约与跨会话地图接管」，权威源是
+TVC 投稿件 v049。该稿于 2026-12-05 编辑评估退稿（未附外审意见），拒稿意见 (a) 指出
+契约主要是修复实现特定的记账缺陷。此后研究内容三转入新主线，新权威源是
+`papers/paper3_rewrite/`，题目 *Coordinate Correction for Cross-Session 3DGS Map
+Takeover*，`CLAIMS.md` F0–F8 为唯一主张源。旧章与其图表已归档
+`04_archive/ch5_contract_2026-12-13/`（含被证伪口径的说明）。
 
-### 1.1 图（5 张）
+### 1.1 图（4 张，全部来自新稿）
 
-| 图 | 源文件（`monogs-ours/`） | 生成器 | 数据源 | sha256[:12] |
+| 图 | 本仓文件 | 源文件（`monogs-ours/papers/paper3_rewrite/figs/`） | 生成器 | 数据源 |
 |---|---|---|---|---|
-| 引言定位图 | `papers/paper3/figs/intro_teaser.pdf` | `scripts/paper3_bpw/fig_intro_teaser.py` | 两判读 JSON 的 integrity + C-J3 | `eccc3988d852` |
-| 守卫/接管 | `papers/paper3/figs/guard_takeover.pdf` | `scripts/paper3_bpw/fig_guard_takeover.py` | `contract_w1_repro/` + 两判读 JSON + `probeBprime_blocked_verdict` + `probeBp_BX3.log` | `b5fa0d34996f` |
-| 契约架构 | `papers/paper3/figs/contract_architecture.pdf` | `scripts/paper3_bpw/fig_contract_architecture.py` | `prereg_lifecycle_contract_2026-11-14.md`（§1 逐字锚点） | `d9a7a956c9db` |
-| 地图外观 | `papers/paper3/figs/map_appearance.pdf` | `scripts/paper3_bpw/fig_map_appearance.py` | `render_metrics_seed0/png/{be,bx}/cmp_f*.png` | `d096576e7b4b` |
-| 收敛瞬态 | `papers/paper3/figs/cost_transient.pdf` | `scripts/paper3_bpw/fig_cost_transient.py` | 6 份 `per_frame_ape.csv`（BE/BX × 3 seed） | `af49537b5e1f` |
+| 图 5.1 两种失效 | `figures/ch5_fig1_failure_modes.pdf` | `fig1_failure_modes.pdf` | `scripts/paper3_bpw/gen_rewrite_figures.py` | 无（示意图） |
+| 图 5.2 必要性 | `figures/ch5_fig2_necessity.pdf` | `fig2_necessity.pdf` | 同上 | 三对场景三臂的 `trj_full_final.json`（清单见源 `figs/PROVENANCE.md`） |
+| 图 5.3 瞬态 | `figures/ch5_fig3_transient.pdf` | `fig3_transient.pdf` | 同上 | `per_frame_ape.csv`（BE×3 / pair1 修正×3 / C3 修正×2） |
+| 图 5.4 谱系 | `figures/ch5_fig4_lineage.pdf` | `fig4_lineage.pdf` | 同上 | `*_provenance.json`（B5 + C3 两个种子） |
 
-每张图另有 provenance 快照，落在 `monogs-ours/paper3/results/evidence/`：
+> 复用图（来自旧章，未归档删除）：`figures/ch5_contract_architecture.pdf`，作为
+> 「状态一致性作为使能条件」一节的示意图（第 5 章图 5.2 之前的契约示意图）。
 
-| 图 | provenance JSON |
-|---|---|
-| intro_teaser | `fig_intro_teaser_sources_2026-11-25.json` |
-| guard_takeover | `fig_guard_takeover_sources_2026-11-15.json` |
-| contract_architecture | `fig_contract_architecture_sources_2026-11-15.json` |
-| map_appearance | `fig_map_appearance_sources_2026-11-17.json` |
-| cost_transient | `fig_cost_transient_sources_2026-11-15.json` |
+`figs/PROVENANCE.md` 对每张图记录源文件路径与 sha256 前 12 位。本仓副本是该文件的
+逐字节复制，未改动。
 
-### 1.2 表（8 张）
+### 1.2 表（5 张，全部来自新稿）
 
-全部由 `scripts/paper3_bpw/gen_eval_tables.py` 单脚本生成，输出到
-`papers/paper3/sections/tables/`。生成器带 fail-closed：源缺键、同 seed 双读数
-冲突、契约清单漂移（prereg 字段表 vs 守卫 enumeration）任一发生即抛错不写文件。
-门禁测试 = `tests/paper3_bpw/test_eval_tables.py`。
-
-| 表 | 文件 | 内容 | 主要数据源 |
+| 表 | 本仓文件 | 源（`papers/paper3_rewrite/sections/tables/`） | 内容 |
 |---|---|---|---|
-| 基线对比 | `tab_baselines.tex` | 13 方法 × 3 属性 | 外部复现读数（本章不复用，见下节） |
-| 契约状态 | `tab_contract_state.tex` | P/L/O 三族状态与守卫张量 | `prereg_lifecycle_contract_2026-11-14.md` + `gaussian_model.py` |
-| 单行根因 | `tab_rootcause.tex` | W1 根因复现 | `contract_w1_repro/repro_ledger_desync_2026-11-14.json` |
-| 效率 | `tab_efficiency.tex` | 9 run 逐值 | 9 份 `efficiency_raw.csv` |
-| 接管 | `tab_takeover.tex` | 两对场景 × 三 seed | `contract_full_judge_2026-11-14.json` + `contract_pair2_judge_2026-11-15.json` |
-| 门禁 | `tab_gates.tex` | 两 judge JSON 的门判定 | 同上两份 judge JSON |
-| 瞬态 | `tab_transient.tex` | IQR 与 min–max 列 | `transient_sensitivity_2026-11-25.json` |
-| 地图构成 | `tab_map_composition.tex` | 地图组成分解 | `contract_cost_analysis_2026-11-15.json`（h2） |
+| 表 5.1 C3 矩阵 | `tables/ch5_tab_rw_c3_matrix.tex` | `tab_rw_c3_matrix.tex` | 自建 / 修正 / 未修正三臂，含 KF-ATE 与 RPE |
+| 表 5.2 全部臂 | `tables/ch5_tab_rw_crossarm.tex` | `tab_rw_crossarm.tex` | 三对场景 × 三臂 × 逐种子，含基线与残余 |
+| 表 5.3 时间结构 | `tables/ch5_tab_rw_transient.tex` | `tab_rw_transient.tex` | 前 50 帧与其余帧的 ΔAPE |
+| 表 5.4 先验交叉 | `tables/ch5_tab_rw_prior_grid.tex` | `tab_rw_prior_grid.tex` | 两张先验 × 三接管种子 + 自建 |
+| 表 5.5 谱系构成 | `tables/ch5_tab_rw_lineage.tex` | `tab_rw_lineage.tex` | 载入根与谱系占终图的份额 |
 
-**表内 provenance 头**：每张 `.tex` 前若干行是生成器写入的源路径 + sha256 短哈希，
-`do not edit by hand`。判读这些表时以表头 sha256 为准。
+全部由 `scripts/paper3_bpw/gen_rewrite_tables.py` 单脚本生成，带 fail-closed 断言
+（ATE 复算须等于 tracking_raw、三分类须相加等于终图）。本仓副本保留源文件的全部
+provenance 注释（含逐文件 sha256），仅把列名与行名中文化，**数值零改动**。
 
-### 1.3 已知 provenance 陈旧项（★ 交付前须处置）
-
-**2026-11-28 资产索引核查发现**：全部 8 张表的 provenance 头里，`[sens]` 一项记录的
-sha256 是 `a11532f2d976`，但磁盘（及 HEAD）上的
-`paper3/results/evidence/transient_sensitivity_2026-11-25.json` 实际 sha256 是
-`35b63a5cdd1c`。
-
-- **成因**：表在 `0bb6bde04`（2026-11-25 16:52）生成；之后该 JSON 在 `fa972be5d`
-  （同日 21:46，「敏感性 JSON 增效应量段」）被改写，表未随之重新生成。
-- **影响面**：重新跑生成器后逐文件 diff 实测，8 张表**各只有 1 行注释变化**，
-  **表格数字零改动**（`git diff` 逐行核对）。
-- **处置**：论文三 v049 已投稿（硬约束 ⑩），**不改动论文三源文件**。在毕业论文里
-  引用这 8 张表时，provenance 以本索引 + 实际 JSON 的 sha256 为准，并在第 5 章
-  首次引用处加一条脚注说明。若审稿人要求重新生成，跑一次
-  `python scripts/paper3_bpw/gen_eval_tables.py` 即可，数字不变。
-
-### 1.4 第 5 章的关键数字 → 工件路径
+### 1.3 关键数字 → 工件路径
 
 | 数字 | 值 | 工件 |
 |---|---|---|
-| 装置自差（确定性关） | +96.8% | `paper3/results/evidence/device_floor_3090_2026-11-05.md` |
-| 装置自差（确定性全开） | +65.3% | `paper3/results/evidence/device_gate_probe_3090_2026-11-05.md` |
-| 接管场景对 | pair1 = crowd2→crowd3（854 帧）；pair2 = crowd2→crowd（928 帧） | `contract_full_judge_2026-11-14.json` + `contract_pair2_judge_2026-11-15.json` |
-| 前置守卫触发次数 | 0 | 同上（`gates.integrity` 段） |
-| 帧数锚 | 854（crowd3）/ 928（crowd）/ 895（crowd2 建图件） | 逐 run `per_frame_ape.csv` 行数实测 |
+| 未修正臂 ATE（C3） | 3.2806 cm | `results/paper3_probe/c3_nofix_crowd3_BX/seed_0/` |
+| 修正臂 ATE（C3） | 1.8108 / 1.8208 cm | `results/paper3_probe/c3_coordfix_crowd3_BX_seed{0,1}/` |
+| 自建 ATE（crowd3） | 1.7046 / 1.5868 / 1.6971 cm | `results/paper3_probe/probeBprime_crowd3_BE/` |
+| crowd3 残余 | +0.1518 / +0.1530 / +0.1320 cm | `tab_rw_crossarm` + `c3_recheck_2026-12-11.json` + `C4_PRIOR2_VERDICT_2026-12-11.md` |
+| crowd 残余 | −0.0256 cm（逐种子异号） | `tab_rw_crossarm` |
+| 载入根占终图 | 0.451 / 0.255 / 0.200 % | `tab_rw_lineage` + 三份 `*_provenance.json` |
+| 谱系占终图 | 46.458 / 44.296 / 43.505 % | 同上 |
+| BE 重跑逐位复现 | ΔATE = 0.000000 cm | `results/paper3_probe/c3_be_rerun/` |
 
-详细口径与读法见 `02_resources/assets_numbers/README.md`。
+### 1.4 主张与红线
+
+主张的唯一来源是 `papers/paper3_rewrite/CLAIMS.md`（F0–F8）。写第 5 章时必须遵守
+其 §4 红线：禁写 constant cost / invariant / independent of pair or session /
+at or below seed-level variation / statistically indistinguishable / null result /
+三重逐位复现 / 差值幅度算术预测。平坦性只写「未检出」。不写「精度保持」。
+
+### 1.5 旧章资产的处置
+
+旧章的 4 图 4 表随旧主线归档，不再进正文：
+`04_archive/ch5_contract_2026-12-13/`。其中 `tab_gates`、`tab_transient`、
+`tab_map_composition` 及 `ch5_cost_transient`、`ch5_map_appearance` 两张图由新稿
+对应件取代。**特别提示**：旧 `tab_takeover.tex` 的 BX 臂读数（3.0202/2.8831/3.0843）
+就是新稿的未修正（uncorrected）臂，旧章「载入位置正确」的定义已被坐标审计证伪。
 
 ## 二、第 3、4 章资产（2026-11-28 建立）
 
@@ -118,14 +106,17 @@ sha256 是 `a11532f2d976`，但磁盘（及 HEAD）上的
 | 图 4.5 TUM 静态序列分布 | `figure_src/ch4_figs.py::fig_tum_static` | 读 `resources/baselines/baselines_result/*/tracking_raw.csv` |
 | 图 4.6 反动态代价逐序列 | `RoGS-Map/papers/paper2/figs/fig8_dyn_cost.pdf` | 跨仓复制；源 `scripts/02_analysis/paper2_new_figs_2026_10_12.py` |
 
-### 2.2a 无本仓生成器的图（8 张）
+### 2.2a 无本仓生成器的图（7 张）
 
 `ch3_reliability_signal`、`ch3_map_appearance`（MMM2027 PDF 裁切）、
-`ch4_rd_curves`、`ch4_dyn_cost`、`ch5_guard_takeover`、`ch5_contract_architecture`、
-`ch5_cost_transient`、`ch5_map_appearance`（跨仓复制）。
-这 8 张图在毕业论文仓内无法一键重生成，源头分别是
-`/data/RoGS-SLAM`、`/data/RoGS-Map`、`monogs-ours/papers/paper3/figs/`。
-矢量原件：第 3 章两张在 `01_small_papers/MMM2027/figures/` 下可直接替换。
+`ch4_rd_curves`、`ch4_dyn_cost`、`ch5_contract_architecture`（旧章复用，跨仓复制），
+以及新第 5 章的 `ch5_fig1_failure_modes`、`ch5_fig2_necessity`、`ch5_fig3_transient`、
+`ch5_fig4_lineage` 四张中的生成器在 `monogs-ours/scripts/paper3_bpw/gen_rewrite_figures.py`，
+本仓不存生成器、只存产物。
+
+这些图的源头分别是 `/data/RoGS-SLAM`、`/data/RoGS-Map`、
+`monogs-ours/papers/paper3_rewrite/figs/`。矢量原件：第 3 章两张在
+`01_small_papers/MMM2027/figures/` 下可直接替换。
 
 ### 2.3a 基线指标总库（★ 全项目最大的单一资产）
 
@@ -194,9 +185,12 @@ ORB-SLAM3 / RGD-SLAM / RoDyn-SLAM / SplaTAM / WildGS-SLAM。
 | `fig1_architecture.py` | 图 1.2 |
 | `ch3_figs.py` | 图 3.2、3.4 |
 | `ch4_figs.py` | 图 4.1、4.2、4.3、4.5 |
-| `ch5_figs.py` | 图 5.3、5.5 |
 
-其余 8 张见 §2.2a，无本仓生成器。
+`ch5_figs.py` 已随旧第 5 章归档（`04_archive/ch5_contract_2026-12-13/` 的图
+由 paper3 的 `fig_*.py` 产出，不在本仓）。新第 5 章四张图由
+`monogs-ours/scripts/paper3_bpw/gen_rewrite_figures.py` 生成，本仓只存产物。
+
+其余见 §2.2a，无本仓生成器。
 
 ## 三、抽检记录（2026-11-28 实测）
 
