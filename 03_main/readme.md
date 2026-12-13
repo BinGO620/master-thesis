@@ -12,7 +12,7 @@
 | `main.tex` | 主文件，串起所有章节 |
 | `ujnthsis.sty` | 版式定义，参数抄自学校硕士模板 |
 | `build.sh` | 编译，产物在 `build/` |
-| `tools/snapshot.sh` | 把当前产物封成一版，登记进 `05_submission/builds/INDEX.md` |
+| `tools/snapshot.sh` | 封一版：打 git tag `thesis-vNNN` + 往 `05_submission/builds/INDEX.md` 追加一行 |
 | `chapters/` | 正文章节，一章一文件 |
 | `frontmatter/` | 封面、声明、摘要、参考文献、致谢、附录 |
 | `refs/` | 文献库 `references.bib` + 国标样式 |
@@ -25,7 +25,8 @@
 六章全部成文并已定稿打磨：**98 页、17 图、24 表、77 条参考文献（零僵尸条目）**、
 正文约 4.9 万汉字（`check_style.py` 口径 48,652 字）。编译零 error、零 undefined
 引用、零 overfull box。第 5 章按 2026-12-13 新主线重写（坐标修正与代价界）。
-版本归档见 `../05_submission/builds/`（当前 v008）。
+版本归档见 `../05_submission/builds/INDEX.md`：一版一行（版本/tag/日期/提交/页数/改了什么），
+内容在 git tag 里。看某版 `git worktree add /tmp/x thesis-v008`，比较两版用 `git diff`。
 
 ## 常用命令
 
@@ -35,7 +36,7 @@
 
 python3 tools/check_style.py chapters/     # 写作风格自检（标点/套话/句长）
 ./tools/to_docx.sh                         # 导出 docx（含质量门）
-./tools/snapshot.sh "vNNN：备注"            # 封版并登记 INDEX
+./tools/snapshot.sh "备注"                  # 打 tag thesis-vNNN 并追加 INDEX 一行
 ```
 
 ## 写作流程（建议）

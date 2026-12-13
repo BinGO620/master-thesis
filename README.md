@@ -24,7 +24,7 @@
 | 参考文献 | 77 条，**全部被正文引用**（零僵尸条目） |
 | 编译 | 零 error、零 undefined 引用、**零 overfull box**、bibtex 零 warning |
 | 交付物 | `03_main/build/main.pdf`、`03_main/build/thesis.docx`（质量门通过） |
-| 版本归档 | `05_submission/builds/` 已封 v001–v008，INDEX 见该目录；**v008 = 当前定稿** |
+| 版本归档 | git tag `thesis-v001`…`thesis-v008` + `05_submission/builds/INDEX.md`（一版一行）。看某版用 `git worktree add /tmp/x thesis-vNNN`，比较两版用 `git diff thesis-vA thesis-vB -- 03_main/` |
 | 进度 | 题目定稿、致谢定稿、附录整理（v006）；目录学术化（v007）；英文扉页与封面字段对齐官方模板、声明合并同页、第 5 章冒号密度返工（v008） |
 
 ## 三项研究内容 ↔ 四个代码仓
@@ -98,7 +98,7 @@ RoGS-SLAM（可靠观测）→ RoGS-Map（地图表示与维护）→ RoGS-Takeo
 | `01_small_papers/MMM2027/` | **唯一真身** | 论文一 camera-ready 工作区（编译/图/交付物/evidence）；代码复现见 RoGS-SLAM |
 | `01_small_papers/CVM2027/` | **冻结副本** | 论文二源已迁至 **RoGS-Map `papers/paper2/`**（唯一真身），本目录只读，勿改 |
 | `02_resources/` | 参考资料 | 审稿分析、学校模板、资产副本（`assets_figures` / `assets_tables` / `assets_numbers`）、三篇论文原始 bib。⚠ `assets_tables` 与 `assets_figures` 是早期快照，**数字真身是 `03_main/tables` 与 `03_main/figures`**，两处已不同步，引用以 `03_main` 为准 |
-| `05_submission/` | **唯一真身**（2026-11-10 建） | 学位流程提交件：`school_forms/` = 中期检查报告（2026-12-14 窗）内容稿 + 官方表样副本；`builds/` = 论文版本归档（v001–v007，INDEX.md） |
+| `05_submission/` | **唯一真身**（2026-11-10 建） | 学位流程提交件：`school_forms/` = 中期检查材料；`builds/` = 论文版本索引（INDEX.md，一版一行；版本内容在 git tag 里，不存二进制） |
 | `04_archive/` | 历史快照 | 两篇小论文的 v0–v6 版本链、旧第 5 章两代（致密化、契约）、Markdown 时代写作区、已废止的会话交接件（只增不改） |
 
 根目录的 `README.md`（本文件）是唯一总入口；`WORKFLOW.md` 是四仓工作方式说明。
@@ -123,7 +123,7 @@ RoGS-SLAM（可靠观测）→ RoGS-Map（地图表示与维护）→ RoGS-Takeo
 ```bash
 cd 03_main && ./build.sh          # 大论文 → build/main.pdf
 cd 03_main && ./tools/to_docx.sh  # → build/thesis.docx（含质量门）
-cd 03_main && ./tools/snapshot.sh "vNNN：备注"   # 封一版到 05_submission/builds/
+cd 03_main && ./tools/snapshot.sh "备注"          # 打 tag thesis-vNNN + 追加 INDEX 一行
 
 # 论文一 camera-ready
 cd 01_small_papers/MMM2027/paper_rev1_camera_ready && \
@@ -143,7 +143,7 @@ cd 01_small_papers/MMM2027/paper_rev1_camera_ready && \
 |---|---|
 | 大论文写完一节 | `03_main/chapters/` + 同步改过的 `OUTLINE.md` / `refs` |
 | 小论文改到里程碑 | `01_small_papers/<篇名>/` 下改动的源、图、交付物 |
-| 版本收口 | 先 `snapshot.sh` 封版，再提交 `05_submission/builds/` |
+| 版本收口 | 先 commit，再跑 `snapshot.sh`（它要求工作区干净），然后 `git push origin HEAD --tags` |
 | 新增参考文献 | `03_main/refs/references.bib` + `ASSETS.md` 登记 |
 
 **什么不进 git**：`build.sh` 一条命令即可重建的中间件（`.gitignore` 有完整规则）——
@@ -157,6 +157,8 @@ LaTeX 的 `aux/log/blg/out/toc`、`build/`、`__pycache__`、`figure_src/` 下 m
 - 两篇小论文的会议源与大论文章节的关系见 `03_main/OUTLINE.md` §六（会议论文不直接搬入）。
 - 数字零手抄：正文每个实验数字都要能追到具体工件（`WRITING_RULES.md` 六）。
 - `04_archive/` 只增不改：每到一个里程碑整份冻结快照。
+- 论文版本链以 **git tag + INDEX** 为准（2026-12-13 起）：`git tag -l 'thesis-*'` 列出版本，
+  `05_submission/builds/INDEX.md` 一版一行；不再保存 PDF/DOCX 副本，需要时由 commit 重建。
 - MMM2027 camera-ready 硬截止 2026-11-01，交付后不动 `deliverable/`。
 
 ## 待决
