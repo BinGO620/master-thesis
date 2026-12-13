@@ -2,7 +2,7 @@
 """生成中期检查报告（Markdown）。
 
 表一律由源文件程序化转出，并与源文件做数字对源校验；图取自论文原图（tools/../figs/）。
-正文为手写中文。本脚本是 v1 的生成器；稿子被手改后默认拒绝覆盖，重新生成须加 --force。
+正文为手写中文。本脚本只用于最初建稿：目标文件存在时一律拒绝，须显式 --force 才覆盖。
 """
 import hashlib
 import os
@@ -10,7 +10,7 @@ import re
 import subprocess
 import sys
 
-OUT_DIR = "/data/master-thesis/05_submission/school_forms/midterm_2026-12-14"
+OUT_DIR = "/data/master-thesis/05_submission/school_forms/midterm_form"
 TH = "/data/master-thesis"
 V008 = "438a4119"  # v008 封版的源 commit（05_submission/builds/INDEX.md）
 CH3 = f"{TH}/03_main/chapters/ch3_study1.tex"
@@ -450,13 +450,12 @@ def main():
     add("- 论文二投的是 CVM 2027 会议，2026 年 10 月投出，目前没有审稿消息。\n")
     add("- 学位论文封面题目由另一会话同步改为中期题目。\n")
     md = "\n".join(parts)
-    # 稿子自 v1 起直接手改，是唯一可编辑的文件；检测到手改就拒绝覆盖，除非显式 --force
-    if os.path.exists(MD_PATH) and os.path.exists(SIDE_CAR):
-        current = hashlib.md5(open(MD_PATH, "rb").read()).hexdigest()
-        if current != open(SIDE_CAR).read().strip() and "--force" not in sys.argv:
-            raise SystemExit(
-                "稿子在上次生成之后被手改过，已拒绝覆盖。\n"
-                "手改内容只在 midterm_check_report.md 里；确需重新生成时先提交当前稿子，再运行 build_md.py --force。")
+    # v1 起稿子改为直接手改，生成器只用于最初建稿。
+    # 目标文件已存在时一律拒绝覆盖，必须显式 --force，避免手改内容被静默冲掉。
+    if os.path.exists(MD_PATH) and "--force" not in sys.argv:
+        raise SystemExit(
+            "midterm_check_report.md 已存在，拒绝覆盖。\n"
+            "现在改稿请直接编辑该文件；确实要从源文件重新生成时，加 --force（会覆盖手改）。")
     with open(MD_PATH, "w", encoding="utf-8") as f:
         f.write(md)
     with open(SIDE_CAR, "w", encoding="utf-8") as f:

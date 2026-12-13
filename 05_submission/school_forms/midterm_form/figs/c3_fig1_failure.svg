@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="365.94pt" height="159.167672pt" viewBox="0 0 365.94 159.167672" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-14T00:54:58.619082</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 159.167672 
+L 365.94 159.167672 
+L 365.94 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 13.71 95.873172 
+L 72.3 95.873172 
+L 72.3 56.064172 
+L 13.71 56.064172 
+z
+" clip-path="url(#p9301851ce0)" style="fill: #eaf1f8; stroke: #4c78a8; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 101.595 95.873172 
+L 160.185 95.873172 
+L 160.185 56.064172 
+L 101.595 56.064172 
+z
+" clip-path="url(#p9301851ce0)" style="fill: #ffffff; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #4c78a8; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 10.5px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(22.005 71.056312)">参数张量</text>
+    <!-- $P$ -->
+    <g transform="translate(39.8025 86.833219)">
+     <text>
+      <tspan x="0" y="-0.984375" style="font-style: oblique; font-size: 10.5px; font-family: 'DejaVu Sans'">P</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10.5px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(109.89 71.056312)">账本张量</text>
+    <!-- $L$ -->
+    <g transform="translate(127.95 86.833219)">
+     <text>
+      <tspan x="0" y="-0.984375" style="font-style: oblique; font-size: 10.5px; font-family: 'DejaVu Sans'">L</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_4">
+    <path d="M 78.306304 75.968672 
+Q 86.132706 75.968672 93.959108 75.968672 
+" style="fill: none; stroke: #222222; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 82.306304 77.968672 
+L 78.306304 75.968672 
+L 82.306304 73.968672 
+" style="fill: none; stroke: #222222; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 89.959108 73.968672 
+L 93.959108 75.968672 
+L 89.959108 77.968672 
+" style="fill: none; stroke: #222222; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #444444" transform="translate(77.13375 91.817709)">长度</text>
+    <text style="font-size: 9px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #444444" transform="translate(68.13375 104.624428)">必须相等</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #444444" transform="translate(36.3475 122.195547)">载入替换了参数与账本，</text>
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #444444" transform="translate(40.9475 135.286859)">却没有替换优化器状态</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10.5px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="7.2" y="15.683672" transform="rotate(-0 7.2 15.683672)">(a) 状态失效</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 200.8725 99.492172 
+L 254.58 99.492172 
+L 254.58 52.445172 
+L 200.8725 52.445172 
+z
+" clip-path="url(#pb6907fd048)" style="fill: #eaf1f8; stroke: #4c78a8; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 284.180908 99.535832 
+L 342.049568 109.726286 
+L 348.669092 63.258512 
+L 290.800432 53.068058 
+z
+" clip-path="url(#pb6907fd048)" style="fill: #fff8ee; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #e8933a; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10.5px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(213.136172 71.056312)">会话 1</text>
+    <text style="font-size: 10.5px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(211.97625 86.833219)">坐标系</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10.5px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(301.021172 82.818062)">会话 2</text>
+    <text style="font-size: 10.5px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(299.86125 98.594969)">坐标系</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 257.683738 69.194034 
+Q 268.8445 59.505039 281.859466 61.019671 
+" style="fill: none; stroke: #c0392b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 278.117473 58.570694 
+L 281.859466 61.019671 
+L 277.655089 62.543879 
+z
+" style="fill: #c0392b; stroke: #c0392b; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <!-- 刚体变换 $T$ -->
+    <g style="fill: #c0392b" transform="translate(231.01825 55.159422)">
+     <text>
+      <tspan x="0" y="-0.75" style="font-size: 9.4px; font-family: 'Noto Sans CJK JP'; fill: #c0392b">刚</tspan>
+      <tspan x="9.39061" y="-0.75" style="font-size: 9.4px; font-family: 'Noto Sans CJK JP'; fill: #c0392b">体</tspan>
+      <tspan x="18.781219" y="-0.75" style="font-size: 9.4px; font-family: 'Noto Sans CJK JP'; fill: #c0392b">变</tspan>
+      <tspan x="28.171829" y="-0.75" style="font-size: 9.4px; font-family: 'Noto Sans CJK JP'; fill: #c0392b">换</tspan>
+      <tspan x="37.562439" y="-0.75" style="font-size: 9.4px; font-family: 'Noto Sans CJK JP'; fill: #c0392b"> </tspan>
+      <tspan x="39.665939" y="-0.75" style="font-style: oblique; font-size: 9.4px; font-family: 'DejaVu Sans'; fill: #c0392b">T</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #444444" transform="translate(200.51 131.243047)">两个会话各自锚定在首帧相机位姿上</text>
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #444444" transform="translate(218.91 144.334359)">相差数十度旋转与米级平移</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10.5px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="195.99" y="15.683672" transform="rotate(-0 195.99 15.683672)">(b) 坐标失效</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9301851ce0">
+   <rect x="7.2" y="21.683672" width="162.75" height="130.284"/>
+  </clipPath>
+  <clipPath id="pb6907fd048">
+   <rect x="195.99" y="21.683672" width="162.75" height="130.284"/>
+  </clipPath>
+ </defs>
+</svg>
