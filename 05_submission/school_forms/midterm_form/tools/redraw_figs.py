@@ -325,9 +325,119 @@ def fig_d4_lineage():
     save(fig, "c3_fig3_lineage")
 
 
+EMBED = OUT.parent / "figs_embed"   # 供 docx 单元格内嵌的宽扁版
+
+
+def _save_embed(fig, name):
+    EMBED.mkdir(exist_ok=True)
+    fig.savefig(EMBED / f"{name}.png", dpi=330)
+    plt.close(fig)
+    print("  embed", name)
+
+
+def embed_b2():
+    """宽扁版：只保留三组代表（全关 / 覆盖+可靠性 / 全开），画幅 2.9:1"""
+    d = json.loads((ROGS / "results/evidence/wpa_factorial_readout.json").read_text())
+    seqs = ["mv_no_box", "mv_no_box2", "pt2", "balloon", "pt1"]
+    lab = {"mv_no_box": "纯物体 1", "mv_no_box2": "纯物体 2", "pt2": "困难人 2",
+           "balloon": "混合运动", "pt1": "困难人 1"}
+    arms = [("K0R0L0", "全关", "#C9D8E8"), ("K0R1L1", "覆盖+可靠性", "#6E97C6"),
+            ("K1R1L1", "全开", "#1F4E79")]
+    fig, ax = plt.subplots(figsize=(7.2, 2.5))
+    x = np.arange(len(seqs)); w = 0.26
+    for i, (a, nm, col) in enumerate(arms):
+        v = [d["layers"][s][a]["ate_mean"] for s in seqs]
+        e = [d["layers"][s][a]["ate_sd"] for s in seqs]
+        ax.bar(x + (i - 1) * w, v, w, yerr=e, capsize=2, color=col, edgecolor="#333",
+               lw=0.5, label=nm, error_kw=dict(lw=0.7, ecolor="#555"))
+    ax.set_xticks(x); ax.set_xticklabels([lab[s] for s in seqs], fontsize=8.5)
+    ax.set_ylabel("ATE (cm)", fontsize=9); ax.tick_params(labelsize=8.5)
+    ax.set_ylim(0, 62); ax.legend(ncol=3, loc="upper left", frameon=False, fontsize=8.2,
+                                  handlelength=1.0, columnspacing=1.0)
+    ax.grid(axis="y", alpha=0.22, lw=0.5); ax.set_axisbelow(True)
+    _save_embed(fig, "c1_fig2_factorial")
+
+
+def embed_c2():
+    """宽扁版率失真：只画全图 PSNR，7 条曲线"""
+    RD = MONOGS / "results/gs_compress/evidence/rd"
+    SEQS = ["balloon", "balloon2", "crowd", "crowd2", "crowd3", "person_tracking", "person_tracking2"]
+    lab = {"person_tracking": "pt1", "person_tracking2": "pt2"}
+    style = {"balloon": ("blue", "o"), "balloon2": ("sky", "s"), "crowd": ("vermillion", "^"),
+             "crowd2": ("orange", "v"), "crowd3": ("purple", "D"),
+             "person_tracking": ("green", "p"), "person_tracking2": ("black", "*")}
+    data = defaultdict(lambda: defaultdict(list))
+    for f in sorted(RD.glob("L2_*_rd_table.json")):
+        dd = json.loads(f.read_text())
+        m = re.match(r"L2_(.+?)_(baseline|final)_s(\d)", dd["tag"])
+        if not m or m.group(2) != "baseline":
+            continue
+        for r in dd["rows"]:
+            if r.get("kind") == "baseline" or not r.get("render"):
+                continue
+            data[m.group(1)][round(r["rate_bytes_per_prim"], 2)].append(r["render"]["mean_psnr"])
+    fig, ax = plt.subplots(figsize=(7.2, 2.45))
+    for sq in SEQS:
+        if sq not in data:
+            continue
+        ck, mk = style[sq]
+        ks = sorted(data[sq])
+        ax.plot(ks, [np.mean(data[sq][k]) for k in ks], "-", marker=mk, ms=4,
+                color=C[ck], mfc="white", mew=0.8, lw=1.2, label=lab.get(sq, sq))
+    ax.set_xlabel("码率 (字节/基元)", fontsize=9); ax.set_ylabel("全图 PSNR (dB)", fontsize=9)
+    ax.tick_params(labelsize=8.5)
+    ax.legend(ncol=7, loc="lower center", bbox_to_anchor=(0.5, 1.0), frameon=False,
+              fontsize=8.2, handlelength=1.1, columnspacing=0.9)
+    ax.grid(alpha=0.22, lw=0.5); ax.set_axisbelow(True)
+    _save_embed(fig, "c2_fig2_rd")
+
+
+def embed_d2():
+    """宽扁版三对会话三臂"""
+    fig, ax = plt.subplots(figsize=(6.4, 2.6))
+    x = np.arange(len(PAIRS)); w = 0.26
+    for i, (arm, vi, si) in enumerate([("BE", 2, 5), ("corr", 3, 6), ("uncorr", 4, 7)]):
+        v = [p[vi] for p in PAIRS]; e = [p[si] / 2 for p in PAIRS]
+        ax.bar(x + (i - 1) * w, v, w, yerr=e, capsize=2.5, color=ARM[arm], edgecolor="#333",
+               lw=0.55, label=ARM_LABEL[arm], error_kw=dict(lw=0.8, ecolor="#444"))
+        for xi, vv in zip(x + (i - 1) * w, v):
+            ax.text(xi, vv + 0.09, f"{vv:.2f}", ha="center", va="bottom", fontsize=7.8)
+    ax.set_xticks(x); ax.set_xticklabels([p[0].replace("\n", " ") for p in PAIRS], fontsize=8.5)
+    ax.set_ylabel("ATE (cm)", fontsize=9); ax.set_ylim(0, 4.9); ax.tick_params(labelsize=8.5)
+    ax.legend(loc="upper left", frameon=False, fontsize=8.2)
+    ax.grid(axis="y", alpha=0.22, lw=0.5); ax.set_axisbelow(True)
+    _save_embed(fig, "c3_fig2_necessity")
+
+
+def embed_d4():
+    """宽扁版谱系构成"""
+    ev = MONOGS / "research/r3_takeover/evidence_data/coord_design_audit_2026-12-06"
+    runs = [("配对 1", json.loads((ev / "b5_provenance_analysis.json").read_text()))]
+    for t in (0, 1):
+        runs.append((f"配对 3 s{t}", json.loads((ev / f"c3_bx_seed{t}_provenance.json").read_text())))
+    def sh(d):
+        cc = d["class_counts"]
+        root = cc["LOADED-root"]["frac_of_final"] * 100
+        return root, root + cc["LOADED-desc"]["frac_of_final"] * 100
+    fig, ax = plt.subplots(figsize=(6.4, 2.5))
+    x = np.arange(len(runs))
+    roots = [sh(d)[0] for _, d in runs]; lin = [sh(d)[1] for _, d in runs]
+    ax.bar(x, lin, 0.5, color=C["blue"], edgecolor="#333", lw=0.5, label="载入谱系（根与后代）")
+    ax.bar(x, roots, 0.5, color=C["vermillion"], edgecolor="#333", lw=0.5, label="仍以根存活")
+    for xi, (r, l) in enumerate(zip(roots, lin)):
+        ax.text(xi, l - 2.0, f"{l:.1f}%", ha="center", va="top", fontsize=8.6, color="white")
+        ax.text(xi, r + 1.0, f"{r:.2f}%", ha="center", va="bottom", fontsize=8.0, color="#7A2E00")
+    ax.set_xticks(x); ax.set_xticklabels([t for t, _ in runs], fontsize=8.5)
+    ax.set_ylabel("占终地图 (%)", fontsize=9); ax.set_ylim(0, 56); ax.tick_params(labelsize=8.5)
+    ax.legend(loc="upper left", frameon=False, fontsize=8.2, ncol=2, handlelength=1.0)
+    ax.grid(axis="y", alpha=0.22, lw=0.5); ax.set_axisbelow(True)
+    _save_embed(fig, "c3_fig3_lineage")
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     which = sys.argv[1:] or ["b2", "c2", "d2", "d3", "d4"]
     for w in which:
         {"b2": fig_b2_factorial, "c2": fig_c2_rd, "d2": fig_d2_necessity,
-         "d3": fig_d3_transient, "d4": fig_d4_lineage}[w]()
+         "d3": fig_d3_transient, "d4": fig_d4_lineage,
+         "eb2": embed_b2, "ec2": embed_c2, "ed2": embed_d2, "ed4": embed_d4}[w]()

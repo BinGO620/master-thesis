@@ -285,9 +285,106 @@ def c3_repair():
     save(fig, "c2_fig3_repair")
 
 
+# =====================================================================
+# 供 docx 单元格内嵌的宽扁版
+# =====================================================================
+EMBED = OUT.parent / "figs_embed"
+
+
+def _save_embed(fig, name):
+    EMBED.mkdir(exist_ok=True)
+    fig.savefig(EMBED / f"{name}.png", dpi=330)
+    plt.close(fig)
+    print("  embed", name)
+
+
+def embed_b3_map():
+    """两帧 × 三列（真值/无掩码/组合），压扁到 3.0:1"""
+    R = Path("/home/cb/data/monogs-ours/results/paper2_fulltable/render_compare")
+    arms = [("r33_rebase_baseline_balloon_seed0_2026-09-16-01-37-09", "无掩码臂"),
+            ("r33_rebase_final_balloon_seed0_2026-09-16-01-37-09", "组合臂")]
+    frames = [125, 375]
+    tiles = {}
+    for d, label in arms:
+        for fr in frames:
+            im = Image.open(R / d / f"cmp_f{fr:05d}.png").convert("RGB")
+            w, h = im.size
+            tiles[(d, fr)] = (im.crop((0, 0, w // 2, h)), im.crop((w // 2, 0, w, h)))
+    fig, axes = plt.subplots(len(frames), 3, figsize=(7.4, 2.5))
+    for j, t in enumerate(["真值", "无掩码臂", "组合臂"]):
+        axes[0, j].set_title(t, fontsize=8.6, pad=3)
+    for i, fr in enumerate(frames):
+        axes[i, 0].imshow(tiles[(arms[0][0], fr)][0])
+        for j, (d, _) in enumerate(arms, start=1):
+            axes[i, j].imshow(tiles[(d, fr)][1])
+        axes[i, 0].set_ylabel(f"第 {fr} 帧", fontsize=8, rotation=90, labelpad=10)
+    for ax in axes.ravel():
+        ax.set_xticks([]); ax.set_yticks([])
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+    fig.subplots_adjust(wspace=0.03, hspace=0.05)
+    _save_embed(fig, "c1_fig3_map")
+
+
+def embed_c3_repair():
+    """修复对比压扁：只取两帧 × 三列"""
+    import subprocess, tempfile
+    src = Path("/home/cb/data/monogs-ours/research/r2_cvm2027/paper/paper2/figures/fig6_dynport_repair/fig6_dynport_repair.pdf")
+    tmp = Path(tempfile.mkdtemp())
+    subprocess.run(["pdftoppm", "-png", "-r", "240", "-singlefile", str(src), str(tmp / "p")], check=True)
+    im = Image.open(tmp / "p.png").convert("RGB")
+    w, h = im.size
+    cols = [(0.076, 0.352), (0.382, 0.669), (0.694, 0.986)]
+    rows = [(0.02, 0.26), (0.27, 0.51)]          # 前两行即可
+    fig, axes = plt.subplots(len(rows), 3, figsize=(7.4, 2.35))
+    for j, t in enumerate(["真值", "擦除后", "离线修复"]):
+        axes[0, j].set_title(t, fontsize=8.6, pad=3)
+    for i, (y0, y1) in enumerate(rows):
+        for j, (x0, x1) in enumerate(cols):
+            axes[i, j].imshow(im.crop((int(x0 * w), int(y0 * h), int(x1 * w), int(y1 * h))))
+    for ax in axes.ravel():
+        ax.set_xticks([]); ax.set_yticks([])
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+    fig.subplots_adjust(wspace=0.03, hspace=0.05)
+    _save_embed(fig, "c2_fig3_repair")
+
+
+def embed_d1_failure():
+    """两类失效的宽扁版"""
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.4, 2.3), gridspec_kw={"wspace": 0.14})
+    for ax in (a, b):
+        ax.set_xlim(0, 10); ax.set_ylim(0, 6.6); ax.axis("off")
+    a.set_title("(a) 状态失效", loc="left", fontsize=9.5)
+    a.add_patch(Rectangle((0.4, 2.9), 3.5, 1.9, fc="#EAF1F8", ec=BLUE, lw=1.2))
+    a.text(2.15, 3.85, "参数\n$P$", ha="center", va="center", fontsize=9.5, linespacing=1.4)
+    a.add_patch(Rectangle((5.8, 2.9), 3.5, 1.9, fc="#FFFFFF", ec=BLUE, lw=1.2, ls="--"))
+    a.text(7.55, 3.85, "账本\n$L$", ha="center", va="center", fontsize=9.5, linespacing=1.4)
+    a.annotate("", xy=(5.6, 3.85), xytext=(4.1, 3.85),
+               arrowprops=dict(arrowstyle="<->", color=INK, lw=1.2))
+    a.text(4.85, 3.35, "长度必须相等", ha="center", va="top", fontsize=8.2, color="#444")
+    a.text(4.85, 1.95, "载入替换了参数与账本，却没有替换优化器状态",
+           ha="center", va="top", fontsize=8.2, color="#444")
+    b.set_title("(b) 坐标失效", loc="left", fontsize=9.5)
+    b.add_patch(Rectangle((0.3, 2.7), 3.2, 2.3, fc="#EAF1F8", ec=BLUE, lw=1.2))
+    b.text(1.9, 3.85, "会话 1\n坐标系", ha="center", va="center", fontsize=9.5, linespacing=1.4)
+    b.add_patch(Rectangle((5.6, 2.4), 3.5, 2.3, fc="#FFF8EE", ec=ORANGE, lw=1.2, ls="--",
+                          angle=-8, rotation_point=(7.35, 3.55)))
+    b.text(7.3, 3.3, "会话 2\n坐标系", ha="center", va="center", fontsize=9.5, linespacing=1.4)
+    b.annotate("", xy=(5.5, 4.55), xytext=(3.6, 4.1),
+               arrowprops=dict(arrowstyle="-|>", color=RED, lw=1.3,
+                               connectionstyle="arc3,rad=-0.22"))
+    b.text(3.5, 4.95, "刚体变换 $T$", ha="center", fontsize=8.4, color=RED)
+    b.text(4.85, 1.65, "两会话各自锚定首帧位姿，相差数十度旋转与米级平移",
+           ha="center", va="top", fontsize=8.2, color="#444")
+    _save_embed(fig, "c3_fig1_failure")
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     which = sys.argv[1:] or ["a1", "b1", "c1", "d1", "e1"]
     for w in which:
         {"a1": a1_overview, "b1": b1_pipeline, "c1": c1_pipeline,
-         "d1": d1_failure, "e1": e1_plan, "b3": b3_render, "c3": c3_repair}[w]()
+         "d1": d1_failure, "e1": e1_plan, "b3": b3_render, "c3": c3_repair,
+         "eb3map": embed_b3_map, "ec3repair": embed_c3_repair,
+         "ed1fail": embed_d1_failure}[w]()
