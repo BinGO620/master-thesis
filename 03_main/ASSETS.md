@@ -25,12 +25,14 @@ Takeover*，`CLAIMS.md` F0–F8 为唯一主张源。旧章与其图表已归档
 | 图 | 本仓文件 | 源文件（`monogs-ours/papers/paper3_rewrite/figs/`） | 生成器 | 数据源 |
 |---|---|---|---|---|
 | 图 5.1 两种失效 | `figures/ch5_fig1_failure_modes.pdf` | `fig1_failure_modes.pdf` | `scripts/paper3_bpw/gen_rewrite_figures.py` | 无（示意图） |
-| 图 5.2 必要性 | `figures/ch5_fig2_necessity.pdf` | `fig2_necessity.pdf` | 同上 | 三对场景三臂的 `trj_full_final.json`（清单见源 `figs/PROVENANCE.md`） |
-| 图 5.3 瞬态 | `figures/ch5_fig3_transient.pdf` | `fig3_transient.pdf` | 同上 | `per_frame_ape.csv`（BE×3 / pair1 修正×3 / C3 修正×2） |
-| 图 5.4 谱系 | `figures/ch5_fig4_lineage.pdf` | `fig4_lineage.pdf` | 同上 | `*_provenance.json`（B5 + C3 两个种子） |
+| 图 5.2 契约形态 | `figures/ch5_contract_architecture.pdf` | 旧章复用（TVC v049 的 `contract_architecture.pdf`） | `scripts/paper3_bpw/fig_contract_architecture.py` | 契约预注册件 §1 |
+| 图 5.3 必要性 | `figures/ch5_fig2_necessity.pdf` | `fig2_necessity.pdf` | `gen_rewrite_figures.py` | 三对场景三臂的 `trj_full_final.json`（清单见源 `figs/PROVENANCE.md`） |
+| 图 5.4 瞬态 | `figures/ch5_fig3_transient.pdf` | `fig3_transient.pdf` | 同上 | `per_frame_ape.csv`（BE×3 / pair1 修正×3 / C3 修正×2） |
+| 图 5.5 谱系 | `figures/ch5_fig4_lineage.pdf` | `fig4_lineage.pdf` | 同上 | `*_provenance.json`（B5 + C3 两个种子） |
 
-> 复用图（来自旧章，未归档删除）：`figures/ch5_contract_architecture.pdf`，作为
-> 「状态一致性作为使能条件」一节的示意图（第 5 章图 5.2 之前的契约示意图）。
+> **图号与文件名的对应不按数字走**：图 5.2 复用旧章的契约示意图（文件名
+> `ch5_contract_architecture`），图 5.3–5.5 对应新稿的 `fig2`–`fig4`。这是有意
+> 保留的混用（用户 2026-12-13 决定「旧的能用就用」）。
 
 `figs/PROVENANCE.md` 对每张图记录源文件路径与 sha256 前 12 位。本仓副本是该文件的
 逐字节复制，未改动。
