@@ -96,9 +96,10 @@ def fig_b2_factorial():
             return "全关"
         if a == "K1R1L1":
             return "全开"
-        names = ("覆盖", "可靠性", "生命周期")
+        # MMM 论文的定义：K=关键帧覆盖，R=鲁棒重加权，L=可靠性信号（生命周期为 D，析因中不变动）
+        names = ("覆盖", "重加权", "可靠性")
         on = [n for n, c in zip(names, (a[1], a[3], a[5])) if c == "1"]
-        return "+".join(on)
+        return ("仅" + on[0]) if len(on) == 1 else "+".join(on)
     arm_label = {a: _lab(a) for a in arms}
     # 同色系深浅：开启组件越多颜色越深
     shades = ["#D6E4F0", "#A8C6E4", "#7AA6D6", "#4C86C6", "#2E6BAA",
@@ -121,7 +122,7 @@ def fig_b2_factorial():
     ax.set_ylim(0, 62)
     ax.legend(ncol=4, loc="lower center", bbox_to_anchor=(0.5, 1.005), frameon=False,
               handlelength=1.0, columnspacing=1.3, fontsize=9,
-              title="开启的组件：覆盖 / 可靠性 / 生命周期", title_fontsize=9)
+              title="开启的组件（覆盖 = 关键帧覆盖，重加权 = 鲁棒重加权，可靠性 = 可靠性信号）", title_fontsize=9)
     ax.grid(axis="y", alpha=0.22, lw=0.6)
     ax.set_axisbelow(True)
     save(fig, "c1_fig2_factorial")
