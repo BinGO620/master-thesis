@@ -298,17 +298,24 @@ def s_cover(prs):
                 r.font.color.rgb = WHITE
                 r.font.name = FONT
         elif "GRADUATION DEFENSE" in t:
-            sh.top = Inches(4.52)
+            sh.top = Inches(4.42)
             set_text(sh, "硕士学位论文中期检查")
             for para in sh.text_frame.paragraphs:
+                para.alignment = PP_ALIGN.CENTER
                 for r in para.runs:
                     r.font.size = Pt(15)
-                    r.font.color.rgb = RGBColor(0xD6, 0xE2, 0xF3)
-    tb(s, Inches(1.6), Inches(5.02), Inches(10.1), Inches(0.66),
-       "陈彬　202421100478　信息科学与工程学院　计算机科学与技术\n导师：张菁",
-       14, False, RGBColor(0xD6, 0xE2, 0xF3), PP_ALIGN.CENTER, spacing=1.5)
-    tb(s, Inches(1.6), Inches(6.55), Inches(10.1), Inches(0.30),
-       "2026 年 12 月 15 日", 12.5, False, RGBColor(0xC5, 0xD4, 0xEA), PP_ALIGN.CENTER)
+                    r.font.color.rgb = RGBColor(0xBF, 0xD3, 0xEE)
+    # 细分隔线，把标题区与信息区分开
+    rect(s, Inches(5.92), Inches(4.94), Inches(1.5), Pt(1.2),
+         fill=RGBColor(0x7F, 0xA3, 0xD4))
+    # 信息块：三行居中，字段名统一加浅色前缀
+    tb(s, Inches(1.6), Inches(5.22), Inches(10.1), Inches(1.10),
+       "汇报人：陈彬　　　学号：202421100478\n"
+       "学科专业：计算机科学与技术　　　指导教师：张菁\n"
+       "培养单位：信息科学与工程学院",
+       14.5, False, RGBColor(0xE4, 0xEC, 0xF8), PP_ALIGN.CENTER, spacing=1.55)
+    tb(s, Inches(1.6), Inches(6.62), Inches(10.1), Inches(0.30),
+       "2026 年 12 月 15 日", 13, False, RGBColor(0xC5, 0xD4, 0xEA), PP_ALIGN.CENTER)
     notes(s, "各位老师好。我汇报的是硕士学位论文的中期检查，题目是动态场景三维高斯泼溅 SLAM 的鲁棒跟踪、地图压缩与跨会话复用。")
     return s
 
