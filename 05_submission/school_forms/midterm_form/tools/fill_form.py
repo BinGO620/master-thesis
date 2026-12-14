@@ -39,6 +39,15 @@ EMBED = HERE / "figs_embed"
 NEW_TITLE = "动态场景三维高斯泼溅 SLAM 的鲁棒跟踪、地图压缩与跨会话复用研究"
 OLD_TITLE = "面向动态复杂环境的语义增强点线视觉 SLAM 系统研究"
 
+# 表题前强制分页：避免“表题留在页底、表体翻到下一页”的孤立表题。
+# 暂不启用——报告内容还会增删，分页位置随之变化，等定稿再开。
+# 需要时把表号写进来即可，例如 {"B1"}。
+PAGE_BREAK_BEFORE: set[str] = set()
+
+# 需要拆成“表 + 续表”的长表：编号 -> 前半部分保留的数据行数。
+# 续表另起一页并重复表头，符合学位论文里续表的做法。
+SPLIT_TABLES = {"E1": 2}
+
 
 # ---------------------------------------------------------------- md 解析
 def esc(t: str) -> str:
@@ -163,11 +172,15 @@ def pic_para(rid: str, cx: int, cy: int, pid: int, ppr: str) -> str:
     )
 
 
-def caption(text: str, ppr: str, rpr: str, after: int = 160, keep: bool = True) -> str:
-    """图题/表题：居中、小五号（18 半磅）、段后留白。"""
+def caption(text: str, ppr: str, rpr: str, after: int = 160, keep: bool = True,
+            page_break: bool = False) -> str:
+    """图题/表题：居中、小五号（18 半磅）、段后留白。page_break 时另起一页。"""
     r = rpr.replace('<w:sz w:val="21"/>', '<w:sz w:val="18"/>').replace(
         '<w:szCs w:val="21"/>', '<w:szCs w:val="18"/>')
-    return f'<w:p>{add_ppr(ppr, align="center", after=after, keep_next=False)}<w:r>{r}' \
+    p = add_ppr(ppr, align="center", after=after, keep_next=False)
+    brk = (f'<w:p>{add_ppr(ppr, line=20)}<w:r><w:br w:type="page"/></w:r></w:p>'
+           if page_break else "")
+    return brk + f'<w:p>{p}<w:r>{r}' \
            f'<w:t xml:space="preserve">{esc(text)}</w:t></w:r></w:p>'
 
 
@@ -381,9 +394,22 @@ def main() -> None:
                 head, data = md_table_to_rows(body)
                 ti += 1
                 tok = f"@@TBL{r_i}_{ti}@@"
-                pending[tok] = (caption(cap, ppr, rpr, after=80) +
-                                table_xml(head, data, ppr, rpr, total=usable[r_i]) +
-                                f'<w:p>{add_ppr(ppr, line=120)}</w:p>')
+                tid = re.match(r"表 ([A-E]?\d+)", cap)
+                tid = tid.group(1) if tid else ""
+                brk = tid in PAGE_BREAK_BEFORE
+                if tid in SPLIT_TABLES:
+                    n1 = SPLIT_TABLES[tid]
+                    cont = f"续表 {tid}  下一步工作计划（续）"
+                    pending[tok] = (caption(cap, ppr, rpr, after=80, page_break=brk) +
+                                    table_xml(head, data[:n1], ppr, rpr, total=usable[r_i]) +
+                                    f'<w:p>{add_ppr(ppr, line=120)}</w:p>' +
+                                    caption(cont, ppr, rpr, after=80, page_break=True) +
+                                    table_xml(head, data[n1:], ppr, rpr, total=usable[r_i]) +
+                                    f'<w:p>{add_ppr(ppr, line=120)}</w:p>')
+                else:
+                    pending[tok] = (caption(cap, ppr, rpr, after=80, page_break=brk) +
+                                    table_xml(head, data, ppr, rpr, total=usable[r_i]) +
+                                    f'<w:p>{add_ppr(ppr, line=120)}</w:p>')
                 out.append(para(tok, ppr, rpr))
         rows[r_i] = rebuild(rows[r_i], out)
 
