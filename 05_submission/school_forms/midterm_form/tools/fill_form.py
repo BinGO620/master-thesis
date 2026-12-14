@@ -32,7 +32,10 @@ FIG = HERE / "figs_embed"
 REPORT = HERE / "midterm_check_report.md"
 
 EMU_PER_CM = 360000
+# 图按生成时的物理宽度 1:1 嵌入（生成宽度已按 15 cm 版心设定），
+# 不再强制拉伸到 15 cm，否则图内字号会被放大。
 IMG_W_CM = 15.0
+IMG_DPI = 330
 # 横版重绘的图（figs_embed/）优先，避免方形图在 15 cm 宽下过高、把版面顶散。
 EMBED = HERE / "figs_embed"
 
@@ -46,7 +49,7 @@ PAGE_BREAK_BEFORE: set[str] = set()
 
 # 需要拆成“表 + 续表”的长表：编号 -> 前半部分保留的数据行数。
 # 续表另起一页并重复表头，符合学位论文里续表的做法。
-SPLIT_TABLES = {"E1": 2}
+SPLIT_TABLES: dict[str, int] = {}
 
 
 # ---------------------------------------------------------------- md 解析
@@ -109,9 +112,17 @@ def parse_blocks() -> dict[str, list[tuple[str, str]]]:
                 j += 1
             elif bk.startswith("|"):                    # 孤立表体（上一块已处理）
                 j += 1
+            elif bk.startswith("注："):                  # 图表下方的注，小五号、不缩进
+                items.append(("note", bk.replace("\n", "").replace("**", "")))
+                j += 1
             else:
-                t = re.sub(r"^\d+\.\s+", "", bk.replace("\n", ""))
+                raw = bk.replace("\n", "")
+                # 有序列表项保留“1. ”前缀（栏⑤里有编号条目）
+                keep_no = re.match(r"^(\d+\.)\s+", raw)
+                t = re.sub(r"^\d+\.\s+", "", raw)
                 t = re.sub(r"\*\*", "", t)
+                if keep_no:
+                    t = keep_no.group(1) + " " + t
                 # 独占一行的“研究内容一/二/三”是分组小标题，按小标题处理
                 if re.fullmatch(r"研究内容[一二三]", t):
                     items.append(("h", t))
@@ -158,7 +169,7 @@ def head_para(text: str, ppr: str, rpr: str) -> str:
 
 def pic_para(rid: str, cx: int, cy: int, pid: int, ppr: str) -> str:
     return (
-        f"<w:p>{add_ppr(ppr, align='center', before=180, after=60)}"
+        f"<w:p>{add_ppr(ppr, align='center', before=180, after=60, keep_next=True)}"
         f'<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">'
         f'<wp:extent cx="{cx}" cy="{cy}"/>'
         f'<wp:docPr id="{pid}" name="Picture {pid}"/>'
@@ -177,31 +188,86 @@ def caption(text: str, ppr: str, rpr: str, after: int = 160, keep: bool = True,
     """图题/表题：居中、小五号（18 半磅）、段后留白。page_break 时另起一页。"""
     r = rpr.replace('<w:sz w:val="21"/>', '<w:sz w:val="18"/>').replace(
         '<w:szCs w:val="21"/>', '<w:szCs w:val="18"/>')
-    p = add_ppr(ppr, align="center", after=after, keep_next=False)
+    p = add_ppr(ppr, align="center", after=after, keep_next=keep)
     brk = (f'<w:p>{add_ppr(ppr, line=20)}<w:r><w:br w:type="page"/></w:r></w:p>'
            if page_break else "")
     return brk + f'<w:p>{p}<w:r>{r}' \
            f'<w:t xml:space="preserve">{esc(text)}</w:t></w:r></w:p>'
 
 
+def note_para(text: str, ppr: str, rpr: str) -> str:
+    """图的注：小五号、两端对齐、不首行缩进、紧贴图题下方。"""
+    r = rpr.replace('<w:sz w:val="21"/>', '<w:sz w:val="18"/>').replace(
+        '<w:szCs w:val="21"/>', '<w:szCs w:val="18"/>')
+    p = add_ppr(ppr, align="both", after=200, keep_next=False)
+    if "<w:keepLines" not in p:                     # 注整段不拆页
+        p = p.replace("<w:pPr>", "<w:pPr><w:keepLines/>")
+    return f'<w:p>{p}<w:r>{r}<w:t xml:space="preserve">{esc(text)}</w:t></w:r></w:p>'
+
+
 def table_xml(head: list[str], rows: list[list[str]], ppr: str, rpr: str,
               total: int = 8845) -> str:
-    """细横线、小五号字、表头加粗；total 为可用宽度（twips），须小于所在单元格净宽。"""
+    """三线表：顶线、表头下线、底线三条横线，无竖线、无行线；小五号字，表头加粗。
+    列宽按各列最长单元格的文字宽度分配（数字列窄、文字列宽），避免首列折成三行。
+    total 为可用宽度（twips），须小于所在单元格净宽。
+    """
     ncol = len(head)
-    first = int(total * (0.26 if ncol <= 4 else 0.20))
-    rest = (total - first) // (ncol - 1)
-    grid = "".join(f'<w:gridCol w:w="{first if i == 0 else rest}"/>' for i in range(ncol))
-    bd = ('<w:tblBorders>' + "".join(
-        f'<w:{e} w:val="single" w:sz="4" w:space="0" w:color="808080"/>'
-        for e in ("top", "left", "bottom", "right", "insideH", "insideV")) + "</w:tblBorders>")
 
-    def cell(t: str, w: int, bold: bool = False, center: bool = False) -> str:
+    # 文字宽度按 twips 估：小五号（9 pt）下中文约 210、ASCII 约 115，加左右边距 120。
+    def tw(s: str) -> int:
+        return sum(210 if ord(ch) > 0x2E80 else 115 for ch in s)
+
+    body = [r for r in rows if any(r[1:])] or rows      # 去掉分组行（整行只有首列）
+    need, floor = [], []
+    for i in range(ncol):
+        cells = [head[i]] + [r[i] for r in body if i < len(r)]
+        need.append(max(tw(c) for c in cells) + 120)        # 整列不折行
+        # 不可断底线：短单元格整格不折；长单元格只保最长的一个词
+        words = [head[i]] + [w for r in body if i < len(r) for w in r[i].split()]
+        fl = max(tw(w) for w in words) + 120
+        short = max((tw(c) + 120 for c in cells if tw(c) <= 1400), default=0)
+        floor.append(max(fl, short))
+    floor = [min(f, n) for f, n in zip(floor, need)]
+
+    # 首列是“项目名”，语义上不可折行；给它 need，其余列按剩余宽度分配
+    if ncol > 2 and sum(floor[1:]) + need[0] <= total:
+        cols = [need[0]]
+        rest = total - need[0]
+        need, floor = need[1:], floor[1:]
+        extra, over = rest - sum(floor), [n - f for n, f in zip(need, floor)]
+        k = extra / sum(over) if sum(over) else 0
+        cols += [int(f + o * k) for f, o in zip(floor, over)]
+    else:
+        cols = None
+
+    if cols is None:
+        if sum(floor) >= total:      # 极窄表：保比例压缩，允许折行
+            cols = [int(f * total / sum(floor)) for f in floor]
+        else:
+            extra = total - sum(floor)
+            over = [n - f for n, f in zip(need, floor)]
+            k = extra / sum(over) if sum(over) else 0
+            cols = [int(f + o * k) for f, o in zip(floor, over)]
+    cols[-1] += total - sum(cols)    # 余数补到末列，保证总宽精确
+    if cols[-1] < 600:               # 末列不能窄到不可读
+        cols[-1] = 600
+    grid = "".join(f'<w:gridCol w:w="{c}"/>' for c in cols)
+    # 三线表：顶线与底线 1.5 磅（sz=12），表头下线 0.75 磅（sz=6）
+    bd = ('<w:tblBorders>'
+          '<w:top w:val="single" w:sz="12" w:space="0" w:color="000000"/>'
+          '<w:left w:val="nil"/><w:bottom w:val="single" w:sz="12" w:space="0" w:color="000000"/>'
+          '<w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/>'
+          '</w:tblBorders>')
+
+    def cell(t: str, w: int, bold: bool = False, head_cell: bool = False) -> str:
         r = rpr.replace('<w:sz w:val="21"/>', '<w:sz w:val="18"/>').replace(
             '<w:szCs w:val="21"/>', '<w:szCs w:val="18"/>')
         if bold:
             r = r.replace("<w:rPr>", "<w:rPr><w:b/>")
-        jc = '<w:jc w:val="center"/>' if center else ""
-        return (f'<w:tc><w:tcPr><w:tcW w:w="{w}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>'
+        jc = '<w:jc w:val="center"/>' if head_cell else ""
+        tcb = ('<w:tcBorders><w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/>'
+               '</w:tcBorders>') if head_cell else ""
+        return (f'<w:tc><w:tcPr><w:tcW w:w="{w}" w:type="dxa"/><w:vAlign w:val="center"/>{tcb}</w:tcPr>'
                 f'<w:p><w:pPr>{jc}{r}</w:pPr><w:r>{r}<w:t xml:space="preserve">{esc(t)}</w:t></w:r></w:p></w:tc>')
 
     out = [f'<w:tbl><w:tblPr><w:tblW w:w="{total}" w:type="dxa"/><w:jc w:val="center"/>'
@@ -209,24 +275,31 @@ def table_xml(head: list[str], rows: list[list[str]], ppr: str, rpr: str,
            '<w:tblCellMar><w:top w:w="20" w:type="dxa"/><w:left w:w="60" w:type="dxa"/>'
            '<w:bottom w:w="20" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar>'
            f'</w:tblPr><w:tblGrid>{grid}</w:tblGrid>']
-    out.append("<w:tr><w:trPr><w:tblHeader/></w:trPr>"
-               + "".join(cell(h, first if i == 0 else rest, bold=True, center=(i > 0))
+    out.append("<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>"
+               + "".join(cell(h, cols[i], bold=True, head_cell=True)
                          for i, h in enumerate(head)) + "</w:tr>")
     for row in rows:
         row = (row + [""] * ncol)[:ncol]
-        out.append("<w:tr>" + "".join(cell(c, first if i == 0 else rest, center=(i > 0))
-                                     for i, c in enumerate(row)) + "</w:tr>")
+        group = bool(row[0]) and not any(row[1:])       # 分组行：只有首列有字
+        out.append("<w:tr><w:trPr><w:cantSplit/></w:trPr>" + "".join(
+            cell(c, cols[i], bold=group) for i, c in enumerate(row)) + "</w:tr>")
     out.append("</w:tbl>")
     return "".join(out)
 
 
 def emu(path: Path, max_h_cm: float = 13.0) -> tuple[int, int]:
-    w, h = Image.open(path).size
-    cx = int(IMG_W_CM * EMU_PER_CM)
-    cy = int(round(cx * h / w))
+    """按图片自身的物理宽度（dpi 已知）1:1 嵌入；只对超出栏高/栏宽的图按比例缩小。"""
+    im = Image.open(path)
+    w, h = im.size
+    dpi = im.info.get("dpi", (IMG_DPI, IMG_DPI))[0] or IMG_DPI
+    cx = int(round(w / dpi * 2.54 * EMU_PER_CM))
+    cy = int(round(h / dpi * 2.54 * EMU_PER_CM))
+    if cx > IMG_W_CM * EMU_PER_CM:              # 只缩不放
+        k = IMG_W_CM * EMU_PER_CM / cx
+        cx, cy = int(cx * k), int(cy * k)
     if cy > max_h_cm * EMU_PER_CM:              # 过高的图按高度反推宽度
-        cy = int(max_h_cm * EMU_PER_CM)
-        cx = int(round(cy * w / h))
+        k = max_h_cm * EMU_PER_CM / cy
+        cx, cy = int(cx * k), int(max_h_cm * EMU_PER_CM)
     return cx, cy
 
 
@@ -389,6 +462,8 @@ def main() -> None:
                 out.append(para(tok, ppr, rpr))
                 if cap:
                     out.append(caption(cap, ppr, rpr))
+            elif kind == "note":
+                out.append(note_para(payload, ppr, rpr))
             elif kind == "tbl":
                 cap, body = payload.split("\x00")
                 head, data = md_table_to_rows(body)

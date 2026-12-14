@@ -298,12 +298,15 @@ def s_cover(prs):
                 r.font.color.rgb = WHITE
                 r.font.name = FONT
         elif "GRADUATION DEFENSE" in t:
-            sh.top = Inches(4.62)
-            set_text(sh, "硕士学位论文中期检查　·　陈彬　202421100478　·　指导教师 苏洁")
+            sh.top = Inches(4.52)
+            set_text(sh, "硕士学位论文中期检查")
             for para in sh.text_frame.paragraphs:
                 for r in para.runs:
-                    r.font.size = Pt(13)
+                    r.font.size = Pt(15)
                     r.font.color.rgb = RGBColor(0xD6, 0xE2, 0xF3)
+    tb(s, Inches(1.6), Inches(5.02), Inches(10.1), Inches(0.66),
+       "陈彬　202421100478　信息科学与工程学院　计算机科学与技术\n导师：张菁",
+       14, False, RGBColor(0xD6, 0xE2, 0xF3), PP_ALIGN.CENTER, spacing=1.5)
     tb(s, Inches(1.6), Inches(6.55), Inches(10.1), Inches(0.30),
        "2026 年 12 月 15 日", 12.5, False, RGBColor(0xC5, 0xD4, 0xEA), PP_ALIGN.CENTER)
     notes(s, "各位老师好。我汇报的是硕士学位论文的中期检查，题目是动态场景三维高斯泼溅 SLAM 的鲁棒跟踪、地图压缩与跨会话复用。")
@@ -369,7 +372,7 @@ def s_overview(prs, total, n):
     stages = [
         ("①", "观测入口", "地图还没成形", "哪些观测可以进来", C1, "MMM 2027　已录用"),
         ("②", "地图本体", "地图成形之后", "它是什么、能不能压小与修好", C2, "CVM 2027　在审"),
-        ("③", "跨会话复用", "地图被再次载入", "能不能被正确接受", C3, "初稿完成　未投稿"),
+        ("③", "跨会话复用", "地图被再次载入", "能不能被正确接受", C3, "初稿完成　拟投 C 类期刊"),
     ]
     cw = (CW - Inches(0.5)) / 3
     for i, (num, name, when, what, color, status) in enumerate(stages):
@@ -379,7 +382,7 @@ def s_overview(prs, total, n):
         tb(s, x, y0 - Inches(0.16), cw, Inches(0.36),
            f"{num}　{name}", 17.5, True, color, PP_ALIGN.CENTER)
         tb(s, x, y0 + Inches(0.24), cw, Inches(0.28), when, 12, False, FAINT, PP_ALIGN.CENTER)
-        tb(s, x, y0 + Inches(0.64), cw, Inches(0.34), what, 14, False, INK, PP_ALIGN.CENTER)
+        tb(s, x, y0 + Inches(0.62), cw, Inches(0.32), what, 15, False, INK, PP_ALIGN.CENTER)
         by = y0 + Inches(1.76)
         rect(s, x + Inches(0.30), by, cw - Inches(0.60), Inches(0.44), fill=PALE)
         tb(s, x + Inches(0.30), by + Inches(0.09), cw - Inches(0.60), Inches(0.28),
@@ -409,9 +412,12 @@ def s_c1_idea(prs, total, n):
          accent=RGBColor(0xB8, 0xBE, 0xC6), x=M, w=Inches(5.30))
     tb(s, M + Inches(0.30), Inches(1.80), lw - Inches(0.6), Inches(0.30),
        "已有做法：先检测、再剔除", 14, True, GREY)
-    tb(s, M + Inches(0.30), Inches(2.24), lw - Inches(0.6), Inches(2.2),
-       "用语义分割划出动态区域，整体丢掉。\n\n代价：动态判断变成逐帧的分类，\n判断一旦出错就不可恢复。",
-       13.5, False, INK, spacing=1.55)
+    tb(s, M + Inches(0.30), Inches(2.22), lw - Inches(0.6), Inches(2.3),
+       "用语义分割把动态区域划出来，整体丢掉。\n"
+       "代价是动态判断变成逐帧的分类，\n"
+       "判断一旦出错就不可恢复，\n"
+       "误差直接进入位姿。",
+       14, False, INK, spacing=1.5)
 
     tb(s, M + lw + Inches(0.02), Inches(2.80), Inches(0.52), Inches(0.40),
        "→", 24, False, RGBColor(0xB0, 0xB8, 0xC2), PP_ALIGN.CENTER)
@@ -422,11 +428,13 @@ def s_c1_idea(prs, total, n):
          x=rx, w=rw)
     tb(s, rx + Inches(0.30), Inches(1.80), rw - Inches(0.6), Inches(0.30),
        "本文：连续权重，不做开关", 14, True, C1)
-    tb(s, rx + Inches(0.30), Inches(2.24), rw - Inches(0.6), Inches(2.2),
-       "观测光流 −（当前深度与自运动推出的刚性光流）\n"
-       "＝ 观测偏离刚体假设的程度\n\n"
-       "稳健归一化 → 权重（0.10 到 1，最多衰减十倍）",
-       12.5, False, INK, spacing=1.55)
+    tb(s, rx + Inches(0.30), Inches(2.22), rw - Inches(0.6), Inches(2.3),
+       "观测光流减去按当前深度与自运动\n"
+       "重投影推出的刚性光流，\n"
+       "两者之差衡量观测偏离刚体假设的程度。\n"
+       "经稳健归一化后转成 0.10 到 1 的权重，\n"
+       "一个像素对位姿的贡献随残差增大而衰减。",
+       13, False, INK, spacing=1.42)
 
     keys = [
         ("观测永不被移除", "权重有 0.10 的下界，这是与掩码最尖锐的差别"),
@@ -466,11 +474,13 @@ def s_c1_result(prs, total, n):
         if v2:
             tb(s, x, yy + Inches(0.58), w, Inches(0.24), v2, 11, False, GREY)
 
-    band(s, Inches(4.78), Inches(1.32), accent=C1, x=x, w=w)
-    tb(s, x + Inches(0.24), Inches(4.90), w - Inches(0.3), Inches(1.10),
-       "增益来自权重形式本身，\n不只是多拿了信息。\n\n"
-       "同一份冻结光流换成朴素掩码，\n4 条序列只有 2 条稳定改善。",
-       11, False, INK, spacing=1.34)
+    band(s, Inches(4.78), Inches(1.42), accent=C1, x=x, w=w)
+    tb(s, x + Inches(0.24), Inches(4.88), w - Inches(0.3), Inches(1.26),
+       "增益来自权重形式本身，不只是多拿了信息。\n"
+       "同一份冻结光流换成朴素阈值掩码，\n"
+       "4 条序列只有 2 条稳定改善；\n"
+       "改成加权，4 条全部改善。",
+       13.5, False, INK, spacing=1.36)
     notes(s, "人群场景从 86.5 和 147.5 厘米降到 2.3 和 2.2 厘米，接近两个数量级。"
              "最难的纯人序列 10.4 厘米，这一格我们不回避。"
              "左下这张图是对数轴，两个数量级的差距直接看得出来。")
@@ -489,19 +499,22 @@ def s_c1_fact(prs, total, n):
     x = M + Inches(6.72)
     w = SW - M - x
     tb(s, x, Inches(1.64), w, Inches(0.28), "三条组件的作用并不一样", 13.5, True, INK)
-    items = [("关键帧覆盖", "较易场景上最大的杠杆，混合运动上反而变差"),
-             ("鲁棒重加权", "易场景近乎无效，困难场景的防线"),
-             ("可靠性信号", "唯一在全部五个序列上都不为负")]
+    items = [("关键帧覆盖", "较易场景上最大的杠杆；\n混合运动上移除反而更好"),
+             ("鲁棒重加权", "易场景上近乎无效，\n是困难场景的防线"),
+             ("可靠性信号", "唯一在全部五个序列\n上都不为负的组件")]
     for i, (h1, b1) in enumerate(items):
         y = Inches(2.04) + i * Inches(0.92)
         rect(s, x, y + Inches(0.04), Pt(2.4), Inches(0.66), fill=C1)
         tb(s, x + Inches(0.18), y, w - Inches(0.18), Inches(0.26), h1, 12, True, INK)
         tb(s, x + Inches(0.18), y + Inches(0.30), w - Inches(0.18), Inches(0.44), b1, 11, False, GREY, spacing=1.30)
 
-    band(s, Inches(4.96), Inches(1.14), accent=RGBColor(0xB0, 0x50, 0x20), x=x, w=w)
-    tb(s, x + Inches(0.24), Inches(5.08), w - Inches(0.3), Inches(0.96),
-       "使用前提：先知道场景有多动态。\n静态序列上把防御开满，\n会把正常观测错误降权。",
-       10.5, False, INK, spacing=1.34)
+    band(s, Inches(5.00), Inches(1.30), accent=RGBColor(0xB0, 0x50, 0x20), x=x, w=w)
+    tb(s, x + Inches(0.24), Inches(5.10), w - Inches(0.3), Inches(1.14),
+       "所以方法有一个使用前提：\n"
+       "先知道场景有多动态。\n"
+       "静态序列上把防御开满，\n"
+       "会把正常观测错误降权。",
+       12.5, False, INK, spacing=1.32)
     notes(s, "这一页是我们自己拆自己。120 次析因实验，结论是没有任何一条序列上三个组件同时必要。"
              "关键帧覆盖在容易场景上是最大的杠杆，但混合运动上移除反而更好；鲁棒重加权的价值在困难场景；"
              "只有可靠性信号在五个序列上都不为负。所以有使用前提：得先知道场景有多动态。")
@@ -519,10 +532,10 @@ def s_c2_idea(prs, total, n):
        "已有压缩都以训练好的静态或 4D 模型为输入；SLAM 运行时写出的地图，还没有被当作一类输入刻画过。",
        12.5, False, GREY)
 
-    steps = [("① 解剖", "里面存了什么", "20 个字段里的冗余在哪里"),
-             ("② 压缩", "能压到多小", "均匀量化 + 熵编码"),
-             ("③ 代价", "排除动态内容贵在哪", "被擦除区域 17.9–22.2 dB"),
-             ("④ 修复", "排除的能否补回", "离线装回，5.5–9.0 dB")]
+    steps = [("① 解剖", "里面存了什么", "读出四类可利用的冗余"),
+             ("② 压缩", "能压到多小", "均匀量化加熵编码，分三档"),
+             ("③ 代价", "排除动态内容贵在哪", "擦除区域少 17.9–22.2 dB"),
+             ("④ 修复", "排除的能否补回", "离线装回，找回 5.5–9.0 dB")]
     cw = (CW - Inches(0.24) * 3) / 4
     for i, (name, q, how) in enumerate(steps):
         x = M + i * (cw + Inches(0.24))
@@ -571,8 +584,8 @@ def s_c2_result(prs, total, n):
         tb(s, x + Inches(1.52), y + Inches(0.02), w - Inches(1.52), Inches(0.26), name, 12, True, INK)
         tb(s, x + Inches(1.52), y + Inches(0.30), w - Inches(1.52), Inches(0.34), sub, 10.5, False, GREY)
 
-    tb(s, M, Inches(4.92), CW, Inches(0.26),
-       "同一个修复机制，放在线还是放离线 —— 这是本文最直接的一个对照", 12, False, FAINT)
+    tb(s, M, Inches(4.86), CW, Inches(0.28),
+       "同一个修复机制，放在线还是放离线，这是本文最直接的一个对照：", 13.5, False, INK)
     cards = [("放在线", RED, "开销 +95.1% / +88.6%", "还损伤静态区，未通过判据"),
              ("放离线", C2, "开销 0.11–0.30×", "动态区恢复 5.5–9.0 dB，21 格全部通过")]
     cw2 = (CW - Inches(0.36)) / 2
@@ -581,9 +594,9 @@ def s_c2_result(prs, total, n):
         y0 = Inches(5.24)
         rect(s, x2, y0, cw2, Inches(0.86), fill=PALE)
         rect(s, x2, y0, Pt(3), Inches(0.86), fill=color)
-        tb(s, x2 + Inches(0.22), y0 + Inches(0.10), Inches(1.3), Inches(0.26), name, 11.5, True, color)
-        tb(s, x2 + Inches(0.22), y0 + Inches(0.38), cw2 - Inches(0.44), Inches(0.26), big, 12.5, True, INK)
-        tb(s, x2 + Inches(1.70), y0 + Inches(0.40), cw2 - Inches(1.9), Inches(0.40), sub, 10, False, GREY, spacing=1.25)
+        tb(s, x2 + Inches(0.22), y0 + Inches(0.08), Inches(1.35), Inches(0.28), name, 13, True, color)
+        tb(s, x2 + Inches(1.55), y0 + Inches(0.08), cw2 - Inches(1.8), Inches(0.28), big, 13.5, True, INK)
+        tb(s, x2 + Inches(0.22), y0 + Inches(0.42), cw2 - Inches(0.44), Inches(0.42), sub, 12, False, GREY, spacing=1.28)
 
     notes(s, "近无损点 5.96 倍，PSNR 只掉 0.01 分贝；激进可以到 15 倍。学习型压缩器的额外收益不到一成。"
              "下面这个对照更值得说：同一个修复机制放离线，开销降到三成以内、21 格全部通过；放在线增加约九成还损伤静态区。"
@@ -595,7 +608,7 @@ def s_c3_idea(prs, total, n):
     s = dup(prs, P_TWOBLOCK)
     wipe(s)
     chrome(s, "内容三　接管有两类失效，修好一类不等于修好另一类",
-           "初稿完成，尚未投稿　·　跨会话地图接管的坐标一致性")
+           "初稿完成，准备投一个 C 类期刊　·　跨会话地图接管的坐标一致性")
     motto(s); logo(s); page_no(s, n, total)
 
     pic(s, "c3_fig1_failure", M, Inches(1.58), Inches(7.10), Inches(2.28), wide=True, halign="left")
@@ -611,10 +624,12 @@ def s_c3_idea(prs, total, n):
         tb(s, x + Inches(0.18), y + Inches(0.34), w - Inches(0.18), Inches(0.66), b1, 11, False, GREY, spacing=1.34)
 
     tb(s, M, Inches(4.12), CW, Inches(0.28), "坐标为什么会差，以及怎么修", 13.5, True, INK)
-    boxes = [("为什么差", "每个会话的世界坐标系锚在自己的首帧相机位姿上；载入器读的是逐帧位姿文件，"
-                        "不是米制传感器轨迹。同一房间的两次录制可以相差数十度旋转与米级平移，两者各自都是对的。"),
-             ("怎么修", "取单个刚体变换，载入时作用于每个基元的位置与朝向。变换由公开量算出："
-                      "传感器到米制矩阵、固定轴映射矩阵、每个会话首帧的真值位姿。不向系统估计出的轨迹拟合。")]
+    boxes = [("为什么差", "每个会话的世界坐标系锚在自己的首帧相机位姿上，"
+                        "而载入器读的是逐帧位姿文件，不是米制传感器轨迹。"
+                        "同一房间的两次录制可以相差数十度旋转与米级平移，两者各自都是对的。"),
+             ("怎么修", "取单个刚体变换，载入时作用于每个基元的位置与朝向。"
+                      "变换由公开量算出：米制矩阵、轴映射矩阵、首帧真值位姿，"
+                      "不向系统自己估计的轨迹拟合。")]
     bw = (CW - Inches(0.40)) / 2
     for i, (h1, b1) in enumerate(boxes):
         x2 = M + i * (bw + Inches(0.40))
@@ -630,16 +645,18 @@ def s_c3_idea(prs, total, n):
 def s_c3_result(prs, total, n):
     s = dup(prs, P_IMGTXT)
     wipe(s)
-    chrome(s, "内容三　修正是必要的；残余在一个会话上有界，在另一个上检不出",
+    chrome(s, "内容三　修正是必要的，省掉它有可以量化的代价",
            "Bonn RGB-D Dynamic　·　同一房间的三对会话")
     motto(s); logo(s); page_no(s, n, total)
 
     pic(s, "c3_fig2_necessity", M, Inches(1.58), Inches(4.95), Inches(3.05), wide=True, halign="left")
     pic(s, "c3_fig3_lineage", M + Inches(5.10), Inches(1.58), Inches(6.35), Inches(3.05), wide=True, halign="left")
 
-    rows = [("必要性", "未修正比修正高 1.18–1.46 cm。三个配对所需旋转不同、种子数不同，只陈述幅度。"),
-            ("残余", "crowd3 上 0.13–0.15 cm，与种子波动同量级；另一个会话自身的种子极差就有 0.91 cm。"),
-            ("载入基元的去向", "以原样存活不到 0.5%，连同后代却占 43.5%–46.5%。载入的地图是材料，不是成品。")]
+    rows = [("必要性", "不做修正，接管跑完全程不报任何错，ATE 比修正后高 1.18–1.46 cm，失败是静默的。"),
+            ("残余", "修正后相对从头建图的残余，在 crowd3 上 0.13–0.15 cm；"
+                   "在 crowd 会话上被它自身 0.91 cm 的种子波动淹没，检不出。"),
+            ("基元去向", "载入基元以原样存活不到 0.5%，连同后代却占终地图的 43.5%–46.5%。"
+                     "载入的地图是材料，不是成品。")]
     for i, (h1, b1) in enumerate(rows):
         yy = Inches(4.86) + i * Inches(0.62)
         tb(s, M, yy, Inches(1.52), Inches(0.26), h1, 11, True, C3)
@@ -656,14 +673,14 @@ def s_problems(prs, total, n):
     chrome(s, "三项内容各自剩下的问题", "都是研究内容本身的边界，不是进度问题")
     motto(s); logo(s); page_no(s, n, total)
 
-    cols = [("内容一", C1, [("最弱的一格", "person_tracking2 上 10.4 cm，落后于用外部单目信号的系统"),
-                          ("写法上的边界", "给不出一组对所有场景都合适的组件配置"),
-                          ("反面结果", "静态场景下防御开满，会把正常观测错误降权")]),
-            ("内容二", C2, [("只收回一部分", "17.9–22.2 dB 的代价只找回 5.5–9.0 dB"),
-                          ("只在离线成立", "不改善在线跟踪，也不减少在线建图开销"),
-                          ("外推有限", "读数只来自同一系统的地图，且限于 RGB-D")]),
-            ("内容三", C3, [("硬性输入", "首帧真值位姿必须外部给定，不是纯在线定位方法"),
-                          ("样本量小", "三对会话都在同一房间；低重叠那对的未修正臂仅 1 个种子"),
+    cols = [("内容一", C1, [("最弱的一格", "纯人序列 10.4 cm，落后于用外部单目信号的系统，差距来自信息源"),
+                          ("配置的边界", "组件必要性随场景而变，给不出一组对所有场景都合适的配置"),
+                          ("反面结果", "静态场景下把防御开满，会把正常观测错误降权")]),
+            ("内容二", C2, [("只收回一部分", "排除的代价 17.9–22.2 dB，修复找回 5.5–9.0 dB，不是全部"),
+                          ("只在离线成立", "结论都是事后成立的，不改善在线跟踪与建图开销"),
+                          ("外推有限", "读数只来自同一系统的地图，证据限于 RGB-D")]),
+            ("内容三", C3, [("硬性输入", "首帧真值位姿必须外部给定，协议不是纯在线定位"),
+                          ("样本量小", "三对会话同一房间，低重叠那对的未修正臂只有一个种子"),
                           ("尚未定位", "先验误差经由哪条路径传播进来，还没有回答")])]
     cw = (CW - Inches(0.42) * 2) / 3
     for i, (name, color, items) in enumerate(cols):
@@ -672,8 +689,8 @@ def s_problems(prs, total, n):
         rect(s, x, Inches(2.04), cw, Pt(2.2), fill=color)
         for j, (h1, b1) in enumerate(items):
             y = Inches(2.26) + j * Inches(1.44)
-            tb(s, x, y, cw, Inches(0.26), h1, 12, True, INK)
-            tb(s, x, y + Inches(0.30), cw, Inches(0.84), b1, 10.5, False, GREY, spacing=1.34)
+            tb(s, x, y, cw, Inches(0.28), h1, 14, True, INK)
+            tb(s, x, y + Inches(0.32), cw, Inches(0.82), b1, 13, False, GREY, spacing=1.32)
     notes(s, "三项都是研究内容本身的边界。内容一最弱的是纯人序列，差距来自信息源，且给不出一组通用配置；"
              "内容二只收回一部分、只在离线成立、外推有限；内容三首帧位姿是硬性输入，样本量小，传播路径未定位。")
     return s
@@ -682,7 +699,7 @@ def s_problems(prs, total, n):
 def s_plan(prs, total, n):
     s = dup(prs, P_IMGTXT)
     wipe(s)
-    chrome(s, "下一步：把第三项投出去，把第 5 章重写完",
+    chrome(s, "下一步：把第三项投出去，写完毕业论文第 5 章",
            "2026 年 12 月 — 2027 年 4 月")
     motto(s); logo(s); page_no(s, n, total)
 
@@ -690,24 +707,24 @@ def s_plan(prs, total, n):
 
     x = M + Inches(8.02)
     w = SW - M - x
-    items = [("1 月", "第三项论文投出", "摘要压到 250 词以内，数字逐项核对"),
-             ("2–3 月", "第 5 章整体重写", "补三项实验；联合第 1、2、6 章修改"),
-             ("3 月", "全文统稿", "题目与口径统一，图表编号与交叉引用"),
-             ("4 月", "送审与答辩准备", "查重、送审、答辩报告")]
+    items = [("1 月", "完善第三项论文并投出", "摘要压到 250 词以内，正文数字与实验数据逐项核对，准备投稿材料"),
+             ("2–3 月", "完成毕业论文第 5 章", "补三项实验；第 1、2、6 章相关表述一起修改"),
+             ("3 月", "全文统稿", "题目与口径统一，图表编号与交叉引用检查一遍"),
+             ("4 月", "送审与答辩准备", "查重、送审、答辩申请，整理代码与复现说明")]
     for i, (when, what, how) in enumerate(items):
         y = Inches(1.76) + i * Inches(1.14)
         tb(s, x, y, Inches(0.88), Inches(0.28), when, 12.5, True, C2)
         tb(s, x + Inches(0.96), y, w - Inches(0.96), Inches(0.26), what, 12, True, INK)
         tb(s, x + Inches(0.96), y + Inches(0.28), w - Inches(0.96), Inches(0.62), how, 10, False, GREY, spacing=1.30)
-    notes(s, "一月投出第三项；二月到三月重写第 5 章并补三项实验：未修正臂补种子、首帧位姿加扰动、crowd 补种子；"
-             "三月统稿；四月送审。")
+    notes(s, "一月把第三项论文完善后投出，目标是 C 类期刊；二月到三月完成毕业论文第 5 章，同时补三项实验："
+             "未修正臂补种子、首帧位姿加扰动、crowd 会话补种子；三月统稿；四月送审。")
     return s
 
 
 def s_thesis(prs, total, n):
     s = dup(prs, P_ROWS3)
     wipe(s)
-    chrome(s, "学位论文：六章成文，第 5 章在按现行方案重写",
+    chrome(s, "学位论文：六章成文，第 5 章在撰写",
            "2026 年 12 月 5 日定稿的全文 100 页，正文约 5.0 万字，18 幅图")
     motto(s); logo(s); page_no(s, n, total)
 
@@ -723,11 +740,10 @@ def s_thesis(prs, total, n):
         if seg > Inches(0.42):
             tb(s, M + acc, y + Inches(0.11), seg, Inches(0.26), num, 10, True, WHITE, PP_ALIGN.CENTER)
         acc += seg
-    tb(s, M, y + Inches(0.62), CW, Inches(0.24), "条宽按正文字数，合计 49,966 字", 10, False, FAINT)
+    tb(s, M, y + Inches(0.58), CW, Inches(0.26), "条宽按正文字数，合计 49,966 字", 13, False, FAINT)
 
-    note = [("第 3 章 / 第 4 章", "分别对应研究内容一、二，已定稿", C1),
-            ("第 5 章", "现有稿子按早期思路写成，整体替换而非修补", C3),
-            ("第 1、2、6 章", "涉及研究内容三的表述同步修改", GREY)]
+    note = [("第 3 章 / 第 4 章", "分别对应研究内容一、二，已完成大部分书写", C1),
+            ("第 5 章", "对应研究内容三，下一步准备投 C 类期刊，并完成第 5 章", C3)]
     for i, (a, b, color) in enumerate(note):
         yy = Inches(3.52) + i * Inches(0.66)
         rect(s, M, yy + Inches(0.07), Pt(2.6), Inches(0.40), fill=color)
@@ -736,10 +752,10 @@ def s_thesis(prs, total, n):
 
     band(s, Inches(5.62), Inches(0.72), accent=NAVY)
     tb(s, M + Inches(0.28), Inches(5.76), CW - Inches(0.5), Inches(0.44),
-       "三篇小论文均已成稿　　MMM 2027 已录用　·　CVM 2027 在审　·　研究内容三初稿完成，计划 2027 年 1 月投出",
+       "三篇小论文均已成稿　　MMM 2027 已录用　·　CVM 2027 在审　·　研究内容三初稿完成，准备投 C 类期刊",
        11.5, False, INK)
-    notes(s, "六章全部成文，定稿全文一百页、正文约五万字、十八幅图。第 3、4 章已定稿；"
-             "第 5 章约一万一千字、六图八表，要整体替换，同时第 1、2、6 章相关表述一起改。三篇小论文都已成稿。")
+    notes(s, "六章全部成文，定稿全文一百页、正文约五万字、十八幅图。第 3、4 章对应前两项内容，已完成大部分书写；"
+             "第 5 章对应研究内容三，下一步是完善实验、投一个 C 类期刊，并把第 5 章写完。三篇小论文都已成稿。")
     return s
 
 
@@ -758,6 +774,29 @@ def s_end(prs, total, n):
            RGBColor(0xEF, 0xF4, 0xFC))
     notes(s, "汇报到这里。三项工作各有各的边界，边界都写在报告里。请各位老师批评指正。")
     return s
+
+
+# --------------------------------------------------------------- 字号下限
+# 投屏要求：除页码 / 角落标注外，一切文字不低于 14pt
+SIZE_FLOOR = {10: 14, 10.5: 14, 11: 14.5, 11.5: 15, 12: 15, 12.5: 15.5,
+              13: 16, 13.5: 16, 14: 16.5, 14.5: 17, 15: 17, 16: 17.5,
+              16.5: 18, 17.5: 18}
+
+
+def bump_all_fonts(prs):
+    """按 SIZE_FLOOR 抬升正文与小标题字号；页码、校名徽标不动。"""
+    for sl in prs.slides:
+        for sh in walk(sl.shapes):
+            if not sh.has_text_frame:
+                continue
+            if sh.top is not None and sh.top > Inches(6.8):
+                continue                     # 页码行保持小字
+            for para in sh.text_frame.paragraphs:
+                for r in para.runs:
+                    if r.font.size:
+                        old = r.font.size.pt
+                        if old in SIZE_FLOOR:
+                            r.font.size = Pt(SIZE_FLOOR[old])
 
 
 # --------------------------------------------------------------- 装配
@@ -795,6 +834,7 @@ def build():
         rId = sid.get(qn("r:id"))
         prs.part.drop_rel(rId)
         prs.slides._sldIdLst.remove(sid)
+    bump_all_fonts(prs)
     prs.save(str(OUT))
     print("written", OUT, len(prs.slides), "slides")
 
