@@ -363,10 +363,10 @@ def embed_d1_failure():
     a.text(7.55, 3.85, "账本\n$L$", ha="center", va="center", fontsize=9.5, linespacing=1.4)
     a.annotate("", xy=(5.6, 3.85), xytext=(4.1, 3.85),
                arrowprops=dict(arrowstyle="<->", color=INK, lw=1.2))
-    # 放在双箭头正上方：y=3.85 是箭头线，方框上沿 4.8，标签贴着箭头不压框
-    a.text(4.85, 3.98, "长度必须相等", ha="center", va="bottom", fontsize=8.0, color="#444")
-    a.text(4.85, 1.95, "载入替换了参数与账本，却没有替换优化器状态",
-           ha="center", va="top", fontsize=8.2, color="#444")
+    # 两个方框之间只有 0.5 的横向空隙，标签放进去必然压框或压箭头，
+    # 改由下方说明句承担这个信息。
+    a.text(4.85, 1.95, "载入替换了参数与账本，却没有替换优化器状态\n（两者的长度必须相等）",
+           ha="center", va="top", fontsize=8.2, color="#444", linespacing=1.45)
     b.set_title("(b) 坐标失效", loc="left", fontsize=9.5)
     b.add_patch(Rectangle((0.3, 2.7), 3.2, 2.3, fc="#EAF1F8", ec=BLUE, lw=1.2))
     b.text(1.9, 3.85, "会话 1\n坐标系", ha="center", va="center", fontsize=9.5, linespacing=1.4)
