@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="425.19685pt" height="133.2pt" viewBox="0 0 425.19685 133.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-14T21:51:16.818726</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 133.2 
+L 425.19685 133.2 
+L 425.19685 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 3.575455 103.574545 
+L 423.636884 103.574545 
+L 423.636884 1.08 
+L 3.575455 1.08 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mbfc5b2be03" d="M 0 0 
+L 0 3.5 
+" style="stroke: #222222; stroke-width: 0.7"/>
+      </defs>
+      <g>
+       <use xlink:href="#mbfc5b2be03" x="3.575455" y="103.574545" style="fill: #222222; stroke: #222222; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 9px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle; fill: #222222" x="3.575455" y="117.737983" transform="rotate(-0 3.575455 117.737983)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mbfc5b2be03" x="94.893157" y="103.574545" style="fill: #222222; stroke: #222222; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 9px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle; fill: #222222" x="94.893157" y="117.737983" transform="rotate(-0 94.893157 117.737983)">20</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mbfc5b2be03" x="186.210859" y="103.574545" style="fill: #222222; stroke: #222222; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 9px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle; fill: #222222" x="186.210859" y="117.737983" transform="rotate(-0 186.210859 117.737983)">40</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mbfc5b2be03" x="277.528561" y="103.574545" style="fill: #222222; stroke: #222222; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 9px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle; fill: #222222" x="277.528561" y="117.737983" transform="rotate(-0 277.528561 117.737983)">60</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mbfc5b2be03" x="368.846263" y="103.574545" style="fill: #222222; stroke: #222222; stroke-width: 0.7"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 9px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle; fill: #222222" x="368.846263" y="117.737983" transform="rotate(-0 368.846263 117.737983)">80</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 9.5px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle; fill: #222222" x="213.606169" y="130.360952" transform="rotate(-0 213.606169 130.360952)">每个基元的字节数（20 字段 float32）</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="patch_3">
+    <path d="M 3.575455 67.247365 
+L 58.366076 67.247365 
+L 58.366076 38.70458 
+L 3.575455 38.70458 
+z
+" clip-path="url(#pa0632f9de2)" style="fill: #4c78a8; stroke: #ffffff; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 58.366076 67.247365 
+L 76.629616 67.247365 
+L 76.629616 38.70458 
+L 58.366076 38.70458 
+z
+" clip-path="url(#pa0632f9de2)" style="fill: #4c78a8; stroke: #ffffff; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 76.629616 67.247365 
+L 131.420237 67.247365 
+L 131.420237 38.70458 
+L 76.629616 38.70458 
+z
+" clip-path="url(#pa0632f9de2)" style="fill: #4c78a8; stroke: #ffffff; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 131.420237 67.247365 
+L 204.474399 67.247365 
+L 204.474399 38.70458 
+L 131.420237 38.70458 
+z
+" clip-path="url(#pa0632f9de2)" style="fill: #4c78a8; stroke: #ffffff; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 204.474399 67.247365 
+L 259.26502 67.247365 
+L 259.26502 38.70458 
+L 204.474399 38.70458 
+z
+" clip-path="url(#pa0632f9de2)" style="fill: #4c78a8; stroke: #ffffff; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 259.26502 67.247365 
+L 368.846263 67.247365 
+L 368.846263 38.70458 
+L 259.26502 38.70458 
+z
+" clip-path="url(#pa0632f9de2)" style="fill: #b9b9b9; stroke: #ffffff; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 3.575455 103.574545 
+L 423.636884 103.574545 
+" style="fill: none; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.6px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="30.970765" y="55.555972" transform="rotate(-0 30.970765 55.555972)">位置 xyz</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 67.497846 18.590805 
+Q 67.497846 26.999832 67.497846 35.408859 
+" style="fill: none; stroke: #777777; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle; fill: #222222" x="67.497846" y="12.756594" transform="rotate(-0 67.497846 12.756594)">不透明度</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.6px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="104.024927" y="55.413535" transform="rotate(-0 104.024927 55.413535)">尺度</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8.6px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="167.947318" y="55.413535" transform="rotate(-0 167.947318 55.413535)">旋转</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 8.6px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="231.86971" y="55.413535" transform="rotate(-0 231.86971 55.413535)">颜色</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8.6px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="314.055642" y="55.413535" transform="rotate(-0 314.055642 55.413535)">记账字段 ×6</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 8.4px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle; fill: #4c78a8" x="131.420237" y="78.923959" transform="rotate(-0 131.420237 78.923959)">渲染器读取 56 字节（14 个字段）</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 8.4px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="314.055642" y="78.923959" transform="rotate(-0 314.055642 78.923959)">从不读取 24 字节（6 个字段，占 30%）</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8.6px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start; fill: #222222" x="374.325325" y="55.413535" transform="rotate(-0 374.325325 55.413535)">共 80 字节</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa0632f9de2">
+   <rect x="3.575455" y="1.08" width="420.061429" height="102.494545"/>
+  </clipPath>
+ </defs>
+</svg>

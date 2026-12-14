@@ -186,7 +186,7 @@ def fig3_factorial():
 
     shades = ["#D6E4F0", "#A8C6E4", "#7AA6D6", "#4C86C6", "#2E6BAA",
               "#1B4F86", "#123A66", "#0B2646"]
-    fig, ax = plt.subplots(figsize=(W, 2.35))
+    fig, ax = plt.subplots(figsize=(W, 2.75))
     x = np.arange(len(seqs)); w = 0.105
     for i, a in enumerate(arms):
         vals = [d["layers"][s][a]["ate_mean"] for s in seqs]
@@ -500,10 +500,117 @@ def fig11_plan():
     save(fig, "plan_gantt")
 
 
+
+# =====================================================================
+# 图 A  可靠性信号 → 跟踪权重（算法示意）
+# =====================================================================
+def figA_weight():
+    """一张图讲清“连续降权”与“二值掩码”的差别：
+    掩码是断崖（d 过阈值直接归零，观测被移除），本文是斜坡（连续下降，但有 0.10 地板，永不清零）。"""
+    fig, ax = plt.subplots(figsize=(W * 0.80, 2.35))
+    d = np.linspace(0, 4, 600)
+    w0 = 0.10
+    w = np.maximum(1 / (1 + d ** 2), w0)
+    # 二值掩码：d < tau 时 1，否则 0
+    mask = np.where(d < 1.0, 1.0, 0.0)
+    ax.step(d, mask, where="post", color="#8C8C8C", lw=1.5, ls=(0, (4, 2)), zorder=3,
+            label="二值掩码：过阈值即归零，观测被移除")
+    ax.plot(d, w, color=ORANGE, lw=2.0, zorder=4,
+            label="本文：连续降权，下界 0.10，观测始终保留")
+    ax.axhline(w0, color=ORANGE, lw=0.8, ls=(0, (1, 3)), alpha=0.7, zorder=1)
+    ax.axvline(1.0, color="#CCCCCC", lw=0.7, zorder=1)
+    ax.plot([1.0], [0.5], "o", ms=4.2, color=ORANGE, zorder=5)
+    ax.annotate("$d=\\tau$ 时 $w=0.5$", xy=(1.02, 0.5), xytext=(1.28, 0.63),
+                fontsize=7.8, color=INK,
+                arrowprops={"arrowstyle": "-", "lw": 0.7, "color": "#777777"})
+    ax.annotate("地板 0.10：最多衰减十倍", xy=(2.75, w0), xytext=(2.05, 0.30),
+                fontsize=7.8, color="#8A4B1E",
+                arrowprops={"arrowstyle": "-", "lw": 0.7, "color": ORANGE})
+    ax.annotate("掩码在这里把观测丢掉", xy=(1.12, 0.015), xytext=(1.30, 0.055),
+                fontsize=7.8, color="#555555",
+                arrowprops={"arrowstyle": "-", "lw": 0.7, "color": "#8C8C8C"})
+    ax.set_xlim(0, 4); ax.set_ylim(-0.02, 1.10)
+    ax.set_xlabel("动态分数 $d=1-s$（$s$ 为静态置信度）", fontsize=8.8)
+    ax.set_ylabel("该像素的跟踪权重 $w$", fontsize=8.8)
+    ax.set_xticks([0, 1, 2, 3, 4]); ax.set_yticks([0, 0.10, 0.5, 1.0])
+    ax.grid(alpha=0.18, lw=0.5); ax.set_axisbelow(True)
+    ax.legend(frameon=False, fontsize=7.6, loc="upper right", handlelength=2.2,
+              borderaxespad=0.2)
+    save(fig, "c1_fig4_weight", target_cm=11.8)
+
+
+# =====================================================================
+# 图 B  一个高斯基元里的 80 字节
+# =====================================================================
+def figB_bytes():
+    """一根横条 = 一个基元的 80 字节。蓝色为渲染器读取的字段，灰色为从不读取的记账字段。
+    图内不写结论，结论放 Word 的注。"""
+    fields = [("位置 xyz", 12, True), ("不透明度", 4, True), ("尺度", 12, True),
+              ("旋转", 16, True), ("颜色", 12, True), ("记账字段 ×6", 24, False)]
+    fig, ax = plt.subplots(figsize=(W, 1.85))
+    left = 0
+    for name, nbytes, used in fields:
+        color = BLUE if used else GREY
+        ax.barh(0, nbytes, left=left, height=0.44, color=color,
+                edgecolor="white", linewidth=1.4, zorder=2)
+        if nbytes >= 12:
+            ax.text(left + nbytes / 2, 0, name, ha="center", va="center",
+                    fontsize=8.6, color="white", zorder=3)
+        else:
+            ax.annotate(name, xy=(left + nbytes / 2, 0.24),
+                        xytext=(left + nbytes / 2, 0.62), ha="center",
+                        fontsize=8.0, color=INK,
+                        arrowprops={"arrowstyle": "-", "lw": 0.7, "color": "#777777"})
+        left += nbytes
+    ax.text(56 / 2, -0.40, "渲染器读取 56 字节（14 个字段）", ha="center",
+            fontsize=8.4, color=BLUE)
+    ax.text(56 + 12, -0.40, "从不读取 24 字节（6 个字段，占 30%）", ha="center",
+            fontsize=8.4, color="#666666")
+    ax.text(80 + 1.2, 0, "共 80 字节", va="center", fontsize=8.6, color=INK)
+    ax.set_xlim(0, 92); ax.set_ylim(-0.78, 0.80)
+    ax.set_yticks([]); ax.set_xlabel("每个基元的字节数（20 字段 float32）", labelpad=3)
+    for sp in ("top", "right", "left"):
+        ax.spines[sp].set_visible(False)
+    ax.set_xticks([0, 20, 40, 60, 80])
+    save(fig, "c2_fig4_bytes")
+
+
+# =====================================================================
+# 图 C  接管偏移的逐帧曲线
+# =====================================================================
+def figC_transient():
+    """(a) 全程 50 帧滑动平均；(b) 前 50 帧原始值。
+    源：c3_transient_offset_2026-12-11.json 的 pair_shapes.*.curve（PROVENANCE 已登记）。"""
+    ev = MONOGS / "research/r3_takeover/evidence_data/coord_design_audit_2026-12-06"
+    d = json.loads((ev / "c3_transient_offset_2026-12-11.json").read_text())
+    fig, (ax, ins) = plt.subplots(1, 2, figsize=(W, 2.30),
+                                  gridspec_kw={"width_ratios": [1.62, 1], "wspace": 0.24})
+    for grp, style in (("pair1", dict(color="#666666", ls="-")),
+                       ("C3", dict(color="#222222", ls="--"))):
+        ps = d["pair_shapes"][grp]
+        cur = np.asarray(ps["curve"], dtype=float)
+        k = 50
+        sm = np.convolve(cur, np.ones(k) / k, mode="valid")
+        lbl = {"pair1": f"配对 1（10.6°，n={ps['n_seeds']}）",
+               "C3": f"配对 3（44.1°，n={ps['n_seeds']}）"}[grp]
+        ax.plot(np.arange(len(sm)) + k // 2, sm, lw=1.2, label=lbl, zorder=3, **style)
+        ins.plot(np.arange(50), cur[:50], lw=1.1, zorder=3, **style)
+    ax.axhline(0, color="#AAAAAA", lw=0.7, zorder=1)
+    ax.set_xlabel("帧"); ax.set_ylabel("逐帧 $\\Delta$APE（cm）")
+    ax.legend(frameon=False, fontsize=7.4, loc="upper right")
+    ax.grid(alpha=0.18, lw=0.5); ax.set_axisbelow(True)
+    ax.set_title("(a) 全程（50 帧滑动平均）", fontsize=8.6, loc="left")
+    ins.axhline(0, color="#AAAAAA", lw=0.7, zorder=1)
+    ins.set_xlabel("帧"); ins.set_ylabel("$\\Delta$APE（cm）")
+    ins.grid(alpha=0.18, lw=0.5); ins.set_axisbelow(True)
+    ins.set_title("(b) 前 50 帧（原始值）", fontsize=8.6, loc="left")
+    save(fig, "c3_fig4_transient")
+
 ALL = {
     "f1": fig1_overview, "f2": fig2_pipeline, "f3": fig3_factorial, "f4": fig4_map,
     "f5": fig5_pipeline, "f6": fig6_rd, "f7": fig7_repair, "f8": fig8_failure,
     "f9": fig9_necessity, "f10": fig10_lineage, "f11": fig11_plan,
+    "fa": figA_weight, "fb": figB_bytes, "fc": figC_transient,
 }
 
 if __name__ == "__main__":

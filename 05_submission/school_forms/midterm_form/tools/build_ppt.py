@@ -380,7 +380,7 @@ def s_overview(prs, total, n):
     stages = [
         ("①", "观测入口", "地图还没成形", "哪些观测可以进来", C1, "MMM 2027　已录用"),
         ("②", "地图本体", "地图成形之后", "它是什么、能不能压小与修好", C2, "CVM 2027　在审"),
-        ("③", "跨会话复用", "地图被再次载入", "能不能被正确接受", C3, "初稿完成　拟投 C 类期刊"),
+        ("③", "跨会话复用", "地图被再次载入", "能不能被正确接受", C3, "初稿完成　打磨后投期刊"),
     ]
     cw = (CW - Inches(0.5)) / 3
     for i, (num, name, when, what, color, status) in enumerate(stages):
@@ -616,7 +616,7 @@ def s_c3_idea(prs, total, n):
     s = dup(prs, P_TWOBLOCK)
     wipe(s)
     chrome(s, "内容三　接管有两类失效，修好一类不等于修好另一类",
-           "初稿完成，准备投一个 C 类期刊　·　跨会话地图接管的坐标一致性")
+           "初稿完成，打磨后投期刊　·　跨会话地图接管的坐标一致性")
     motto(s); logo(s); page_no(s, n, total)
 
     pic(s, "c3_fig1_failure", M, Inches(1.58), Inches(7.10), Inches(2.28), wide=True, halign="left")
@@ -707,7 +707,7 @@ def s_problems(prs, total, n):
 def s_plan(prs, total, n):
     s = dup(prs, P_IMGTXT)
     wipe(s)
-    chrome(s, "下一步：把第三项投出去，写完毕业论文第 5 章",
+    chrome(s, "下一步：把第三项投出去，第 5 章接着写",
            "2026 年 12 月 — 2027 年 4 月")
     motto(s); logo(s); page_no(s, n, total)
 
@@ -715,8 +715,8 @@ def s_plan(prs, total, n):
 
     x = M + Inches(8.02)
     w = SW - M - x
-    items = [("1 月", "完善第三项论文并投出", "摘要压到 250 词以内，正文数字与实验数据逐项核对，准备投稿材料"),
-             ("2–3 月", "完成毕业论文第 5 章", "补三项实验；第 1、2、6 章相关表述一起修改"),
+    items = [("1 月", "完善第三项论文并投出", "正文数字与实验数据逐项核对，按目标期刊要求整理投稿材料"),
+             ("2–3 月", "第 5 章写作", "补三项实验；第 1、2、6 章相关表述一起修改"),
              ("3 月", "全文统稿", "题目与口径统一，图表编号与交叉引用检查一遍"),
              ("4 月", "送审与答辩准备", "查重、送审、答辩申请，整理代码与复现说明")]
     for i, (when, what, how) in enumerate(items):
@@ -724,7 +724,7 @@ def s_plan(prs, total, n):
         tb(s, x, y, Inches(0.88), Inches(0.28), when, 12.5, True, C2)
         tb(s, x + Inches(0.96), y, w - Inches(0.96), Inches(0.26), what, 12, True, INK)
         tb(s, x + Inches(0.96), y + Inches(0.28), w - Inches(0.96), Inches(0.62), how, 10, False, GREY, spacing=1.30)
-    notes(s, "一月把第三项论文完善后投出，目标是 C 类期刊；二月到三月完成毕业论文第 5 章，同时补三项实验："
+    notes(s, "一月把第三项论文完善后投出，目标是 C 类期刊；二月到三月写毕业论文第 5 章，同时补三项实验："
              "未修正臂补种子、首帧位姿加扰动、crowd 会话补种子；三月统稿；四月送审。")
     return s
 
@@ -732,8 +732,8 @@ def s_plan(prs, total, n):
 def s_thesis(prs, total, n):
     s = dup(prs, P_ROWS3)
     wipe(s)
-    chrome(s, "学位论文：六章成文，第 5 章在撰写",
-           "2026 年 12 月 5 日定稿的全文 100 页，正文约 5.0 万字，18 幅图")
+    chrome(s, "学位论文：前两项对应的两章已定稿，其余继续写",
+           "六章成文，研究内容一、二对应第 3、4 章已定稿")
     motto(s); logo(s); page_no(s, n, total)
 
     chapters = [("第 1 章", "绪论", 6512, None), ("第 2 章", "相关工作", 7454, None),
@@ -750,20 +750,22 @@ def s_thesis(prs, total, n):
         acc += seg
     tb(s, M, y + Inches(0.58), CW, Inches(0.26), "条宽按正文字数，合计 49,966 字", 13, False, FAINT)
 
-    note = [("第 3 章 / 第 4 章", "分别对应研究内容一、二，已完成大部分书写", C1),
-            ("第 5 章", "对应研究内容三，下一步准备投 C 类期刊，并完成第 5 章", C3)]
+    note = [("第 3 章 / 第 4 章", "对应研究内容一、二，已完成并定稿", C1),
+            ("第 5 章", "对应研究内容三，随论文打磨继续写作", C3),
+            ("第 1、2、6 章", "绪论、相关工作、结论，随三项内容同步复核", None)]
     for i, (a, b, color) in enumerate(note):
         yy = Inches(3.52) + i * Inches(0.66)
-        rect(s, M, yy + Inches(0.07), Pt(2.6), Inches(0.40), fill=color)
+        rect(s, M, yy + Inches(0.07), Pt(2.6), Inches(0.40),
+             fill=color if color else RGBColor(0xC9, 0xCF, 0xD8))
         tb(s, M + Inches(0.22), yy, Inches(2.50), Inches(0.28), a, 12, True, INK)
         tb(s, M + Inches(2.80), yy, CW - Inches(2.80), Inches(0.28), b, 11.5, False, GREY)
 
     band(s, Inches(5.62), Inches(0.72), accent=NAVY)
     tb(s, M + Inches(0.28), Inches(5.76), CW - Inches(0.5), Inches(0.44),
-       "三篇小论文均已成稿　　MMM 2027 已录用　·　CVM 2027 在审　·　研究内容三初稿完成，准备投 C 类期刊",
+       "三篇小论文均已成稿　　MMM 2027 已录用　·　CVM 2027 在审　·　研究内容三初稿完成，打磨后投期刊",
        11.5, False, INK)
-    notes(s, "六章全部成文，定稿全文一百页、正文约五万字、十八幅图。第 3、4 章对应前两项内容，已完成大部分书写；"
-             "第 5 章对应研究内容三，下一步是完善实验、投一个 C 类期刊，并把第 5 章写完。三篇小论文都已成稿。")
+    notes(s, "六章全部成文。第 3、4 章对应前两项内容，已经完成并定稿；第 5 章对应研究内容三，"
+             "随论文打磨继续写作。第 5 章之外其余各章的细节在这一轮一起复核。三篇小论文都已成稿。")
     return s
 
 
