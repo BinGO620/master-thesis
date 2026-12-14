@@ -148,7 +148,7 @@ def rect(slide, x, y, w, h, fill=None, line=None, lw=1.0,
     return s
 
 
-def pic(slide, name, x, y, max_w, max_h, wide=False, halign="center"):
+def pic(slide, name, x, y, max_w, max_h, wide=False, halign="center", figref=True):
     emb = EMB / f"{name}.png"
     p = emb if (wide and emb.exists()) else FIG / f"{name}.png"
     w, h = Image.open(p).size
@@ -157,6 +157,7 @@ def pic(slide, name, x, y, max_w, max_h, wide=False, halign="center"):
     left = x + (max_w - pw) // 2 if halign == "center" else x
     top = y + (max_h - ph) // 2
     slide.shapes.add_picture(str(p), left, top, pw, ph)
+
     return left, top, pw, ph
 
 
@@ -578,7 +579,7 @@ def s_c2_result(prs, total, n):
            "42 张地图　·　7 条 BONN 序列　·　3 种子")
     motto(s); logo(s); page_no(s, n, total)
 
-    pic(s, "c2_fig2_rd", M, Inches(1.60), Inches(6.05), Inches(3.10), halign="left")
+    pic(s, "c2_fig2_rd", M, Inches(1.56), Inches(5.95), Inches(2.86), halign="left")
 
     x = M + Inches(6.58)
     w = SW - M - x
@@ -591,14 +592,14 @@ def s_c2_result(prs, total, n):
         tb(s, x + Inches(1.52), y + Inches(0.02), w - Inches(1.52), Inches(0.26), name, 12, True, INK)
         tb(s, x + Inches(1.52), y + Inches(0.30), w - Inches(1.52), Inches(0.34), sub, 10.5, False, GREY)
 
-    tb(s, M, Inches(4.86), CW, Inches(0.28),
+    tb(s, M, Inches(4.96), CW, Inches(0.28),
        "同一个修复机制，放在线还是放离线，这是本文最直接的一个对照：", 13.5, False, INK)
     cards = [("放在线", RED, "开销 +95.1% / +88.6%", "还损伤静态区，未通过判据"),
              ("放离线", C2, "开销 0.11–0.30×", "动态区恢复 5.5–9.0 dB，21 格全部通过")]
     cw2 = (CW - Inches(0.36)) / 2
     for i, (name, color, big, sub) in enumerate(cards):
         x2 = M + i * (cw2 + Inches(0.36))
-        y0 = Inches(5.24)
+        y0 = Inches(5.30)
         rect(s, x2, y0, cw2, Inches(0.86), fill=PALE)
         rect(s, x2, y0, Pt(3), Inches(0.86), fill=color)
         tb(s, x2 + Inches(0.22), y0 + Inches(0.08), Inches(1.35), Inches(0.28), name, 13, True, color)
