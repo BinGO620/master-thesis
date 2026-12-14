@@ -27,7 +27,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle, Ellipse
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
@@ -210,29 +210,42 @@ def fig3_factorial():
 # 图 4  balloon 地图渲染
 # =====================================================================
 def fig4_map():
-    R = MONOGS / "results/paper2_fulltable/render_compare"
-    arms = [("r33_rebase_baseline_balloon_seed0_2026-09-16-01-37-09", "无掩码臂"),
-            ("r33_rebase_final_balloon_seed0_2026-09-16-01-37-09", "组合臂")]
-    frames = [125, 375]
-    tiles = {}
-    for d, _ in arms:
-        for fr in frames:
-            im = Image.open(R / d / f"cmp_f{fr:05d}.png").convert("RGB")
-            w, h = im.size
-            tiles[(d, fr)] = (im.crop((0, 0, w // 2, h)), im.crop((w // 2, 0, w, h)))
-    fig, axes = plt.subplots(len(frames), 3, figsize=(W, 2.85))
-    for j, t in enumerate(["真值", "无掩码臂", "组合臂"]):
-        axes[0, j].set_title(t, fontsize=8.5, pad=3)
-    for i, fr in enumerate(frames):
-        axes[i, 0].imshow(tiles[(arms[0][0], fr)][0])
-        for j, (d, _) in enumerate(arms, start=1):
-            axes[i, j].imshow(tiles[(d, fr)][1])
-        axes[i, 0].set_ylabel(f"第 {fr} 帧", fontsize=7.8, rotation=90, labelpad=8)
-    for ax in axes.ravel():
+    """图 5：balloon 序列五联图（观测场景 2 幅 + 三臂最终地图）。
+    源 = MMM 2027 camera-ready 的离线渲染件（fig2_renders/）：
+    vanilla_f400（未修改基线，行人残影）、maskfree_f400（无掩码臂）、combined_f400（组合臂）。
+    原图内标签为英文，这里按 15 cm 版心重排为中文标题；图体不改，仅加一处残影标注。"""
+    R = HERE.parents[3] / "01_small_papers/MMM2027/figure_src/fig2_renders"
+    panels = [
+        ("input_f80.png", "第 80 帧\n（有人）", INK, False),
+        ("input_f400.png", "第 400 帧\n（人已离开）", INK, False),
+        ("vanilla_f400.png", "未修改基线", "#666666", False),
+        ("maskfree_f400.png", "无掩码臂\nATE 12.1 cm", BLUE, True),
+        ("combined_f400.png", "组合臂\nATE 3.1 cm", BLUE, True),
+    ]
+    fig, axes = plt.subplots(1, 5, figsize=(W, 1.62),
+                             gridspec_kw={"wspace": 0.045})
+    fig.subplots_adjust(left=0.006, right=0.994, bottom=0.01, top=0.76)
+    for ax, (fn, title, col, bold) in zip(axes, panels):
+        im = Image.open(R / fn).convert("RGB")
+        ax.imshow(im)
         ax.set_xticks([]); ax.set_yticks([])
         for sp in ax.spines.values():
-            sp.set_visible(False)
-    fig.subplots_adjust(wspace=0.03, hspace=0.05)
+            sp.set_linewidth(0.6)
+            sp.set_edgecolor("#B0B0B0" if col == INK else col)
+        ax.set_title(title, fontsize=7.4, color=col, pad=2.2,
+                     linespacing=1.25, fontweight="bold" if bold else "normal")
+    # 只在未修改基线上标出残影位置（面板内坐标）
+    ax = axes[2]
+    ax.add_patch(Ellipse((0.55, 0.58), 0.40, 0.56, transform=ax.transAxes,
+                         facecolor="none", edgecolor="#C46A3B", lw=0.8,
+                         linestyle=(0, (2.5, 1.8)), zorder=6))
+    ax.annotate("行人残影", xy=(0.55, 0.36), xytext=(0.55, 0.12),
+                xycoords="axes fraction", textcoords="axes fraction",
+                ha="center", va="center", fontsize=6.6, color="#8A4E17",
+                arrowprops={"arrowstyle": "->", "color": "#C46A3B", "lw": 0.7},
+                bbox={"boxstyle": "round,pad=0.18", "facecolor": "white",
+                      "edgecolor": "#C46A3B", "lw": 0.6}, zorder=7)
+    fig._manual_layout = True
     save(fig, "c1_fig3_map")
 
 
