@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""把中期报告正文与配图填进官方表，不改表格格式。
+"""把中期报告正文与全部图表填进官方表，不改表格格式。
 
 只做三件事：
   1) 在既有空段落里插入 run（文字），复用该段落自带的 pPr/rPr；
@@ -8,6 +8,9 @@
 
 不动：表格属性、网格列宽、行高、页面设置、样式表、字体表、任何已有文字。
 输出：研究生学位论文中期检查报告_2026-12-15_已填写.docx（原文件不动）
+
+v2.0 起改为**按 md 的块顺序**逐块落地：标题、段落、图（含题注）、表（含题注）
+各自保留在原来的位置，正文里的“图 n”“表 n”因此都能在 Word 里找到对应对象。
 """
 from __future__ import annotations
 
@@ -30,52 +33,92 @@ REPORT = HERE / "midterm_check_report.md"
 
 EMU_PER_CM = 360000
 IMG_W_CM = 15.0
+# 横版重绘的图（figs_embed/）优先，避免方形图在 15 cm 宽下过高、把版面顶散。
+EMBED = HERE / "figs_embed"
 
 NEW_TITLE = "动态场景三维高斯泼溅 SLAM 的鲁棒跟踪、地图压缩与跨会话复用研究"
 OLD_TITLE = "面向动态复杂环境的语义增强点线视觉 SLAM 系统研究"
 
-# 在栏④的哪些段落之后插图（段首关键字 -> 图片名）
-FIG_ANCHORS = [
-    ("人群场景的改善最大", "c1_fig3_map"),                 # 内容一：地图对比
-    ("增益从哪里来", "c1_fig2_factorial"),                 # 内容一：析因
-    ("排除动态内容不是没有代价", "c2_fig3_repair"),        # 内容二：修复对比
-    ("结论的适用范围也做了检验", "c2_fig2_rd"),            # 内容二：率失真
-    ("我们把失败拆成两类", "c3_fig1_failure"),             # 内容三：两类失效
-    ("修正之后，相对从头建图", "c3_fig2_necessity"),       # 内容三：三臂
-    ("载入的地图是材料，不是成品", "c3_fig3_lineage"),      # 内容三：谱系
-]
 
-
-def load_sections() -> dict[str, list[str]]:
-    s = REPORT.read_text(encoding="utf-8")
-    marks = {"③": "## ③ ", "④": "## ④ ", "⑤": "## ⑤ ", "⑥": "## ⑥ ", "⑦": "## ⑦ "}
-    order = ["③", "④", "⑤", "⑥", "⑦"]
-    out: dict[str, list[str]] = {}
-    for i, k in enumerate(order):
-        a = s.index(marks[k])
-        b = s.index(marks[order[i + 1]]) if i + 1 < len(order) else s.index("\n---\n\n# 附  数据来源")
-        paras = []
-        for line in s[a:b].split("\n"):
-            t = line.strip()
-            if not t or t.startswith(("|", "![", "#", "*附页", "**图 ", "**表 ")):
-                continue
-            t = re.sub(r"^\d+\.\s+", "", t).replace("**", "")
-            paras.append(t)
-        out[k] = paras
-    return out
-
-
+# ---------------------------------------------------------------- md 解析
 def esc(t: str) -> str:
     return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def mdtables() -> dict[str, tuple[list[str], list[list[str]]]]:
+    """把 md 里的每个表格解析出来，键为题注里的编号（如 'B1'）。"""
+    s = REPORT.read_text(encoding="utf-8")
+    out: dict[str, tuple[list[str], list[list[str]]]] = {}
+    for m in re.finditer(r"^\*\*表 ([A-E]?\d+)\s+(.*?)\*\*\n\n((?:\|.*\n)+)", s, re.M):
+        tid, cap, body = m.group(1), m.group(2), m.group(3)
+        rows = []
+        for line in body.strip().split("\n"):
+            if re.match(r"^\|[\s:\-|]+\|$", line):      # 分隔行
+                continue
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            rows.append(cells)
+        out[tid] = rows
+    return out
+
+
+def parse_blocks() -> dict[str, list[tuple[str, str]]]:
+    """解析各栏，返回 [(kind, payload)]；kind ∈ h/p/fig/tbl。"""
+    s = REPORT.read_text(encoding="utf-8")
+    marks = {"③": "## ③ ", "④": "## ④ ", "⑤": "## ⑤ ", "⑥": "## ⑥ ", "⑦": "## ⑦ "}
+    order = ["③", "④", "⑤", "⑥", "⑦"]
+    res: dict[str, list[tuple[str, str]]] = {}
+    for i, k in enumerate(order):
+        a = s.index(marks[k])
+        b = s.index(marks[order[i + 1]]) if i + 1 < len(order) else s.index("\n---\n\n# 附  数据来源")
+        sec = s[a:b]
+        blocks = [x.strip() for x in sec.split("\n\n") if x.strip()]
+        items: list[tuple[str, str]] = []
+        j = 0
+        while j < len(blocks):
+            bk = blocks[j]
+            if bk.startswith("## "):                    # 栏标题（与表内栏名重复）跳过
+                j += 1
+            elif bk.startswith("#"):                    # 正文小标题
+                items.append(("h", re.sub(r"^#+\s*", "", bk).strip()))
+                j += 1
+            elif bk.startswith("!["):                   # 图：紧跟的块是题注
+                # 题注里可能含括号（如“失效。(a)”），只取行末最后一个括号
+                path = re.search(r"\]\(([^)]+)\)\s*$", bk).group(1)
+                cap = ""
+                if j + 1 < len(blocks) and blocks[j + 1].startswith("**图 "):
+                    cap = re.sub(r"^\*\*|\*\*$", "", blocks[j + 1]).strip()
+                    j += 1
+                items.append(("fig", path + "\x00" + cap))
+                j += 1
+            elif bk.startswith("**表 "):                # 表：题注 + 表体在同一块的下一段
+                cap = re.sub(r"^\*\*|\*\*$", "", bk.split("\n")[0]).strip()
+                body = "\n".join(bk.split("\n")[1:]).strip()
+                if not body and j + 1 < len(blocks) and blocks[j + 1].startswith("|"):
+                    body = blocks[j + 1]
+                    j += 1
+                items.append(("tbl", cap + "\x00" + body))
+                j += 1
+            elif bk.startswith("|"):                    # 孤立表体（上一块已处理）
+                j += 1
+            else:
+                t = re.sub(r"^\d+\.\s+", "", bk.replace("\n", ""))
+                t = re.sub(r"\*\*", "", t)
+                # 独占一行的“研究内容一/二/三”是分组小标题，按小标题处理
+                if re.fullmatch(r"研究内容[一二三]", t):
+                    items.append(("h", t))
+                else:
+                    items.append(("p", t))
+                j += 1
+        res[k] = items
+    return res
+
+
+# ---------------------------------------------------------------- XML 片段
 def add_ppr(ppr: str, *, align: str | None = None, indent: bool = False,
             line: int | None = None, before: int = 0, after: int = 0,
             keep_next: bool = False) -> str:
     """line 默认 None = 沿用模板（模板正文栏不设行距，即单倍），不擅改。"""
-    p = ppr
-    if not p.startswith("<w:pPr>"):
-        p = "<w:pPr>"
+    p = ppr if ppr.startswith("<w:pPr>") else "<w:pPr>"
     if align:
         p = re.sub(r"<w:jc [^/]*/>", "", p)
         p = p.replace("<w:pPr>", f'<w:pPr><w:jc w:val="{align}"/>')
@@ -84,26 +127,29 @@ def add_ppr(ppr: str, *, align: str | None = None, indent: bool = False,
     if line:
         p = re.sub(r"<w:spacing [^/]*/>", "", p)
         p = p.replace("<w:pPr>", f'<w:pPr><w:spacing w:line="{line}" w:lineRule="auto"/>')
-    # line=None 时不动 spacing：模板正文栏本就无 spacing（单倍）
-    # 段前/段后与“与下段同页”：只调段间距，不动行距
     if before or after:
         p = re.sub(r"<w:spacing [^/]*/>", "", p)
         attrs = (f' w:before="{before}"' if before else "") + (f' w:after="{after}"' if after else "")
         p = p.replace("<w:pPr>", f"<w:pPr><w:spacing{attrs}/>")
     if keep_next and "<w:keepNext" not in p:
         p = p.replace("<w:pPr>", "<w:pPr><w:keepNext/>")
-    if not p.endswith("</w:pPr>"):
-        p += "</w:pPr>"
-    return p
+    return p if p.endswith("</w:pPr>") else p + "</w:pPr>"
 
 
 def para(text: str, ppr: str, rpr: str, **kw) -> str:
-    return f"<w:p>{add_ppr(ppr, **kw)}<w:r>{rpr}<w:t xml:space=\"preserve\">{esc(text)}</w:t></w:r></w:p>"
+    return f'<w:p>{add_ppr(ppr, **kw)}<w:r>{rpr}<w:t xml:space="preserve">{esc(text)}</w:t></w:r></w:p>'
+
+
+def head_para(text: str, ppr: str, rpr: str) -> str:
+    """小标题：加粗、段前留白、与下段同页。字号仍用五号（模板正文栏），不放大。"""
+    b = rpr.replace("<w:rPr>", "<w:rPr><w:b/>") if rpr else "<w:rPr><w:b/></w:rPr>"
+    return f'<w:p>{add_ppr(ppr, before=180, after=60, keep_next=True)}<w:r>{b}' \
+           f'<w:t xml:space="preserve">{esc(text)}</w:t></w:r></w:p>'
 
 
 def pic_para(rid: str, cx: int, cy: int, pid: int, ppr: str) -> str:
     return (
-        f"<w:p>{add_ppr(ppr, align='center')}"
+        f"<w:p>{add_ppr(ppr, align='center', before=120, keep_next=True)}"
         f'<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">'
         f'<wp:extent cx="{cx}" cy="{cy}"/>'
         f'<wp:docPr id="{pid}" name="Picture {pid}"/>'
@@ -117,12 +163,18 @@ def pic_para(rid: str, cx: int, cy: int, pid: int, ppr: str) -> str:
     )
 
 
-def table_xml(title: str, head: list[str], rows: list[list[str]], note: str,
-              ppr: str, rpr: str) -> str:
-    """生成无边框、五号字、表头加粗的表格，宽度自适应单元格。"""
+def caption(text: str, ppr: str, rpr: str, after: int = 160) -> str:
+    """图题/表题：居中、小五号（18 半磅）、段后留白。"""
+    r = rpr.replace('<w:sz w:val="21"/>', '<w:sz w:val="18"/>').replace(
+        '<w:szCs w:val="21"/>', '<w:szCs w:val="18"/>')
+    return f'<w:p>{add_ppr(ppr, align="center", after=after)}<w:r>{r}' \
+           f'<w:t xml:space="preserve">{esc(text)}</w:t></w:r></w:p>'
+
+
+def table_xml(head: list[str], rows: list[list[str]], ppr: str, rpr: str,
+              total: int = 8845) -> str:
+    """细横线、小五号字、表头加粗；total 为可用宽度（twips），须小于所在单元格净宽。"""
     ncol = len(head)
-    # 列宽：首列略宽，其余均分；合计 15.6 cm = 8845 twips
-    total = 8845
     first = int(total * (0.26 if ncol <= 4 else 0.20))
     rest = (total - first) // (ncol - 1)
     grid = "".join(f'<w:gridCol w:w="{first if i == 0 else rest}"/>' for i in range(ncol))
@@ -139,30 +191,30 @@ def table_xml(title: str, head: list[str], rows: list[list[str]], note: str,
         return (f'<w:tc><w:tcPr><w:tcW w:w="{w}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>'
                 f'<w:p><w:pPr>{jc}{r}</w:pPr><w:r>{r}<w:t xml:space="preserve">{esc(t)}</w:t></w:r></w:p></w:tc>')
 
-    # 表题居中，段前留 6 磅；表注段后留 6 磅。行距仍不动（沿用模板单倍）
-    out = [f'<w:p>{add_ppr(ppr, align="center", before=120, keep_next=True)}'
-           f'<w:r>{rpr.replace("<w:rPr>", "<w:rPr><w:b/>")}<w:t xml:space="preserve">{esc(title)}</w:t></w:r></w:p>']
-    out.append(f'<w:tbl><w:tblPr><w:tblW w:w="{total}" w:type="dxa"/><w:jc w:val="center"/>'
-               f'{bd}<w:tblLayout w:type="fixed"/>'
-               '<w:tblCellMar><w:top w:w="20" w:type="dxa"/><w:left w:w="60" w:type="dxa"/>'
-               '<w:bottom w:w="20" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar>'
-               f'</w:tblPr><w:tblGrid>{grid}</w:tblGrid>')
+    out = [f'<w:tbl><w:tblPr><w:tblW w:w="{total}" w:type="dxa"/><w:jc w:val="center"/>'
+           f'{bd}<w:tblLayout w:type="fixed"/>'
+           '<w:tblCellMar><w:top w:w="20" w:type="dxa"/><w:left w:w="60" w:type="dxa"/>'
+           '<w:bottom w:w="20" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar>'
+           f'</w:tblPr><w:tblGrid>{grid}</w:tblGrid>']
     out.append("<w:tr><w:trPr><w:tblHeader/></w:trPr>"
                + "".join(cell(h, first if i == 0 else rest, bold=True, center=(i > 0))
                          for i, h in enumerate(head)) + "</w:tr>")
     for row in rows:
+        row = (row + [""] * ncol)[:ncol]
         out.append("<w:tr>" + "".join(cell(c, first if i == 0 else rest, center=(i > 0))
-                                      for i, c in enumerate(row)) + "</w:tr>")
+                                     for i, c in enumerate(row)) + "</w:tr>")
     out.append("</w:tbl>")
-    if note:
-        out.append(f'<w:p>{add_ppr(ppr, after=120)}<w:r>{rpr}<w:t xml:space="preserve">{esc(note)}</w:t></w:r></w:p>')
     return "".join(out)
 
 
-def emu(path: Path) -> tuple[int, int]:
+def emu(path: Path, max_h_cm: float = 13.0) -> tuple[int, int]:
     w, h = Image.open(path).size
     cx = int(IMG_W_CM * EMU_PER_CM)
-    return cx, int(round(cx * h / w))
+    cy = int(round(cx * h / w))
+    if cy > max_h_cm * EMU_PER_CM:              # 过高的图按高度反推宽度
+        cy = int(max_h_cm * EMU_PER_CM)
+        cx = int(round(cy * w / h))
+    return cx, cy
 
 
 def paras_of(tc: str) -> list[str]:
@@ -178,8 +230,24 @@ def ppr_rpr(p: str) -> tuple[str, str]:
     return ppr, (r.group(0) if r else "")
 
 
+def md_table_to_rows(body: str) -> tuple[list[str], list[list[str]]]:
+    """把 md 表体解析成 (表头, 行)；整行加粗的分组行转为普通行、首列加 '【】' 区分。"""
+    lines = [x.strip() for x in body.strip().split("\n") if x.strip()]
+    rows: list[list[str]] = []
+    for line in lines:
+        if re.match(r"^\|[\s:\-|]+\|$", line):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        cells = [re.sub(r"\*\*", "", c) for c in cells]
+        rows.append(cells)
+    assert len(rows) >= 2, body[:80]
+    head, data = rows[0], rows[1:]
+    return head, data
+
+
+# ---------------------------------------------------------------- 主流程
 def main() -> None:
-    sec = load_sections()
+    blocks = parse_blocks()
     work = HERE / "_docx_build"
     if work.exists():
         shutil.rmtree(work)
@@ -193,19 +261,35 @@ def main() -> None:
     rels = rels_path.read_text(encoding="utf-8")
     (work / "word/media").mkdir(exist_ok=True)
 
-    # 注册图片
-    figs = sorted({f for _, f in FIG_ANCHORS})
+    # 注册所有图片（以 md 里出现的顺序）
+    figs: list[str] = []
+    for items in blocks.values():
+        for kind, payload in items:
+            if kind == "fig":
+                figs.append(payload.split("\x00")[0])
     rid: dict[str, str] = {}
-    for i, name in enumerate(figs, start=101):
-        shutil.copy2(FIG / f"{name}.png", work / "word/media" / f"{name}.png")
-        rid[name] = f"rId{i}"
+    src: dict[str, Path] = {}
+    for i, rel in enumerate(figs, start=101):
+        name = Path(rel).name
+        wide = EMBED / name
+        src[rel] = wide if wide.exists() else (HERE / rel)
+        shutil.copy2(src[rel], work / "word/media" / name)
+        rid[rel] = f"rId{i}"
         rels = rels.replace(
             "</Relationships>",
             f'<Relationship Id="rId{i}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" '
-            f'Target="media/{name}.png"/></Relationships>')
+            f'Target="media/{name}"/></Relationships>')
     rels_path.write_text(rels, encoding="utf-8")
 
-    # 补齐图片命名空间：先取出根标签，缺哪个补哪个，再整体替换
+    # 补 png 的 Content-Type 声明：原表只有 wmf，缺 png 会让 Word 判定文件损坏
+    ct_path = work / "[Content_Types].xml"
+    ct = ct_path.read_text(encoding="utf-8")
+    if 'Extension="png"' not in ct:
+        ct = ct.replace("<Default ", '<Default Extension="png" ContentType="image/png"/><Default ', 1)
+        ct_path.write_text(ct, encoding="utf-8")
+        print("补 png Content-Type")
+
+    # 补齐图片命名空间
     m_root = re.search(r"<w:document\b[^>]*>", xml)
     root = m_root.group(0)
     NS = {"wp": "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing",
@@ -231,7 +315,7 @@ def main() -> None:
         old = cell(row, idx)
         return row.replace(old, new_tc, 1)
 
-    # ---- 行0：中期题目换字；行1：开题题目填字 ----
+    # ---- 行0：中期题目；行1：开题题目 ----
     tc0 = cell(rows[0], 1)
     assert OLD_TITLE.replace(" ", "") in tc0.replace(" ", ""), "行0 旧题目未命中"
     tc0_new = re.sub(r"(<w:t[^>]*>)[^<]*(</w:t>)",
@@ -246,12 +330,10 @@ def main() -> None:
 
     # ---- 行2–6：正文 ----
     def rebuild(row: str, items: list[str]) -> str:
-        """items 为已生成的 <w:p> 列表；保留首个段落（栏名），替换其余空段落。"""
         tc = cell(row)
         ps = paras_of(tc)
         head, rest = ps[0], ps[1:]
         new = [head] + items
-        # 至少留一个空段落收尾（与原表视觉一致）
         if rest:
             ppr, _ = ppr_rpr(rest[0])
             new.append(f"<w:p>{add_ppr(ppr, line=240)}</w:p>")
@@ -266,50 +348,47 @@ def main() -> None:
 
     # ③
     ppr, rpr = template(rows[2])
-    rows[2] = rebuild(rows[2], [para(t, ppr, rpr, indent=True) for t in sec["③"]])
+    rows[2] = rebuild(rows[2], [para(p, ppr, rpr, indent=True)
+                                for k, p in blocks["③"] if k == "p"])
 
-    # ④（段落间插图与表格）
-    TABLES = append_tables.build_all()
-    TABLE_ANCHORS = [
-        ("人群场景的改善最大", [0]),           # 表1 主表
-        ("增益从哪里来", [1]),                 # 表2 析因
-        ("后训练的学习型压缩器", [2]),          # 表3 工作点（锚点=该段首句片段）
-        ("排除动态内容不是没有代价", [3, 4]),   # 表4 代价 + 表5 放置
-        ("实验在 Bonn RGB-D Dynamic", [5]),    # 表6 三臂
-        ("逐基元追踪谱系显示", [6]),            # 表7 时间结构+谱系
-        ("不是部署速率", [7]),                  # 表8 内容一五项检验
-        ("横移 0.3 米", [8]),                   # 表9 分层编码消融
-        ("同种子重跑", [9]),                    # 表10 逐种子与重跑
-    ]
-    # ⚠ 关键：表格 XML 若直接拼进单元格，会与外层 <w:tbl> 混淆。
-    # 做法：先插入唯一占位符（纯文本），等整张外层表拼好、写回 document.xml 之后，
-    #       再按占位符做一次全局替换。占位符只在文本节点内，不会破坏结构。
-    ppr4, rpr4 = template(rows[3])
-    blocks: list[str] = []
+    # ④⑤⑥⑦：按 md 块序落地。表格 XML 用占位符，等外层表拼好再替换，
+    # 否则嵌套 <w:tbl> 会让外层表的解析提前收口。
+    # 每栏可用宽度 = 该行单元格宽 - 左右边距(60+60 twips)
+    usable = {3: 9288 - 120, 4: 8769 - 120, 5: 8769 - 120, 6: 8769 - 120}
+
     pending: dict[str, str] = {}
     pid = 900
-    for t in sec["④"]:
-        blocks.append(para(t, ppr4, rpr4, indent=True))
-        for key, fname in FIG_ANCHORS:
-            if key in t:
-                pid += 1
-                cx, cy = emu(FIG / f"{fname}.png")
-                token = f"@@FIG{pid}@@"
-                pending[token] = pic_para(rid[fname], cx, cy, pid, ppr4)
-                blocks.append(para(token, ppr4, rpr4))
-        for key, idxs in TABLE_ANCHORS:
-            if key in t:
-                for i in idxs:
-                    title, head, trs, note = TABLES[i]
-                    token = f"@@TBL{i}@@"
-                    pending[token] = table_xml(title, head, trs, note, ppr4, rpr4)
-                    blocks.append(para(token, ppr4, rpr4))
-    rows[3] = rebuild(rows[3], blocks)
-
-    # ⑤⑥⑦
-    for r_i, k in [(4, "⑤"), (5, "⑥"), (6, "⑦")]:
+    for r_i, k in [(3, "④"), (4, "⑤"), (5, "⑥"), (6, "⑦")]:
         ppr, rpr = template(rows[r_i])
-        rows[r_i] = rebuild(rows[r_i], [para(t, ppr, rpr, indent=True) for t in sec[k]])
+        out: list[str] = []
+        ti = 0
+        for kind, payload in blocks[k]:
+            if kind == "p":
+                out.append(para(payload, ppr, rpr, indent=True))
+            elif kind == "h":
+                out.append(head_para(payload, ppr, rpr))
+            elif kind == "fig":
+                rel, cap = payload.split("\x00")
+                pid += 1
+                cx, cy = emu(src[rel])
+                tok = f"@@FIG{pid}@@"
+                pending[tok] = pic_para(rid[rel], cx, cy, pid, ppr)
+                out.append(para(tok, ppr, rpr))
+                if cap:
+                    out.append(caption(cap, ppr, rpr))
+            elif kind == "tbl":
+                cap, body = payload.split("\x00")
+                head, data = md_table_to_rows(body)
+                ti += 1
+                tok = f"@@TBL{r_i}_{ti}@@"
+                pending[tok] = (caption(cap, ppr, rpr, after=80) +
+                                table_xml(head, data, ppr, rpr, total=usable[r_i]) +
+                                f'<w:p>{add_ppr(ppr, line=120)}</w:p>')
+                out.append(para(tok, ppr, rpr))
+        rows[r_i] = rebuild(rows[r_i], out)
+
+    # 追加三张补充表：表 B3/B4/C4 已在 md 里，若仍缺则由 append_tables 提供
+    # （本版本 md 已自带全部表，无需追加）
 
     # ---- 写回 ----
     new_tbl = tbl.group(0)
@@ -317,10 +396,10 @@ def main() -> None:
         if old != new:
             new_tbl = new_tbl.replace(old, new, 1)
     xml = xml[:tbl.start()] + new_tbl + xml[tbl.end():]
-    # 占位符 -> 真正的图片/表格 XML
-    for token, payload in pending.items():
-        holder = re.search(r'<w:p\b[^>]*>(?:(?!</w:p>).)*' + re.escape(token) + r'(?:(?!</w:p>).)*</w:p>', xml, re.S)
-        assert holder, f"占位符未找到: {token}"
+    for tok, payload in pending.items():
+        holder = re.search(r'<w:p\b[^>]*>(?:(?!</w:p>).)*' + re.escape(tok) +
+                           r'(?:(?!</w:p>).)*</w:p>', xml, re.S)
+        assert holder, f"占位符未找到: {tok}"
         xml = xml.replace(holder.group(0), payload, 1)
     doc_path.write_text(xml, encoding="utf-8")
 
@@ -330,8 +409,12 @@ def main() -> None:
         for f in sorted(work.rglob("*")):
             if f.is_file():
                 z.write(f, f.relative_to(work))
+
+    nfig = sum(1 for v in blocks.values() for k, _ in v if k == "fig")
+    ntbl = sum(1 for v in blocks.values() for k, _ in v if k == "tbl")
     print("written", DST)
-    print("段落数：", {k: len(v) for k, v in sec.items()})
+    print(f"图 {nfig} 幅，表 {ntbl} 张")
+    print("块数：", {k: len(v) for k, v in blocks.items()})
 
 
 if __name__ == "__main__":

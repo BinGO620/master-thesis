@@ -53,7 +53,7 @@ def t2_factorial():
         return "仅" + on[0] if len(on) == 1 else "+".join(on)
 
     rows = [[nm(a)] + [f'{d["layers"][s][a]["ate_mean"]:.2f}' for s in seqs] for a in arms]
-    return ("表 2  内容一：组件必要性析因实验（ATE RMSE，cm；8 组合 × 5 序列 × 3 种子）",
+    return ("表 B3  内容一：组件必要性析因实验（ATE RMSE，cm；8 组合 × 5 序列 × 3 种子）",
             ["组件组合"] + [lab[s] for s in seqs], rows,
             "K=关键帧覆盖，R=鲁棒重加权，L=可靠性信号；生命周期在全部单元中固定不变。")
 
@@ -147,7 +147,7 @@ def t8_controls1():
         ["18 序列交叉核对", "8 条 BONN + 10 条 TUM", "crowd2 2.19 cm，mv_no_box 2.66 cm", "在预留的三成批次漂移内"],
         ["在线代价", "单张 RTX 3090", "0.75 FPS，4.02 GB；加回光流网络约 0.6 FPS", "在线阶段速率，非部署速率"],
     ]
-    return ("表 8  内容一：支撑结论的五项检验",
+    return ("表 B4  内容一：支撑结论的五项检验",
             ["检验", "规模", "读数", "说明"], rows,
             "各项均为预注册或事后登记的对照，读数与论文一一致。")
 
@@ -162,7 +162,7 @@ def t9_controls2():
         ["去匀速预测", "8.33×", "7.57", "不省字节，只损精度"],
         ["不压缩", "1.00×", "7.95", "参照"],
     ]
-    return ("表 9  内容二：分层编码的消融（crowd2；J1 为动态区增益，dB）",
+    return ("表 C4  内容二：分层编码的消融（crowd2；J1 为动态区增益，dB）",
             ["配置", "压缩率", "J1 (dB)", "说明"], rows,
             "三个机制分工不同：抑制决定压缩率，旋转形式以精度换压缩率，预测只保精度。全部变体的静态区都在 ±0.25 dB 内。")
 
@@ -182,8 +182,8 @@ def t10_controls3():
             "重跑一行与上一行逐位相同；未修正臂只有 1 个种子。")
 
 
-TABLES = [t1_main, t2_factorial, t3_rd, t4_dyncost, t5_placement, t6_crossarm, t7_transient,
-          t8_controls1, t9_controls2, t10_controls3]
+# 只保留正文表（表 B1/C1/D1 等）未覆盖的三张补充表，编号跟随正文的字母体系。
+TABLES = [t2_factorial, t8_controls1, t9_controls2]
 
 
 def build_all():

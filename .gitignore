@@ -46,3 +46,6 @@ __pycache__/
 # 不可再生，照常入库（子目录本来就不被这条匹配）。
 01_small_papers/MMM2027/figure_src/*.png
 01_small_papers/MMM2027/figure_src/*.svg
+
+# ---- Word 填表中间目录（fill_form.py 每次重建）----
+05_submission/school_forms/midterm_form/_docx_build/
