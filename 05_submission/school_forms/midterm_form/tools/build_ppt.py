@@ -24,7 +24,7 @@ THESIS = ROOT.parents[2]
 TPL = ROOT / "1-济南大学PPT模板.pptx"
 FIG = ROOT / "figs"
 EMB = ROOT / "figs_embed"
-OUT = ROOT / "中期检查汇报_10分钟.pptx"
+OUT = ROOT / "4-陈彬-动态场景3DGS SLAM.pptx"   # 作者手改版为准；脚本重生成会覆盖作者改动
 GAP_FIG = THESIS / "03_main" / "figures" / "fig1_gaps.png"
 
 SW, SH = Inches(13.333), Inches(7.5)
