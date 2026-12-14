@@ -169,9 +169,10 @@ def d1_failure():
     a.text(7.6, 4.2, "账本张量\n$L$", ha="center", va="center", fontsize=10.5, linespacing=1.6)
     a.annotate("", xy=(5.55, 4.2), xytext=(4.15, 4.2),
                arrowprops=dict(arrowstyle="<->", color=INK, lw=1.4))
-    a.text(4.85, 3.72, "长度\n必须相等", ha="center", va="top", fontsize=9.0,
-           color="#444444", linespacing=1.5)
-    a.text(4.9, 2.05, "载入替换了参数与账本，\n却没有替换优化器状态",
+    # 放在双箭头正上方，避开两个方框的边框或内部文字
+    a.text(4.85, 4.42, "长度必须相等", ha="center", va="bottom", fontsize=8.6,
+           color="#444444")
+    a.text(4.9, 2.00, "载入替换了参数与账本，\n却没有替换优化器状态",
            ha="center", va="top", fontsize=9.2, color="#444444", linespacing=1.5)
     # (b) 坐标失效
     b.set_title("(b) 坐标失效", loc="left", fontsize=10.5)
@@ -362,7 +363,8 @@ def embed_d1_failure():
     a.text(7.55, 3.85, "账本\n$L$", ha="center", va="center", fontsize=9.5, linespacing=1.4)
     a.annotate("", xy=(5.6, 3.85), xytext=(4.1, 3.85),
                arrowprops=dict(arrowstyle="<->", color=INK, lw=1.2))
-    a.text(4.85, 3.35, "长度必须相等", ha="center", va="top", fontsize=8.2, color="#444")
+    # 放在双箭头正上方：y=3.85 是箭头线，方框上沿 4.8，标签贴着箭头不压框
+    a.text(4.85, 3.98, "长度必须相等", ha="center", va="bottom", fontsize=8.0, color="#444")
     a.text(4.85, 1.95, "载入替换了参数与账本，却没有替换优化器状态",
            ha="center", va="top", fontsize=8.2, color="#444")
     b.set_title("(b) 坐标失效", loc="left", fontsize=9.5)

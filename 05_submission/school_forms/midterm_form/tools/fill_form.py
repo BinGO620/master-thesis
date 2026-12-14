@@ -149,7 +149,7 @@ def head_para(text: str, ppr: str, rpr: str) -> str:
 
 def pic_para(rid: str, cx: int, cy: int, pid: int, ppr: str) -> str:
     return (
-        f"<w:p>{add_ppr(ppr, align='center', before=120, keep_next=True)}"
+        f"<w:p>{add_ppr(ppr, align='center', before=180, after=60)}"
         f'<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">'
         f'<wp:extent cx="{cx}" cy="{cy}"/>'
         f'<wp:docPr id="{pid}" name="Picture {pid}"/>'
@@ -163,11 +163,11 @@ def pic_para(rid: str, cx: int, cy: int, pid: int, ppr: str) -> str:
     )
 
 
-def caption(text: str, ppr: str, rpr: str, after: int = 160) -> str:
+def caption(text: str, ppr: str, rpr: str, after: int = 160, keep: bool = True) -> str:
     """图题/表题：居中、小五号（18 半磅）、段后留白。"""
     r = rpr.replace('<w:sz w:val="21"/>', '<w:sz w:val="18"/>').replace(
         '<w:szCs w:val="21"/>', '<w:szCs w:val="18"/>')
-    return f'<w:p>{add_ppr(ppr, align="center", after=after)}<w:r>{r}' \
+    return f'<w:p>{add_ppr(ppr, align="center", after=after, keep_next=False)}<w:r>{r}' \
            f'<w:t xml:space="preserve">{esc(text)}</w:t></w:r></w:p>'
 
 

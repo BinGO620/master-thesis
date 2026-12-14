@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-14T00:54:58.619082</dc:date>
+    <dc:date>2026-12-14T11:08:10.729111</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -35,7 +35,7 @@ L 72.3 95.873172
 L 72.3 56.064172 
 L 13.71 56.064172 
 z
-" clip-path="url(#p9301851ce0)" style="fill: #eaf1f8; stroke: #4c78a8; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#pa9a005bc28)" style="fill: #eaf1f8; stroke: #4c78a8; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 101.595 95.873172 
@@ -43,7 +43,7 @@ L 160.185 95.873172
 L 160.185 56.064172 
 L 101.595 56.064172 
 z
-" clip-path="url(#p9301851ce0)" style="fill: #ffffff; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #4c78a8; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#pa9a005bc28)" style="fill: #ffffff; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #4c78a8; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <text style="font-size: 10.5px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(22.005 71.056312)">参数张量</text>
@@ -77,12 +77,11 @@ L 89.959108 77.968672
 " style="fill: none; stroke: #222222; stroke-width: 1.4; stroke-linecap: round"/>
    </g>
    <g id="text_3">
-    <text style="font-size: 9px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #444444" transform="translate(77.13375 91.817709)">长度</text>
-    <text style="font-size: 9px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #444444" transform="translate(68.13375 104.624428)">必须相等</text>
+    <text style="font-size: 8.6px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle; fill: #444444" x="86.13375" y="70.017834" transform="rotate(-0 86.13375 70.017834)">长度必须相等</text>
    </g>
    <g id="text_4">
-    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #444444" transform="translate(36.3475 122.195547)">载入替换了参数与账本，</text>
-    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #444444" transform="translate(40.9475 135.286859)">却没有替换优化器状态</text>
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #444444" transform="translate(36.3475 123.100297)">载入替换了参数与账本，</text>
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #444444" transform="translate(40.9475 136.191609)">却没有替换优化器状态</text>
    </g>
    <g id="text_5">
     <text style="font-size: 10.5px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="7.2" y="15.683672" transform="rotate(-0 7.2 15.683672)">(a) 状态失效</text>
@@ -95,7 +94,7 @@ L 254.58 99.492172
 L 254.58 52.445172 
 L 200.8725 52.445172 
 z
-" clip-path="url(#pb6907fd048)" style="fill: #eaf1f8; stroke: #4c78a8; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p1a2dcd1e74)" style="fill: #eaf1f8; stroke: #4c78a8; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 284.180908 99.535832 
@@ -103,7 +102,7 @@ L 342.049568 109.726286
 L 348.669092 63.258512 
 L 290.800432 53.068058 
 z
-" clip-path="url(#pb6907fd048)" style="fill: #fff8ee; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #e8933a; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p1a2dcd1e74)" style="fill: #fff8ee; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #e8933a; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="text_6">
     <text style="font-size: 10.5px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'" transform="translate(213.136172 71.056312)">会话 1</text>
@@ -146,10 +145,10 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p9301851ce0">
+  <clipPath id="pa9a005bc28">
    <rect x="7.2" y="21.683672" width="162.75" height="130.284"/>
   </clipPath>
-  <clipPath id="pb6907fd048">
+  <clipPath id="p1a2dcd1e74">
    <rect x="195.99" y="21.683672" width="162.75" height="130.284"/>
   </clipPath>
  </defs>
