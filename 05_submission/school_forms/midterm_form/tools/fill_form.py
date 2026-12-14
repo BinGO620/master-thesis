@@ -100,7 +100,11 @@ def parse_blocks() -> dict[str, list[tuple[str, str]]]:
                 if j + 1 < len(blocks) and blocks[j + 1].startswith("**图 "):
                     cap = re.sub(r"^\*\*|\*\*$", "", blocks[j + 1]).strip()
                     j += 1
-                items.append(("fig", path + "\x00" + cap))
+                note = ""
+                if j + 1 < len(blocks) and blocks[j + 1].startswith("注："):
+                    note = blocks[j + 1].replace("\n", "").replace("**", "")
+                    j += 1
+                items.append(("fig", path + "\x00" + cap + "\x00" + note))
                 j += 1
             elif bk.startswith("**表 "):                # 表：题注 + 表体在同一块的下一段
                 cap = re.sub(r"^\*\*|\*\*$", "", bk.split("\n")[0]).strip()
@@ -183,14 +187,56 @@ def pic_para(rid: str, cx: int, cy: int, pid: int, ppr: str) -> str:
     )
 
 
+def fig_block(rid: str, cx: int, cy: int, pid: int, ppr: str, rpr: str,
+              cap: str, note: str, width: int = 8700) -> tuple[str, str]:
+    """图、题注、注合为一个无边框单格表：行 cantSplit，渲染器不会把图与题注拆开。"""
+    r = rpr.replace('<w:sz w:val="21"/>', '<w:sz w:val="18"/>').replace(
+        '<w:szCs w:val="21"/>', '<w:szCs w:val="18"/>')
+    pic = pic_para(rid, cx, cy, pid, ppr)
+    inner = pic.replace("<w:pPr>", '<w:pPr><w:spacing w:after="40"/>', 1)
+    parts = [inner]
+    if cap:
+        parts.append(f'<w:p>{add_ppr(ppr, align="center", after=40)}<w:r>{r}'
+                     f'<w:t xml:space="preserve">{esc(cap)}</w:t></w:r></w:p>')
+    return ('<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:jc w:val="center"/>'
+            '<w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/>'
+            '<w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders>'
+            '<w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="0" w:type="dxa"/>'
+            '<w:bottom w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar>'
+            f'</w:tblPr><w:tblGrid><w:gridCol w:w="{width}"/></w:tblGrid>'
+            f'<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="{width}" '
+            'w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>'
+            + "".join(parts) + '</w:tc></w:tr></w:tbl>',
+            (f'<w:p>{add_ppr(ppr, align="both", after=160)}<w:r>{r}'
+             f'<w:t xml:space="preserve">{esc(note)}</w:t></w:r></w:p>') if note else "")
+
+
 def caption(text: str, ppr: str, rpr: str, after: int = 160, keep: bool = True,
-            page_break: bool = False) -> str:
+            page_break: bool = False, note: str | None = None) -> str:
     """图题/表题：居中、小五号（18 半磅）、段后留白。page_break 时另起一页。"""
     r = rpr.replace('<w:sz w:val="21"/>', '<w:sz w:val="18"/>').replace(
         '<w:szCs w:val="21"/>', '<w:szCs w:val="18"/>')
     p = add_ppr(ppr, align="center", after=after, keep_next=keep)
     brk = (f'<w:p>{add_ppr(ppr, line=20)}<w:r><w:br w:type="page"/></w:r></w:p>'
            if page_break else "")
+    if note:
+        # 题注居中 + 注左对齐，放入无边框单格表（行不可拆），两种渲染器都不会把注甩到下一页
+        r2 = r
+        return brk + (
+            '<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:jc w:val="center"/>'
+            '<w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/>'
+            '<w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders>'
+            '<w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="0" w:type="dxa"/>'
+            '<w:bottom w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar>'
+            '</w:tblPr><w:tblGrid><w:gridCol w:w="8700"/></w:tblGrid>'
+            '<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="8700" w:type="dxa"/>'
+            '<w:vAlign w:val="center"/></w:tcPr>'
+            f'<w:p>{add_ppr(ppr, align="center", after=40)}<w:r>{r}'
+            f'<w:t xml:space="preserve">{esc(text)}</w:t></w:r></w:p>'
+            f'<w:p>{add_ppr(ppr, align="both", after=after)}<w:r>{r2}'
+            f'<w:t xml:space="preserve">{esc(note)}</w:t></w:r></w:p>'
+            '</w:tc></w:tr></w:tbl>'
+        )
     return brk + f'<w:p>{p}<w:r>{r}' \
            f'<w:t xml:space="preserve">{esc(text)}</w:t></w:r></w:p>'
 
@@ -454,14 +500,16 @@ def main() -> None:
             elif kind == "h":
                 out.append(head_para(payload, ppr, rpr))
             elif kind == "fig":
-                rel, cap = payload.split("\x00")
+                rel, cap, note = payload.split("\x00")
                 pid += 1
                 cx, cy = emu(src[rel])
                 tok = f"@@FIG{pid}@@"
-                pending[tok] = pic_para(rid[rel], cx, cy, pid, ppr)
+                blk, note_xml = fig_block(rid[rel], cx, cy, pid, ppr, rpr, cap, note,
+                                          width=usable[r_i] - 40)
+                pending[tok] = blk
                 out.append(para(tok, ppr, rpr))
-                if cap:
-                    out.append(caption(cap, ppr, rpr))
+                if note_xml:
+                    out.append(note_xml)
             elif kind == "note":
                 out.append(note_para(payload, ppr, rpr))
             elif kind == "tbl":
