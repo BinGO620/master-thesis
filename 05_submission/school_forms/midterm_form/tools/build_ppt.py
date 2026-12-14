@@ -204,7 +204,7 @@ def pic(slide, name, x, y, max_w, max_h, halign="left", wide=False):
 
 
 def fig_caption(slide, x, y, w, s):
-    tb(slide, x, y, w, Inches(0.30), s, 14, False, GREY, spacing=1.20)
+    tb(slide, x, y, w, Inches(0.28), s, 14, False, GREY, spacing=1.16)
 
 
 def page_no(slide, n, total):
@@ -313,7 +313,7 @@ def s_cover(prs):
             for r in list(p0.runs)[1:]:
                 r._r.getparent().remove(r._r)
             run = p0.runs[0] if p0.runs else p0.add_run()
-            run.text = "动态场景三维高斯泼溅 SLAM"
+            run.text = "动态场景三维高斯泼溅 SLAM 的"
             p0.line_spacing = 1.30
             p2 = tf.add_paragraph()
             p2.alignment = p0.alignment
@@ -401,27 +401,28 @@ def s_background(prs, total, n):
     by = Inches(4.25)
     bw = (CW - Inches(0.30)) / 2
     # 左：问题量级
-    rect(s, M, by, bw, Inches(2.18), fill=PALE)
-    rect(s, M, by, Pt(3.2), Inches(2.18), fill=C1)
+    bh2 = Inches(2.42)
+    rect(s, M, by, bw, bh2, fill=PALE)
+    rect(s, M, by, Pt(3.2), bh2, fill=C1)
     tb(s, M + Inches(0.25), by + Inches(0.14), bw - Inches(0.5), Inches(0.30),
        "问题量级", 15, True, C1)
     tb(s, M + Inches(0.25), by + Inches(0.52), bw - Inches(0.5), Inches(0.46),
        "86.5 / 147.5 cm", 24, True, C1)
     text_box(s, M + Inches(0.25), by + Inches(1.02), bw - Inches(0.5), Inches(0.92),
-             [[st("未修改基座在 BONN 人群序列上的漂移；静态场景约 ", color=INK),
-               st("1.5 cm", bold=True, color=INK), st("。同一管线误差跳两个数量级，动态内容处理是从实验室到部署的第一道门槛。")]],
+             [[st("未修改基座在 BONN 人群序列 ", color=INK), st("crowd / crowd2", bold=True, color=INK),
+               st(" 上的全轨迹 ATE RMSE（3 种子均值）；动态内容处理是从实验室到部署的第一道门槛。")]],
              size=14, spacing=1.28, gap=0)
     # 右：表示选择
     rx = M + bw + Inches(0.30)
-    rect(s, rx, by, bw, Inches(2.18), fill=PALE_N)
-    rect(s, rx, by, Pt(3.2), Inches(2.18), fill=NAVY)
+    rect(s, rx, by, bw, bh2, fill=PALE_N)
+    rect(s, rx, by, Pt(3.2), bh2, fill=NAVY)
     tb(s, rx + Inches(0.25), by + Inches(0.14), bw - Inches(0.5), Inches(0.30),
        "表示选择：三维高斯泼溅", 15, True, NAVY)
-    text_box(s, rx + Inches(0.25), by + Inches(0.52), bw - Inches(0.5), Inches(1.55),
-             [[st("• ", bold=True, color=NAVY), st("显式基元支持实时光栅化渲染，渲染损失可进入跟踪与建图。")],
-              [st("• ", bold=True, color=NAVY), st("逐基元结构支持插入、剪枝与生命周期管理，动态内容在线增删有落点。")],
+    text_box(s, rx + Inches(0.25), by + Inches(0.50), bw - Inches(0.5), Inches(1.86),
+             [[st("• ", bold=True, color=NAVY), st("显式基元支持实时光栅化，渲染损失可进入跟踪与建图。")],
+              [st("• ", bold=True, color=NAVY), st("逐基元结构支持插入、剪枝与生命周期管理。")],
               [st("• ", bold=True, color=NAVY), st("代价：参数与账本的状态管理上升为系统能力，引出研究内容三。")]],
-             size=14, spacing=1.26, gap=5)
+             size=14, spacing=1.24, gap=4)
     return s
 
 
@@ -447,14 +448,14 @@ def s_related1(prs, total, n):
     s = base(prs, n, total, "国内外研究现状（一）：动态干扰处理与表示建模",
              "四条技术线索的现状与空缺 · 前两条")
     thread_block(s, Inches(1.36), Inches(2.52), "线索一", "动态干扰处理", C1, PALE, [
-        ("二值剔除", "DynaSLAM 用语义分割与多实例跟踪剔除运动像素；掩码出错会一并抹掉真实结构，被剔除区域不再产生地图内容。"),
-        ("不确定性降权", "WildGS-SLAM 用预训练特征构造逐像素不确定性，按马氏距离降权，BONN 上 1.55–3.63 cm；依赖外部大模型与动态类别先验。"),
-        ("免语义几何一致性", "Dy3DGS-SLAM、GGD-SLAM、GARAD-SLAM 改用几何一致性判别；精度普遍低一档，几何判据在动态占比高时失效，且多数工作只处理跟踪入口。作者此前工作 RoGS-SLAM 把剔除改为有下界的降权。"),
+        ("二值剔除", "DynaSLAM 用语义分割与多实例跟踪剔除运动像素 → 掩码出错会一并抹掉真实结构，被剔除区域不再产生地图内容。"),
+        ("加权降权", "WildGS-SLAM 用预训练特征构造逐像素不确定性、按马氏距离降权 → 依赖外部大模型与动态类别先验，换数据集需重新验证。"),
+        ("免语义判别", "Dy3DGS-SLAM、GGD-SLAM 用几何一致性替代类别标签 → 精度普遍低一档，动态占比高时失效；多数工作只处理跟踪入口。"),
     ])
     thread_block(s, Inches(3.98), Inches(2.52), "线索二", "表示方式与动态建模", C2, PALE_G, [
-        ("可微渲染 SLAM", "3DGS 以各向异性基元表示场景；MonoGS、SplaTAM 把位姿与地图放进同一可微渲染循环；Point-SLAM 用神经点云，LiDAR 高斯 SLAM 处理激光点云。"),
-        ("显式动态建模", "MEGA、TC-3DGS 压缩时间维；D2NeRF、Flow-NeRF 将静态与动态场解耦，DynaMoN 处理动态场景中的相机定位。"),
-        ("空缺与本文选择", "显式动态建模在线增量下难同时守住帧率与精度；本文不进入该路线——动态如何表示与观测是否可信是两个层面。"),
+        ("可微渲染 SLAM", "3DGS 以各向异性基元表示场景，MonoGS、SplaTAM 将位姿与地图放进同一可微渲染循环 → 地图成为可优化变量，动态内容也随渲染误差进入位姿与地图。"),
+        ("显式动态建模", "MEGA、TC-3DGS 压缩时间维，D2NeRF、Flow-NeRF 将静态与动态场解耦 → 在线增量下难同时守住帧率与精度。"),
+        ("空缺与本文选择", "本文不进入该路线——动态如何表示与观测是否可信是两个层面。"),
     ])
     return s
 
@@ -463,14 +464,14 @@ def s_related2(prs, total, n):
     s = base(prs, n, total, "国内外研究现状（二）：运行后地图与跨会话状态",
              "四条技术线索的现状与空缺 · 后两条")
     thread_block(s, Inches(1.36), Inches(2.52), "线索三", "运行后地图的压缩与维护", C2, PALE_G, [
-        ("压缩与维护", "HAC 用哈希网格上下文熵模型，Compact 3D 用自组织网格削减基元，CG-SLAM 把紧凑表示前移到运行期；大规模有 StitchGS、DiskChunGS、KiloGS。"),
-        ("动态与大规模", "TC-3DGS、MEGA 处理时间冗余，分块与稀疏化把作业范围推大；但对象仍是已建好的静态或 4D 模型。"),
-        ("空缺", "只处理一张已建好的地图，不分析错误从何而来，也不管这张地图在下一场会话还能不能用。"),
+        ("压缩与维护", "HAC 以哈希网格上下文熵模型压缩静态高斯属性，Compact 3D 以自组织网格削减基元，CG-SLAM 将紧凑表示前移到运行期 → 对象是已建好的静态或 4D 模型。"),
+        ("大规模与时间冗余", "StitchGS、DiskChunGS、KiloGS 面向大范围存取，TC-3DGS、MEGA 处理时间冗余 → 只处理地图本身，不分析错误从何而来。"),
+        ("空缺", "只处理一张已建好的地图，不管这张地图在下一场会话还能不能用。"),
     ])
     thread_block(s, Inches(3.98), Inches(2.52), "线索四", "地图状态的时间连续性", C3, PALE_O, [
-        ("会话内", "lineage 生命周期记录每个高斯的来源与代际，使“何时可以提交、何时应当回收”可审计。"),
-        ("会话间", "传统 SLAM 在路标与位姿图层面做重定位与融合（因子图、iSAM、LT-mapper）；Chain-SLAM、MAGiC-SLAM、OminiMAG-SLAM 对齐高斯子图。"),
-        ("空缺", "默认子图内部逐基元状态自洽，未处理载入时的状态初始化；几何对齐与逐基元状态不能互相替代。"),
+        ("会话内", "lineage 生命周期记录每个高斯的来源与代际，使提交与回收可审计 → 仍是单会话内的状态演化。"),
+        ("会话间", "传统 SLAM 在路标与位姿图层面做重定位与融合（因子图、iSAM、LT-mapper），Chain-SLAM、MAGiC-SLAM 对齐高斯子图 → 默认子图内部逐基元状态自洽，未处理载入时的状态初始化。"),
+        ("空缺", "几何对齐与逐基元状态不能互相替代，此前没有工作同时占据两者。"),
     ])
     return s
 
@@ -569,49 +570,48 @@ def s_c1_problem(prs, total, n):
 
 def s_c1_method(prs, total, n):
     s = base(prs, n, total, "研究内容一 · 方法：可靠性引导的连续降权",
-             "免类别先验 · 只降不升 · 观测永不删除")
+             "免类别先验 · 只降不升 · 权重下界 0.10")
     lw = Inches(6.35)
-    text_box(s, M, Inches(1.40), lw, Inches(1.85), [
+    text_box(s, M, Inches(1.40), lw, Inches(1.80), [
         [st("1 两条流之差　", bold=True, color=C1),
-         st("冻结光流网络给出观测流 f", italic=True), st("obs", size=11, baseline=-25000),
-         st("；当前深度与自运动重投影得到刚体流 f", italic=True), st("static", size=11, baseline=-25000),
-         st("；两者之差衡量观测偏离刚体假设的程度。")],
-        [st("2 稳健归一化　", bold=True, color=C1),
-         st("以本帧分布的中位数与 MAD 归一（地板 2.0 像素），吸收遮挡边界与光流误差；与深度残差线索融合为静态置信度 s。")],
-    ], size=14.5, spacing=1.28, gap=8)
+         st("观测流 f", italic=True), st("obs", size=11, baseline=-25000),
+         st("（冻结光流）与刚体流 f", italic=True), st("static", size=11, baseline=-25000),
+         st("（重投影）之差 a 衡量观测偏离刚体假设；经中位数与 MAD 稳健归一（地板 2.0 像素）。")],
+        [st("2 静态置信度　", bold=True, color=C1),
+         st("光流与深度残差两路线索融合为 s，令 d = 1 − s 为动态分数。")],
+    ], size=14.5, spacing=1.28, gap=7)
 
-    fy = Inches(3.28)
-    rect(s, M, fy, lw, Inches(1.28), fill=PALE)
-    rect(s, M, fy, Pt(3.2), Inches(1.28), fill=C1)
-    text_box(s, M + Inches(0.22), fy + Inches(0.12), lw - Inches(0.44), Inches(1.06), [
-        [st("w", bold=True, italic=True), st("rel", size=12, baseline=-25000), st(" = 1 / (1 + (d/τ)"),
-         st("2", size=12, baseline=30000), st(")")],
+    fy = Inches(3.12)
+    rect(s, M, fy, lw, Inches(1.26), fill=PALE)
+    rect(s, M, fy, Pt(3.2), Inches(1.26), fill=C1)
+    text_box(s, M + Inches(0.22), fy + Inches(0.11), lw - Inches(0.44), Inches(1.06), [
+        [st("w", bold=True, italic=True), st("rel", size=12, baseline=-25000), st(" = max( 1 / (1 + (d/τ)"),
+         st("2", size=12, baseline=30000), st(") , 0.10 )")],
         [st("τ = median(d) + 1.4826·MAD(d) + ε，　d = 1 − s")],
-    ], size=18, spacing=1.25, gap=2)
+    ], size=17, spacing=1.25, gap=2)
 
-    text_box(s, M, Inches(4.72), lw, Inches(1.55), [
+    text_box(s, M, Inches(4.55), lw, Inches(1.72), [
         [st("3 连续降权　", bold=True, color=C1),
-         st("权重取 Cauchy 型，下界 max(w", italic=True), st("rel", size=11, baseline=-25000),
-         st(", 0.10)：一个像素最多被衰减十倍，观测永远不会被移除。")],
-        [st("4 消费与边界　", bold=True, color=C1),
-         st("权重同时进入跟踪残差与候选基元确认；语义掩码是组合配置的可选组件，不单独承担判断。")],
-    ], size=14.5, spacing=1.28, gap=8)
+         st("权重取 Cauchy 型并设下界：连续降权分支不会仅因该权重把观测降为零；组合配置可另用语义掩码。")],
+        [st("4 消费位置　", bold=True, color=C1),
+         st("权重进入跟踪残差与候选基元确认；d/τ = 1 时 w = 0.5，随 d/τ 增大连续下降。")],
+    ], size=14.5, spacing=1.26, gap=7)
 
     rx = M + lw + Inches(0.30)
     rw = SW - M - rx
-    l, t, pw, ph = pic(s, "c1_fig4_weight", rx, Inches(1.44), rw, Inches(2.65))
-    fig_caption(s, rx, t + ph + Inches(0.06), rw,
-                "图：跟踪权重随动态分数 d=1−s 的变化；虚线为二值掩码，实线为连续降权。")
-    text_box(s, rx, Inches(4.66), rw, Inches(1.50), [
-        [st("• ", bold=True, color=C1), st("d = τ 时 w = 0.5；权重随 d 增大连续下降，不截断。")],
-        [st("• ", bold=True, color=C1), st("二值掩码在阈值处直接归零，观测被移除；连续降权保留观测。")],
+    l, t, pw, ph = pic(s, "ppt_c1_weight", rx, Inches(1.44), rw, Inches(2.72))
+    fig_caption(s, rx, t + ph + Inches(0.05), rw,
+                "图：权重随归一化动态分数 d/τ 的变化；虚线为二值掩码。")
+    text_box(s, rx, Inches(4.68), rw, Inches(1.48), [
+        [st("• ", bold=True, color=C1), st("连续降权在 d/τ=1 处为 0.5，下界 0.10（最多衰减十倍）。")],
+        [st("• ", bold=True, color=C1), st("二值掩码过阈值直接归零；连续降权分支自身不删观测。")],
         [st("• ", bold=True, color=C1), st("语义掩码（可选）与连续可靠性权重是两条独立通路。")],
-    ], size=14, spacing=1.26, gap=6)
+    ], size=14, spacing=1.24, gap=5)
     return s
 
 
 def s_c1_result(prs, total, n):
-    s = base(prs, n, total, "研究内容一 · 实验结果：动态观测不再直接计入位姿",
+    s = base(prs, n, total, "研究内容一 · 实验结果：可靠性加权改善动态场景跟踪精度",
              "BONN 动态数据集 · 全轨迹 ATE RMSE（cm）· 3 种子均值 · 同一复现协议")
     data = [
         ["方法", "crowd", "crowd2", "mv_no_box", "person_tracking2"],
@@ -742,28 +742,27 @@ def s_c2_method(prs, total, n):
 
 
 def s_c2_result(prs, total, n):
-    s = base(prs, n, total, "研究内容二 · 实验结果：压缩工作点与离线修复",
+    s = base(prs, n, total, "研究内容二 · 实验结果：6 倍近无损，15 倍激进",
              "42 张地图 · 7 条 BONN 序列 · 3 种子均值 · 码率与渲染质量权衡")
-    l, t, pw, ph = pic(s, "c2_fig2_rd", M, Inches(1.42), Inches(7.05), Inches(3.05))
-    fig_caption(s, M, t + ph + Inches(0.06), Inches(7.05),
-                "图：七条 BONN 序列率失真曲线；实线为基线臂，虚线为最终臂。")
+    l, t, pw, ph = pic(s, "ppt_c2_rd", M, Inches(1.42), Inches(7.05), Inches(2.90))
+    fig_caption(s, M, t + ph + Inches(0.04), Inches(7.05),
+                "图：速率失真曲线（全图 PSNR）；实线基线臂、虚线最终臂。")
     rx = M + Inches(7.35)
     rw = SW - M - rx
     stats = [
         ("5.96×", "近无损工作点", "ΔPSNR −0.01 dB"),
-        ("8.77×", "中等工作点", "ΔPSNR −0.06 dB"),
         ("15.11×", "激进工作点", "ΔPSNR −0.64 dB"),
     ]
     for i, (big, name, sub) in enumerate(stats):
-        yy = Inches(1.50) + i * Inches(0.76)
-        tb(s, rx, yy, Inches(1.45), Inches(0.46), big, 24, True, C2)
-        tb(s, rx + Inches(1.52), yy + Inches(0.02), rw - Inches(1.52), Inches(0.28),
-           name, 14.5, True, INK)
-        tb(s, rx + Inches(1.52), yy + Inches(0.32), rw - Inches(1.52), Inches(0.26),
+        yy = Inches(1.52) + i * Inches(1.00)
+        tb(s, rx, yy, Inches(1.55), Inches(0.50), big, 26, True, C2)
+        tb(s, rx + Inches(1.62), yy + Inches(0.03), rw - Inches(1.62), Inches(0.30),
+           name, 15, True, INK)
+        tb(s, rx + Inches(1.62), yy + Inches(0.36), rw - Inches(1.62), Inches(0.28),
            sub, 14, False, GREY)
-    tb(s, rx, Inches(3.92), rw, Inches(0.60),
-       "无损通用压缩器上限 1.62×；学习型压缩器相对本文近无损点的额外收益 <10%。",
-       14, False, INK, spacing=1.24)
+    tb(s, rx, Inches(3.60), rw, Inches(1.10),
+       "学习型压缩器相对近无损点的额外收益 <10%；无损通用压缩上限 1.62×。",
+       14, False, INK, spacing=1.26)
     band(s, Inches(4.98), Inches(1.58), fill=PALE_G, accent=C2)
     text_box(s, M + Inches(0.25), Inches(5.08), CW - Inches(0.45), Inches(1.40), [
         [st("反动态代价　", bold=True, color=C2),
@@ -790,7 +789,7 @@ def s_c2_conclusion(prs, total, n):
         [st("• ", bold=True, color=C2), st("收益来源　", bold=True),
          st("渲染字段的量化方式；无学习参数的均匀量化 + zlib 拿到大部分收益，学习型额外收益 <10%。")],
         [st("• ", bold=True, color=C2), st("修复的保护　", bold=True),
-         st("静态层冻结与生命周期管理缺一不可：两者同时去掉，静态区掉 11.7–16.7 dB，图层规模涨到约 100 倍。")],
+         st("静态层冻结与生命周期管理是离线修复方案中的重要保护措施：两者同时去掉，静态区掉 11.7–16.7 dB，图层规模涨到约 100 倍。")],
         [st("• ", bold=True, color=C2), st("保留率　", bold=True),
          st("被抹除区域的动态基元保留率：无运动组 0.80–0.93，冻结组 0.10–0.39——大半渲染质量靠几何保留挽回。")],
     ], size=14, spacing=1.24, gap=7)
@@ -837,13 +836,13 @@ def s_c3_method(prs, total, n):
     lw = Inches(6.65)
     text_box(s, M, Inches(1.40), lw, Inches(4.95), [
         [st("1 状态一致性（使能条件）　", bold=True, color=C3),
-         st("参数张量、账本张量、优化器统计量三族基数在任意时刻相等；追加、收缩、载入三条路径同一规则；运行期校验加负对照回归。不作为贡献。")],
+         st("参数、账本、优化器统计量三族基数在任意时刻相等；追加、收缩、载入三条路径同一规则；运行期校验加负对照回归。不作为贡献。")],
         [st("2 坐标修正　", bold=True, color=C3),
-         st("载入时对每个基元施加单个刚体变换，作用于位置与朝向；不透明度、尺度与生命周期账本不随位姿变化。")],
+         st("载入时对每个基元施加单个刚体变换，作用于位置与朝向；不透明度、尺度与账本不随位姿变化。")],
         [st("3 变换来源　", bold=True, color=C3),
-         st("只用公开量：官方 sensor-to-metric 矩阵、固定轴映射矩阵、每会话首帧真值位姿；不拟合系统估计轨迹，不针对测试序列优化。")],
+         st("只用公开量：官方 sensor-to-metric 矩阵、固定轴映射矩阵、每会话首帧真值位姿；不拟合估计轨迹。")],
         [st("4 输入条件　", bold=True, color=C3),
-         st("每会话一个首帧真值位姿是真实输入要求，协议不是纯在线定位方法；当前配置为零阶球谐，旋转朝向与旋转位置严格等价。")],
+         st("每会话一个首帧真值位姿是真实输入要求，协议不是纯在线定位；当前配置为零阶球谐。")],
         [st("5 载入协议　", bold=True, color=C3),
          st("变换后按一等几何体接纳：锚定当前关键帧、观测清零、无谱系、优化器重建。")],
     ], size=14, spacing=1.26, gap=8)
@@ -873,19 +872,16 @@ def s_c3_method(prs, total, n):
 def s_c3_result(prs, total, n):
     s = base(prs, n, total, "研究内容三 · 实验结果：未修正的代价与有界残余",
              "Bonn RGB-D Dynamic 同一房间 · 三对会话 · 自建 / 修正 / 未修正三臂 · 跑满 854 帧")
-    l, t, pw, ph = pic(s, "c3_fig2_necessity", M, Inches(1.42), Inches(5.25), Inches(3.00),
-                       wide=True)
-    fig_caption(s, M, t + ph + Inches(0.06), Inches(5.25),
-                "图：三对会话上三个臂的 ATE；柱高为种子均值，括号内为所需旋转。")
+    l, t, pw, ph = pic(s, "ppt_c3_necessity", M, Inches(1.42), Inches(5.25), Inches(2.90))
+    fig_caption(s, M, t + ph + Inches(0.04), Inches(5.25),
+                "图：三臂 ATE；柱高为种子均值，括号内为所需旋转。")
     rx = M + Inches(5.60)
     rw = SW - M - rx
     text_box(s, rx, Inches(1.44), rw, Inches(3.45), [
         [st("• ", bold=True, color=C3), st("未修正的代价　", bold=True),
-         st("三个配对未修正比修正高 1.18–1.46 cm（所需旋转 10.6°–44.1°）；接管跑完全程不报错，失败是静默的。")],
+         st("三个配对未修正比修正高 1.18–1.46 cm（所需旋转 10.6°–44.1°）；跑完全程不报错，失败是静默的。")],
         [st("• ", bold=True, color=C3), st("修正后的残余　", bold=True),
-         st("crowd3 上 0.13–0.15 cm，与自建参考的种子极差同量级（1.1–1.3 倍）。")],
-        [st("• ", bold=True, color=C3), st("crowd 会话　", bold=True),
-         st("残余逐种子变号，被自建自身的种子极差淹没，不可分辨。")],
+         st("crowd3 上 0.13–0.15 cm，与自建参考的种子极差同量级；crowd 上逐种子变号、不可分辨。")],
         [st("• ", bold=True, color=C3), st("重叠　", bold=True),
          st("crowd3 内重叠 83.6% → 28.6%，修正接管 ATE 仅变化 0.0012 cm，只报告未检出额外退化。")],
     ], size=14, spacing=1.24, gap=7)
