@@ -108,7 +108,7 @@ def arrow(ax, p, q, color=EDGE, ls="-", lw=1.0, style="-|>", ms=9, z=1):
 # 图 1  三项研究内容在系统中的位置
 # =====================================================================
 def fig1_overview():
-    fig, ax = plt.subplots(figsize=(W, 2.95))
+    fig, ax = plt.subplots(figsize=(W, 2.55))
     ax.set_xlim(0, 10.0); ax.set_ylim(0, 6.4); ax.axis("off")
     stages = [("RGB-D\n输入", GREY, 0.10), ("跟踪\n可靠性加权", BLUE, 1.92),
               ("高斯地图\n在线生长", GREY, 3.74), ("运行后地图\n压缩 · 修复", GREEN, 5.56),
@@ -196,8 +196,12 @@ def fig3_factorial():
                error_kw=dict(lw=0.55, ecolor="#555555"))
     ax.set_xticks(x); ax.set_xticklabels([seq_label[s] for s in seqs])
     ax.set_xlabel("序列"); ax.set_ylabel("ATE RMSE (cm)"); ax.set_ylim(0, 62)
-    ax.legend(ncol=4, loc="lower center", bbox_to_anchor=(0.5, 1.005), frameon=False,
-              handlelength=0.9, columnspacing=1.0, fontsize=7.5)
+    # 8 项图例分两行各 4 项：matplotlib 默认按列填充，这里把句柄重排成按行读的顺序
+    h, l = ax.get_legend_handles_labels()
+    order = [0, 4, 1, 5, 2, 6, 3, 7]
+    ax.legend([h[i] for i in order], [l[i] for i in order], ncol=4, loc="lower center",
+              bbox_to_anchor=(0.5, 1.005), frameon=False, handlelength=0.9,
+              columnspacing=1.0, fontsize=7.5)
     ax.grid(axis="y", alpha=0.22, lw=0.5); ax.set_axisbelow(True)
     save(fig, "c1_fig2_factorial")
 
@@ -424,9 +428,9 @@ def fig10_lineage():
         root = cc["LOADED-root"]["frac_of_final"] * 100
         return root, root + cc["LOADED-desc"]["frac_of_final"] * 100
 
-    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(W, 2.55),
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(W, 2.30),
                                   gridspec_kw={"width_ratios": [1.25, 1], "wspace": 0.34})
-    fig.subplots_adjust(left=0.10, right=0.985, top=0.88, bottom=0.17)
+    fig.subplots_adjust(left=0.10, right=0.985, top=0.86, bottom=0.19)
     fig._manual_layout = True           # save() 里跳过 tight_layout
     x = np.arange(len(runs))
     roots = [shares(d)[0] for _, d in runs]
