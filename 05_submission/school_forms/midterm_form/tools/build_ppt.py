@@ -319,7 +319,7 @@ def s_cover(prs):
             p2.alignment = p0.alignment
             p2.line_spacing = 1.30
             r2 = p2.add_run()
-            r2.text = "鲁棒跟踪、地图压缩与跨会话复用研究"
+            r2.text = "鲁棒跟踪、地图维护与复用研究"
             for r in (run, r2):
                 r.font.size = Pt(30)
                 r.font.bold = True
