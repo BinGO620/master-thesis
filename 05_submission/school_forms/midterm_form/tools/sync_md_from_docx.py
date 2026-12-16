@@ -20,7 +20,7 @@ A = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
 R = '{http://schemas.openxmlformats.org/officeDocument/2006/relationships}'
 
 HERE = Path(__file__).resolve().parent.parent
-DOCX = HERE / "研究生学位论文中期检查报告_2026-12-15_已填写.docx"
+DOCX = HERE / "陈彬-中期检查报告.docx"
 MD = HERE / "midterm_check_report.md"
 
 
