@@ -30,7 +30,7 @@
 泼溅以显式基元表示场景，但逐基元参数迭代与在线生长使不可信观测直接沉淀为地图误差。现有方法
 多以语义分割或几何判据对动态观测作二值剔除，少数采用连续降权但依赖外部特征先验；
 硬剔除一旦误判便不可恢复，外部先验又受制于类别或域分布。
-留存的地图缺少错误来源分析，跨会话复用时又没有状态初始化规范。为此，本文把动态场景的
+留存的地图缺少错误来源分析，多会话（跨会话）地图复用与接管时又没有状态初始化规范。为此，本文把动态场景的
 高斯地图视为同一对象在成形之前、成形之后与被复用三个时刻上的处理，相应提出三层机制。
 观测层以光流与刚体流的不一致构造逐像素静态置信度，经稳健归一化与有下界的柯西降权进入
 跟踪残差与候选确认（新基元的准入判定），权重只降不升、永不移除，掩码误判不会抹除真实结构。地图层把运行后的地图
@@ -51,7 +51,7 @@
 状态三个可分别检验的部分，并为每一部分给出机制、证据与适用边界。
 
 \vspace{1\baselineskip}
-\keywords{动态场景同时定位与建图；三维高斯泼溅；可靠性加权；地图压缩；跨会话地图接管}
+\keywords{动态SLAM；三维高斯泼溅；可靠性加权；地图压缩；多会话地图复用}
 
 \newpage
 
@@ -63,49 +63,36 @@
 
 \vspace{1\baselineskip}
 
-Dynamic-scene SLAM must maintain pose and reconstruction under non-rigid
-motion. 3D Gaussian splatting represents scenes with explicit
-primitives, but per-primitive updates and online growth turn untrustworthy
-observations into map error. Most existing methods remove dynamic
-observations binary-wise via segmentation or a geometric criterion; a minority
-use continuous down-weighting based on external feature priors. A hard
-rejection is unrecoverable once it errs, and an external prior is bounded by the
-category or domain distribution. The retained map is rarely analysed for error
-provenance, and no rule governs its state on reuse.
+Dynamic-scene SLAM must track and reconstruct under non-rigid motion. 3D
+Gaussian splatting uses explicit primitives, but online growth turns
+untrustworthy observations into map error. Existing methods mostly remove
+dynamic observations binary-wise; a few down-weight with external priors.
+Hard rejection is unrecoverable, and external priors are bounded by category
+or domain. The retained map is rarely analysed for error provenance, and no
+rule governs its state during multi-session (cross-session) map reuse and
+takeover.
 This thesis treats one Gaussian map at three moments, before formation, after
-formation and on reuse, and proposes three layers. The observation layer derives static
-confidence per pixel from the disagreement between optical flow and rigid-body
-flow, normalises it robustly, applies a floored Cauchy down-weight, and feeds it
-to tracking residuals and candidate confirmation;
-the weight only decreases and never removes an observation, so an erroneous mask
-cannot erase real structure. The map layer provides three training-free
-compression points and an offline repair operator. The state layer splits
-cross-session takeover into a state failure and a frame failure. A lifecycle
-consistency contract, which keeps parameter tensors, the ledger and optimiser
-statistics at equal entry counts along the append, shrink and load paths, first
-makes a loaded map indistinguishable from a natively grown one downstream; it
-serves as an enabling condition rather than a contribution. A rigid transform
-computed from published quantities and one first-frame pose per session then
-places the map in the new session's frame, and the residual that survives the
-correction is measured.
+formation and on reuse, in three layers. The observation layer derives static
+confidence per pixel from optical and rigid-body flow disagreement, applies a
+floored Cauchy down-weight to tracking and candidate confirmation, and never
+removes observations, so an erroneous mask cannot erase real structure. The map
+layer gives three training-free compression points and an offline repair operator.
+The state layer splits cross-session takeover into state and frame failures. A
+lifecycle consistency contract keeps parameters, ledger and optimiser statistics
+equal along append, shrink and load; it is only an enabling condition. A rigid
+transform from published quantities and one first-frame pose per session places
+the map in the new frame, and the residual is measured.
+Experiments cover eighteen sequences and eleven reproduced systems, with one
+hundred and twenty preregistered ablations. On crowd sequences, trajectory error
+falls from 86.5 and 147.5 cm to 2.3 and 2.2 cm, about 38 and 67 times;
+compression at 8.77 times loses 0.06 dB in full-image PSNR; erased dynamic
+content adds 17.9 to 22.2 dB of dynamic-region PSNR, and offline repair passes
+all twenty-one gates. Cross-session takeover over three pairings completes with
+zero consistency-check triggers; omitting frame correction costs 1.18 to 1.46 cm,
+growing with rotation; after correction the residual on crowd3 is 0.13 to 0.15 cm,
+the same order as reference seed spread, with no detectable increase as overlap
+falls from 83.6\% to 28.6\%; loaded lineage accounts for 43.5\% to 46.5\% of
+the map while loaded roots stay below 0.5\%. A dynamic-scene Gaussian map
+can therefore be trusted once trust is split into inputs, form and state.
 
-The experiments cover eighteen sequences and eleven reproduced systems, with
-one hundred and twenty preregistered ablations. On the crowd sequences the
-trajectory error falls from 86.5 and 147.5 cm to 2.3 and 2.2 cm, by factors of
-about 38 and 67; compression at 8.77 times loses 0.06 dB in full-image PSNR; the
-erased dynamic content adds 17.9 to 22.2 dB of dynamic-region PSNR on a frozen
-map, and offline repair passes all twenty-one preregistered gates. On the
-cross-session side, takeover runs over three pairings complete with zero
-consistency-check triggers; omitting the frame correction costs 1.18 to 1.46 cm
-and grows with the required rotation; after correction the residual on crowd3 is
-0.13 to 0.15 cm, of the same order as the reference's own seed spread and without
-a detectable increase as overlap falls from 83.6% to 28.6%; loaded lineage
-accounts for 43.5% to 46.5% of the final map while loaded primitives surviving as
-roots stay below 0.5%.
-
-These results show that a Gaussian map of a dynamic scene can be trusted once
-trust is split into inputs, form and state, each with its own mechanism and
-boundary, and that a session boundary adds a bounded cost rather than an
-obstacle.
-
-\keywordsen{Dynamic SLAM; 3D Gaussian splatting; reliability weighting; map compression; cross-session map takeover}
+\keywordsen{Dynamic SLAM; 3D Gaussian Splatting; Reliability Weighting; Map Compression; Multi-Session Map Reuse}
