@@ -24,14 +24,20 @@
 %   楷体     KaiTi  → AR PL UKai        → FandolKai
 %   西文     Times New Roman → TeX Gyre Termes（与 Times 度量兼容）→ Latin Modern
 %
-% ⚠ 换了字体，行宽和页数会变。定稿排版必须用真正的 SimSun/SimHei/Times New Roman
-%    再排一次，或者在装了这些字体的机器上编译。当前字体只用于写作阶段的版面预览。
+% ⚠ 换了字体，行宽和页数会变。本机 ~/.fonts/ 已装 SimSun/SimHei/KaiTi/Times New Roman
+%    （2026-12-17），编译自动采用真字体；在缺少这些字体的机器上仍需回退预览。
 \RequirePackage{fontspec}
 
+% zhsong 是 \songti 实际调用的字族（ctex 默认字体集把它绑定到 FandolSong）。
+% 只设 \CJKmainfont 的话，封面、页眉、题注、目录等显式写 \songti 的地方仍会用
+% FandolSong；2026-12-17 补上同一优先级下的 zhsong，使全文宋体一致。
 \IfFontExistsTF{SimSun}
-  {\setCJKmainfont{SimSun}[BoldFont=SimHei, ItalicFont=KaiTi]}
+  {\setCJKmainfont{SimSun}[BoldFont=SimHei, ItalicFont=KaiTi]
+   \setCJKfamilyfont{zhsong}{SimSun}[BoldFont=SimHei, ItalicFont=KaiTi]}
   {\IfFontExistsTF{NotoSerifCJKsc-Regular}
      {\setCJKmainfont{NotoSerifCJKsc-Regular}[
+        BoldFont=NotoSerifCJKsc-Bold, ItalicFont=NotoSerifCJKsc-Regular]
+      \setCJKfamilyfont{zhsong}{NotoSerifCJKsc-Regular}[
         BoldFont=NotoSerifCJKsc-Bold, ItalicFont=NotoSerifCJKsc-Regular]}
      {\setCJKmainfont{FandolSong}[BoldFont=FandolHei, ItalicFont=FandolKai]}}
 

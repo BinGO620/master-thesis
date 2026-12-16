@@ -17,7 +17,7 @@
 
 | 项 | 数值 |
 |---|---|
-| 页数 | 98 页（A4） |
+| 页数 | 99 页（A4，真实字体 SimSun/SimHei/KaiTi/Times New Roman） |
 | 正文 | 约 4.9 万汉字（`check_style.py` 口径 48,885 字） |
 | 图 | 17 张 |
 | 表 | 24 张 |
@@ -131,8 +131,9 @@ cd 01_small_papers/MMM2027/paper_rev1_camera_ready && \
 ```
 
 `tectonic` 与 `pandoc` 不在 PATH，路径为 `/data/conda_envs/tex/bin/`。
-本机没有 SimSun / SimHei / Times New Roman，样式回退到 Noto CJK 与 Latin Modern；
-**这些是预览字体，定稿须在 Windows 用真字体再排一次**，否则行宽与页数都会变。
+本机 `~/.fonts/` 已装 SimSun（`simsun.ttc`）、SimHei（`SimHei.ttf`）、KaiTi（`simkai.ttf`）
+与 Times New Roman，编译自动采用这些真字体；`ujnthsis.sty` 的 zhsong 字族也已指向
+SimSun，封面、页眉、题注、目录等显式 `\songti` 处不再回退 FandolSong。
 
 ## 提交约定
 

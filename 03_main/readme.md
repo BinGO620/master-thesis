@@ -22,7 +22,7 @@
 
 ## 当前状态
 
-六章全部成文并已定稿打磨：**98 页、17 图、24 表、77 条参考文献（零僵尸条目）**、
+六章全部成文并已定稿打磨：**99 页（真实字体）、17 图、24 表、77 条参考文献（零僵尸条目）**、
 正文约 4.9 万汉字（`check_style.py` 口径 48,885 字）。编译零 error、零 undefined
 引用、零 overfull box。第 5 章按 2026-12-13 新主线重写（坐标修正与代价界）。
 版本归档见 `../05_submission/builds/INDEX.md`：一版一行（版本/tag/日期/提交/页数/改了什么），
@@ -49,6 +49,5 @@ python3 tools/check_style.py chapters/     # 写作风格自检（标点/套话/
 ## 环境
 
 - 编译器：`/data/conda_envs/tex/bin/tectonic`（0.17.0，xelatex 系，中文可用）
-- 字体：本机没有 SimSun/SimHei/Times New Roman，样式会自动回退到
-  Noto Serif/Sans CJK SC 与 Latin Modern。**版面预览用，定稿排版要用真字体再排一次。**
+- 字体：`~/.fonts/` 已装 SimSun、SimHei、KaiTi 与 Times New Roman，编译自动使用真字体。
 - 导出 docx：`./tools/to_docx.sh`（含质量门：图必须是 PNG、交叉引用不留 `??`、不残留 LaTeX 命令）
