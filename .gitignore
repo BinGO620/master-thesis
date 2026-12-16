@@ -47,5 +47,5 @@ __pycache__/
 01_small_papers/MMM2027/figure_src/*.png
 01_small_papers/MMM2027/figure_src/*.svg
 
-# ---- Word 填表中间目录（fill_form.py 每次重建）----
+# ---- Word 填表中间目录（历史工具遗留，当前不参与版本管理）----
 05_submission/school_forms/midterm_form/_docx_build/

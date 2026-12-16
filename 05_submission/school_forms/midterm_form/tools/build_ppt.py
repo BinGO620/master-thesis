@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """中期检查汇报 PPT —— 基于《1-济南大学PPT模板.pptx》重排（27 页）。
 
-内容依据：中期检查报告 v3.6（midterm_check_report.md）与学位论文 ch1–ch5。
+内容依据：中期检查报告（陈彬-中期检查报告.docx）与学位论文 ch1–ch5。
 版式依据：学院模板的页头菱形、右上校徽、底部校训、角落几何装饰、OPPOSans R。
 """
 from __future__ import annotations
