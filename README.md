@@ -139,10 +139,10 @@ SimSun，封面、页眉、题注、目录等显式 `\songti` 处不再回退 Fa
 中期检查报告等 docx 的 PDF 导出用 `wps2pdf`（WPS RPC 无界面转换，版式以 WPS 为准）：
 
 ```bash
-/home/cb/bin/wps2pdf 05_submission/school_forms/midterm_form/陈彬-中期检查报告.docx -o /tmp/out
+wps2pdf 05_submission/school_forms/midterm_form/陈彬-中期检查报告.docx -o /tmp/out
 ```
 
-安装位置、依赖与踩坑记录见 `/home/cb/tools/wps2pdf/README.md`。
+安装位置、依赖与踩坑记录见 `/data/tools/wps2pdf/README.md`。
 
 ## 提交约定
 
