@@ -99,5 +99,5 @@ cd <发布仓> && pytest tests/ -q                           # 该仓门禁基�
 ## master-thesis 备注
 
 大论文 `03_main/`（LaTeX，99 页，真字体）；中期检查报告只维护 Word
-`05_submission/school_forms/midterm_form/陈彬-中期检查报告.docx`（md 内容稿已退役），
+`05_submission/school_forms/midterm_form/陈彬-中期检查报告.doc`（学校官方 .doc 模板版；md 内容稿已退役），
 docx→PDF 用 `wps2pdf`（`/data/tools/wps2pdf/README.md`）。
