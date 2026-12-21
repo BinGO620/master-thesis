@@ -26,7 +26,7 @@
 正文约 4.9 万汉字（`check_style.py` 口径 48,885 字）。编译零 error、零 undefined
 引用、零 overfull box。第 5 章按 2026-12-13 新主线重写（坐标修正与代价界）。
 版本归档见 `../05_submission/builds/INDEX.md`：一版一行（版本/tag/日期/提交/页数/改了什么），
-内容在 git tag 里。看某版 `git worktree add /tmp/x thesis-v008`，比较两版用 `git diff`。
+内容在 git tag 里。看某版 `git worktree add /tmp/x thesis-v010`，比较两版用 `git diff`。
 
 ## 常用命令
 

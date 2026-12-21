@@ -30,8 +30,8 @@
 泼溅以显式基元表示场景，但逐基元参数迭代与在线生长使不可信观测直接沉淀为地图误差。现有方法
 多以语义分割或几何判据对动态观测作二值剔除，少数采用连续降权但依赖外部特征先验；
 硬剔除一旦误判便不可恢复，外部先验又受制于类别或域分布。
-留存的地图缺少错误来源分析，多会话（跨会话）地图复用与接管时又没有状态初始化规范。为此，本文把动态场景的
-高斯地图视为同一对象在成形之前、成形之后与被复用三个时刻上的处理，相应提出三层机制。
+留存的地图缺少错误来源分析，多会话（跨会话）地图复用与接管时又没有状态初始化规范。为此，本文按可靠构建与复用两个阶段，
+把动态场景的高斯地图视为同一对象在成形之前、成形之后与被复用三个时刻上的处理，相应提出三层机制。
 观测层以光流与刚体流的不一致构造逐像素静态置信度，经稳健归一化与有下界的柯西降权进入
 跟踪残差与候选确认（新基元的准入判定），权重只降不升、永不移除，掩码误判不会抹除真实结构。地图层把运行后的地图
 作为独立对象，给出三个免训练压缩工作点与一个离线动态修复算子。状态层把跨会话接管拆成
@@ -71,8 +71,9 @@ Hard rejection is unrecoverable, and external priors are bounded by category
 or domain. The retained map is rarely analysed for error provenance, and no
 rule governs its state during multi-session (cross-session) map reuse and
 takeover.
-This thesis treats one Gaussian map at three moments, before formation, after
-formation and on reuse, in three layers. The observation layer derives static
+Organised as reliable construction and reuse, this thesis treats one Gaussian
+map at three moments, before formation, after formation and on reuse, in three
+layers. The observation layer derives static
 confidence per pixel from optical and rigid-body flow disagreement, applies a
 floored Cauchy down-weight to tracking and candidate confirmation, and never
 removes observations, so an erroneous mask cannot erase real structure. The map

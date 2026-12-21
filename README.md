@@ -2,8 +2,8 @@
 
 硕士学位论文写作区 + 论文史档案。
 
-**《动态场景三维高斯泼溅 SLAM 的鲁棒跟踪、地图维护与复用研究》**
-（2026-12-16 与中期检查报告 v3.15 栏①一致；系统改题申请待提交，见文末「待决」）
+**《面向动态场景的三维高斯泼溅 SLAM 地图可靠构建与复用研究》**
+（2026-12-21 题目定稿；系统改题申请待提交，中期报告 Word 待同步新题目，见文末「待决」）
 
 ## 项目定位与约束
 
@@ -13,7 +13,7 @@
 - 禁止在开头、中间、结尾反复重申同一论述，不为「严谨」做公式化重复。
 - 会议论文不直接搬入大论文（改写纪律见 `03_main/OUTLINE.md` 六）。
 
-## 当前状态（2026-12-13，v009 待封）
+## 当前状态（2026-12-21，v010）
 
 | 项 | 数值 |
 |---|---|
@@ -24,8 +24,8 @@
 | 参考文献 | 77 条，**全部被正文引用**（零僵尸条目） |
 | 编译 | 零 error、零 undefined 引用、**零 overfull box**、bibtex 零 warning |
 | 交付物 | `03_main/build/main.pdf`、`03_main/build/thesis.docx`（质量门通过） |
-| 版本归档 | git tag `thesis-v001`…`thesis-v008` + `05_submission/builds/INDEX.md`（一版一行）。看某版用 `git worktree add /tmp/x thesis-vNNN`，比较两版用 `git diff thesis-vA thesis-vB -- 03_main/` |
-| 进度 | 题目定稿、致谢定稿、附录整理（v006）；目录学术化（v007）；英文扉页与封面字段对齐官方模板、声明合并同页、第 5 章冒号密度返工（v008） |
+| 版本归档 | git tag `thesis-v001`…`thesis-v010` + `05_submission/builds/INDEX.md`（一版一行）。看某版用 `git worktree add /tmp/x thesis-vNNN`，比较两版用 `git diff thesis-vA thesis-vB -- 03_main/` |
+| 进度 | 题目定稿、致谢定稿、附录整理（v006）；目录学术化（v007）；英文扉页与封面字段对齐官方模板、声明合并同页、第 5 章冒号密度返工（v008）；题目改为「面向动态场景的三维高斯泼溅 SLAM 地图可靠构建与复用研究」，绪论与摘要同步「可靠构建与复用」口径（v010） |
 
 ## 三项研究内容 ↔ 四个代码仓
 
@@ -175,8 +175,8 @@ LaTeX 的 `aux/log/blg/out/toc`、`build/`、`__pycache__`、`figure_src/` 下 m
 
 | 事项 | 现状 |
 |---|---|
-| **题目变更流程** | 已定稿为「动态场景三维高斯泼溅 SLAM 的鲁棒跟踪、地图维护与复用研究」，与开题题目**不同**。中期报告 v3.15 栏①已一致；系统改题申请待提交（题名/英文题名/5 个关键词/修改原因已定） |
-| **英文扉页** | 已按官方模板补出整页（`03_main/frontmatter/en_title.tex`，九个段落齐全）。英文题目已按 v3.15 定稿为 *Research on Robust Tracking, Map Maintenance and Reuse for 3D Gaussian Splatting SLAM in Dynamic Scenes* |
+| **题目变更流程** | 已定稿为「面向动态场景的三维高斯泼溅 SLAM 地图可靠构建与复用研究」，与开题题目**不同**。中期报告 Word 仍为旧题名，待作者在 Word 中同步栏① 题目、栏③ 变更原因末句与栏⑤ 方向表述；系统改题申请待提交（英文题名：*Research on Reliable Map Construction and Reuse for 3D Gaussian Splatting SLAM in Dynamic Scenes*；5 个关键词不变） |
+| **英文扉页** | 已按官方模板补出整页（`03_main/frontmatter/en_title.tex`，九个段落齐全）。英文题目已按 2026-12-21 新题名改为 *Research on Reliable Map Construction and Reuse for 3D Gaussian Splatting SLAM in Dynamic Scenes* |
 | **封面三个空值** | 分类号、合作导师、答辩时间留空，集中在 `cover.tex` 文件头的 `\newcommand`；填值后中文封面与英文扉页同步生效 |
 | **Word 套模板** | `thesis.docx` 是 pandoc 转换稿，须在 Word 里套官方模板、更新目录、核对公式与图表编号 |
 | **签名与查重** | 声明页签名、导师签字、正式查重、答辩申请，均属学校流程 |
