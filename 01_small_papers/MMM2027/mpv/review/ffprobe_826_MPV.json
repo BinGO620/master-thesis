@@ -1,0 +1,31 @@
+{
+  "file": "/data/master-thesis/01_small_papers/MMM2027/mpv/out/826_MPV.mp4",
+  "mode": "final",
+  "duration_s": 131.862,
+  "size_mb": 23.78,
+  "video": {
+    "codec": "h264",
+    "width": 1920,
+    "height": 1080,
+    "pix_fmt": "yuv420p",
+    "fps": "30/1",
+    "nb_frames": "3955"
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": "48000",
+    "channels": 1
+  },
+  "faststart": true,
+  "checks": {
+    "duration_90_140": true,
+    "1920x1080": true,
+    "h264": true,
+    "pix_fmt_yuv420p": true,
+    "fps_30": true,
+    "faststart_moov_before_mdat": true,
+    "has_audio": true,
+    "audio_aac_48k": true
+  },
+  "all_pass": true
+}
