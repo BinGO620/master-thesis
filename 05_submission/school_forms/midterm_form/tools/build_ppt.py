@@ -313,13 +313,13 @@ def s_cover(prs):
             for r in list(p0.runs)[1:]:
                 r._r.getparent().remove(r._r)
             run = p0.runs[0] if p0.runs else p0.add_run()
-            run.text = "动态场景三维高斯泼溅 SLAM 的"
+            run.text = "面向动态场景的三维高斯泼溅 SLAM"
             p0.line_spacing = 1.30
             p2 = tf.add_paragraph()
             p2.alignment = p0.alignment
             p2.line_spacing = 1.30
             r2 = p2.add_run()
-            r2.text = "鲁棒跟踪、地图维护与复用研究"
+            r2.text = "地图可靠构建与复用研究"
             for r in (run, r2):
                 r.font.size = Pt(30)
                 r.font.bold = True
