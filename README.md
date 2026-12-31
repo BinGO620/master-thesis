@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|
 | 第 3 章 | 动态场景下的可靠性引导观测处理 | 观测层 | MMM 2027 | **已录用**（camera-ready 已交付） | [RoGS-SLAM](https://github.com/BinGO620/RoGS-SLAM) |
 | 第 4 章 | 动态场景高斯地图的表示、压缩与离线修复 | 地图层 | CVM 2027 | **在投** | [RoGS-Map](https://github.com/BinGO620/RoGS-Map) |
-| 第 5 章 | 跨会话地图接管的坐标修正与代价界 | 状态层 | MVA（主选） | **新稿改写中**（`papers/paper3_rewrite/`，2026-12-13 起）；TVC v049 于 2026-12-05 编辑评估退稿，未附外审意见 | [RoGS-Takeover](https://github.com/BinGO620/RoGS-Takeover) |
+| 第 5 章 | 跨会话地图接管的坐标修正与代价界 | 状态层 | MVA（主选） | **v010 可投，待投稿**（`monogs-ours/research/r3_takeover/paper/rewrite/`，2026-12-31；23 页 / 7 图 / 9 表）；TVC v049 于 2026-12-05 编辑评估退稿，未附外审意见 | [RoGS-Takeover](https://github.com/BinGO620/RoGS-Takeover) |
 
 ### 已停线（不构成本论文的研究内容）
 
@@ -60,7 +60,7 @@
 |---|---|---|
 | `/data/RoGS-SLAM` | 研究内容一（MMM 2027 已录用） | **独立可复现**，本地 ↔ GitHub 双向 |
 | `/data/RoGS-Map` | 研究内容二（CVM 2027 在投） | 同上 |
-| `/data/RoGS-Takeover` | 研究内容三（TVC v049 已投，2026-12-05 退稿待转投） | 同上 |
+| `/data/RoGS-Takeover` | 研究内容三（发布快照；现行稿 v010 拟投 MVA，快照未同步） | 同上 |
 | `/data/master-thesis` | 毕业论文 | 同上 |
 | `/data/monogs-ours` | **实验大本营**（唯一做实验的地方） | 按需取用与查阅；不作发布仓 |
 
@@ -112,7 +112,7 @@ RoGS-SLAM（可靠观测）→ RoGS-Map（地图表示与维护）→ RoGS-Takeo
 |---|---|---|
 | 第 3 章 | `/data/RoGS-SLAM/results/evidence/` | `table1_18seq_ate.csv`（18 序列）由 `verify_table1.py` 重算核对；因子消融见 `wpa_factorial_*` |
 | 第 4 章 | `/data/RoGS-Map/results/` + `papers/paper2/tables/` | R33 主表 / R-D / 修复 L3 的单一事实源；基线库聚合见 `monogs-ours/results/paper2_fulltable/evidence/` |
-| 第 5 章 | `monogs-ours/papers/paper3_rewrite/` + `results/paper3_probe/` | `CLAIMS.md` F0–F8 为唯一主张源；五表由 `gen_rewrite_tables.py` 直出；四图由 `gen_rewrite_figures.py` 直出并带 sha256 provenance |
+| 第 5 章 | `monogs-ours/research/r3_takeover/paper/rewrite/` + `results/paper3_probe/` | `CLAIMS.md` F0–F12 为唯一主张源；9 表由 `gen_rewrite_tables.py` 直出；7 图由 `gen_rewrite_figures.py` 直出并带 sha256 provenance |
 
 **跨章数字纪律**：第 3 章（MMM 批次，4 场景）与第 4 章（CVM 批次，7 序列）的读数
 不可直接并列；第 5 章的残余读数只与同会话自建的种子极差相比，不与第 3、4 章的数字并列。批次差异在结论章（`ch6`）
@@ -180,5 +180,6 @@ LaTeX 的 `aux/log/blg/out/toc`、`build/`、`__pycache__`、`figure_src/` 下 m
 | **封面三个空值** | 分类号、合作导师、答辩时间留空，集中在 `cover.tex` 文件头的 `\newcommand`；填值后中文封面与英文扉页同步生效 |
 | **Word 套模板** | `thesis.docx` 是 pandoc 转换稿，须在 Word 里套官方模板、更新目录、核对公式与图表编号 |
 | **签名与查重** | 声明页签名、导师签字、正式查重、答辩申请，均属学校流程 |
-| **研究内容三投稿** | 目标 MVA（Machine Vision and Applications）。现稿摘要 334 词，超该刊 250 词上限，须先压摘要再投；`papers/paper3_rewrite/` 未投 |
+| **研究内容三投稿** | 目标 MVA（Machine Vision and Applications）。现行稿 **v010**（2026-12-31，23 页，摘要 247 词，源提交 `89f94b975`，指纹 `7021175a8182`）已可投；投稿件在 `monogs-ours/research/r3_takeover/evidence_data/submission/`；**未投**（待作者在 EM 完成上传与声明） |
 | **附录第二篇署名** | 论文二 CVM 2027 为匿名投稿件，作者列表无法核实，现为「陈彬，苏洁」；若张菁为共同作者需补 |
+| **第 5 章同步论文三 v010** | 大论文第 5 章及 5 张表 / 4 张图仍是 2026-12-13 版（对应论文三 v003，n=3 口径）；论文三现行为 v010（2026-12-31，n=5、9 表、7 图，新增渲染评价/理想位姿、位置与地图几何、自载/链式/先验规模/振荡等）。须按 `monogs-ours/research/r3_takeover/paper/rewrite/` 重生成表图并改写本章数字与边界，属写作待办 |

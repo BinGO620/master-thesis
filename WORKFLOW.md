@@ -32,7 +32,7 @@
 
 在 monogs-ours：`research/r3_takeover/work/NEXT_SESSION.md` 进门 → 预注册先行 → 账本登记
 （`research/r3_takeover/work/DECISIONS.md`）；写作入口 = `research/r3_takeover/paper/rewrite/CLAIMS.md`
-（当前稿 v003，17 页）。发布仓平时不动。
+（现行稿 **v010**，2026-12-31，23 页 / 7 图 / 9 表，源提交 `89f94b975`，指纹 `7021175a8182`）。发布仓平时不动。
 
 ## 三类触发时机（才动发布仓）
 

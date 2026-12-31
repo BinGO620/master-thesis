@@ -6,9 +6,9 @@
 > 研究内容三换过两次线：早期为「时间感知致密化」（2026-11-28 停线，归档
 > `04_archive/ch5_densification_2026-11-28/`），随后为「生命周期一致性契约」
 > （以 TVC v049 为准，2026-12-05 编辑评估退稿），2026-12-13 起为「坐标修正与
-> 代价界」（以 `papers/paper3_rewrite/` 为准，旧契约主线归档
-> `04_archive/ch5_contract_2026-12-13/`）。现行口径以本文件与 ASSETS 为准，
-> 见 `DECISIONS.md` 的 `P3-D2-094` 与 `../../monogs-ours/paper3/DECISIONS.md`。
+> 代价界」（以 `monogs-ours/research/r3_takeover/paper/rewrite/` 为准，现行稿 v010，2026-12-31；
+> 旧契约主线归档 `04_archive/ch5_contract_2026-12-13/`）。现行口径以本文件与 ASSETS 为准，
+> 见 `monogs-ours/research/r3_takeover/work/DECISIONS.md` P3-D2-108 之后（现至 P3-D2-126）。
 
 ## 一、约束（来自 readme 的硬要求）
 
@@ -33,10 +33,11 @@
 
 ### 新稿（2026-12-13 起）：Coordinate Correction for Cross-Session 3DGS Map Takeover
 
-来源 = `monogs-ours/papers/paper3_rewrite/`（8 章 / 5 表 / 4 图 / `CLAIMS.md` F0–F8）。
+来源 = `monogs-ours/research/r3_takeover/paper/rewrite/`（现行稿 v010：8 章 / 9 表 / 7 图 / `CLAIMS.md` F0–F12）。
 TVC v049 于 2026-12-05 编辑评估退稿（未附外审意见），拒稿意见 (a) 指出契约主要是
 修复实现特定的记账缺陷 ⇒ 契约降为使能件、不进贡献栏；(b)(c) 要求正面回答几何一致
-与误差传播，成为新主线。
+与误差传播，成为新主线。2026-12-26~31 审稿整改后出 v010（n=5、渲染评价/理想位姿、
+作者名单删除 Jie Su）；本大论文第 5 章尚未同步这些新数字（见 README「待决」）。
 
 研究对象仍是地图在会话之间的交接，但主线换成双失效源分解，即状态失效（参数与账本
 脱节）与坐标失效（两次会话各自锚在首帧位姿上）。主贡献是坐标修正协议与接管代价的
@@ -60,7 +61,7 @@ CVM2027 的 baseline 臂继承 MMM2027 的完整方法，只关闭 SWBA 和回�
 |---|---|---|---|---|
 | 第 3 章 | 动态场景下的可靠性引导观测处理 | 观测层 | `/data/RoGS-SLAM`（MMM 2027 录用） | 9,232 字，已定稿 |
 | 第 4 章 | 动态场景高斯地图的表示、压缩与离线修复 | 地图层 | `/data/RoGS-Map/papers/paper2/`（CVM 2027 在投） | 9,897 字，已定稿 |
-| 第 5 章 | 跨会话地图接管的坐标修正与代价界 | 状态层 | `monogs-ours/papers/paper3_rewrite/`（新主线，2026-12-13 起） | 8,826 字，已定稿 |
+| 第 5 章 | 跨会话地图接管的坐标修正与代价界 | 状态层 | `monogs-ours/research/r3_takeover/paper/rewrite/`（新主线，2026-12-13 起；现行 v010） | 8,826 字，已定稿（待同步 v010） |
 
 ### Q1 三者的组织线索
 

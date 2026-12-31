@@ -11,22 +11,26 @@
 > 数字零手抄纪律（`WORKFLOW.md` 铁律 2）：本索引里的数字一律指出自哪个
 > 工件文件，不复制数值本体——数值本体在源工件里，避免两处维护。
 
-## 一、第 5 章资产（来源仓 = `monogs-ours/papers/paper3_rewrite/`，2026-12-13 起）
+## 一、第 5 章资产（来源仓 = `monogs-ours/research/r3_takeover/paper/rewrite/`，2026-12-13 起；现行 v010）
 
 **主线变更说明**：第 5 章原主线为「生命周期状态一致性契约与跨会话地图接管」，权威源是
 TVC 投稿件 v049。该稿于 2026-12-05 编辑评估退稿（未附外审意见），拒稿意见 (a) 指出
 契约主要是修复实现特定的记账缺陷。此后研究内容三转入新主线，新权威源是
-`papers/paper3_rewrite/`，题目 *Coordinate Correction for Cross-Session 3DGS Map
-Takeover*，`CLAIMS.md` F0–F8 为唯一主张源。旧章与其图表已归档
-`04_archive/ch5_contract_2026-12-13/`（含被证伪口径的说明）。
+`monogs-ours/research/r3_takeover/paper/rewrite/`，题目 *Coordinate Correction for Cross-Session 3DGS Map
+Takeover*，`CLAIMS.md` F0–F12 为唯一主张源（现行稿 v010，2026-12-31，23 页 / 9 表 / 7 图）。
+旧章与其图表已归档 `04_archive/ch5_contract_2026-12-13/`（含被证伪口径的说明）。
+
+> ⚠️ **本仓第 5 章的图表与数字是 2026-12-13 版（v003 口径），尚未同步论文三的 v004–v010**
+> （n=3→5、渲染评价/理想位姿、位置与地图几何、自载/T 误差扫描、链式三会话、先验规模梯度、
+> 作者变更）。同步属写作待办，见根 README「待决」。
 
 ### 1.1 图（4 张，全部来自新稿）
 
-| 图 | 本仓文件 | 源文件（`monogs-ours/papers/paper3_rewrite/figs/`） | 生成器 | 数据源 |
+| 图 | 本仓文件 | 源文件（`monogs-ours/research/r3_takeover/paper/rewrite/figs/`） | 生成器 | 数据源 |
 |---|---|---|---|---|
-| 图 5.1 两种失效 | `figures/ch5_fig1_failure_modes.pdf` | `fig1_failure_modes.pdf` | `scripts/paper3_bpw/gen_rewrite_figures.py` | 无（示意图） |
-| 图 5.2 契约形态 | `figures/ch5_contract_architecture.pdf` | 旧章复用（TVC v049 的 `contract_architecture.pdf`） | `scripts/paper3_bpw/fig_contract_architecture.py` | 契约预注册件 §1 |
-| 图 5.3 必要性 | `figures/ch5_fig2_necessity.pdf` | `fig2_necessity.pdf` | `gen_rewrite_figures.py` | 三对场景三臂的 `trj_full_final.json`（清单见源 `figs/PROVENANCE.md`） |
+| 图 5.1 两种失效 | `figures/ch5_fig1_failure_modes.pdf` | `fig1_failure_modes.pdf` | `research/r3_takeover/scripts/gen_rewrite_figures.py` | 无（示意图） |
+| 图 5.2 契约形态 | `figures/ch5_contract_architecture.pdf` | 旧章复用（TVC v049 的 `contract_architecture.pdf`） | `research/r3_takeover/scripts/fig_contract_architecture.py` | 契约预注册件 §1 |
+| 图 5.3 必要性 | `figures/ch5_fig2_necessity.pdf` | `fig2_necessity.pdf` | `gen_rewrite_figures.py`（同上目录） | 三对场景三臂的 `trj_full_final.json`（清单见源 `figs/PROVENANCE.md`） |
 | 图 5.4 瞬态 | `figures/ch5_fig3_transient.pdf` | `fig3_transient.pdf` | 同上 | `per_frame_ape.csv`（BE×3 / pair1 修正×3 / C3 修正×2） |
 | 图 5.5 谱系 | `figures/ch5_fig4_lineage.pdf` | `fig4_lineage.pdf` | 同上 | `*_provenance.json`（B5 + C3 两个种子） |
 
@@ -39,7 +43,7 @@ Takeover*，`CLAIMS.md` F0–F8 为唯一主张源。旧章与其图表已归档
 
 ### 1.2 表（5 张，全部来自新稿）
 
-| 表 | 本仓文件 | 源（`papers/paper3_rewrite/sections/tables/`） | 内容 |
+| 表 | 本仓文件 | 源（`research/r3_takeover/paper/rewrite/sections/tables/`） | 内容 |
 |---|---|---|---|
 | 表 5.1 C3 矩阵 | `tables/ch5_tab_rw_c3_matrix.tex` | `tab_rw_c3_matrix.tex` | 自建 / 修正 / 未修正三臂，含 KF-ATE 与 RPE |
 | 表 5.2 全部臂 | `tables/ch5_tab_rw_crossarm.tex` | `tab_rw_crossarm.tex` | 三对场景 × 三臂 × 逐种子，含基线与残余 |
@@ -47,7 +51,7 @@ Takeover*，`CLAIMS.md` F0–F8 为唯一主张源。旧章与其图表已归档
 | 表 5.4 先验交叉 | `tables/ch5_tab_rw_prior_grid.tex` | `tab_rw_prior_grid.tex` | 两张先验 × 三接管种子 + 自建 |
 | 表 5.5 谱系构成 | `tables/ch5_tab_rw_lineage.tex` | `tab_rw_lineage.tex` | 载入根与谱系占终图的份额 |
 
-全部由 `scripts/paper3_bpw/gen_rewrite_tables.py` 单脚本生成，带 fail-closed 断言
+全部由 `research/r3_takeover/scripts/gen_rewrite_tables.py` 单脚本生成，带 fail-closed 断言
 （ATE 复算须等于 tracking_raw、三分类须相加等于终图）。本仓副本保留源文件的全部
 provenance 注释（含逐文件 sha256），仅把列名与行名中文化，**数值零改动**。
 
@@ -66,7 +70,7 @@ provenance 注释（含逐文件 sha256），仅把列名与行名中文化，**
 
 ### 1.4 主张与红线
 
-主张的唯一来源是 `papers/paper3_rewrite/CLAIMS.md`（F0–F8）。写第 5 章时必须遵守
+主张的唯一来源是 `research/r3_takeover/paper/rewrite/CLAIMS.md`（F0–F12；本仓第 5 章当前只消费 F0–F8 那批）。写第 5 章时必须遵守
 其 §4 红线：禁写 constant cost / invariant / independent of pair or session /
 at or below seed-level variation / statistically indistinguishable / null result /
 三重逐位复现 / 差值幅度算术预测。平坦性只写「未检出」。不写「精度保持」。
@@ -113,11 +117,11 @@ at or below seed-level variation / statistically indistinguishable / null result
 `ch3_reliability_signal`、`ch3_map_appearance`（MMM2027 PDF 裁切）、
 `ch4_rd_curves`、`ch4_dyn_cost`、`ch5_contract_architecture`（旧章复用，跨仓复制），
 以及新第 5 章的 `ch5_fig1_failure_modes`、`ch5_fig2_necessity`、`ch5_fig3_transient`、
-`ch5_fig4_lineage` 四张中的生成器在 `monogs-ours/scripts/paper3_bpw/gen_rewrite_figures.py`，
+`ch5_fig4_lineage` 四张中的生成器在 `monogs-ours/research/r3_takeover/scripts/gen_rewrite_figures.py`，
 本仓不存生成器、只存产物。
 
 这些图的源头分别是 `/data/RoGS-SLAM`、`/data/RoGS-Map`、
-`monogs-ours/papers/paper3_rewrite/figs/`。矢量原件：第 3 章两张在
+`monogs-ours/research/r3_takeover/paper/rewrite/figs/`。矢量原件：第 3 章两张在
 `01_small_papers/MMM2027/figures/` 下可直接替换。
 
 ### 2.3a 基线指标总库（★ 全项目最大的单一资产）
@@ -190,7 +194,7 @@ ORB-SLAM3 / RGD-SLAM / RoDyn-SLAM / SplaTAM / WildGS-SLAM。
 
 `ch5_figs.py` 已随旧第 5 章归档（`04_archive/ch5_contract_2026-12-13/` 的图
 由 paper3 的 `fig_*.py` 产出，不在本仓）。新第 5 章四张图由
-`monogs-ours/scripts/paper3_bpw/gen_rewrite_figures.py` 生成，本仓只存产物。
+`monogs-ours/research/r3_takeover/scripts/gen_rewrite_figures.py` 生成，本仓只存产物。
 
 其余见 §2.2a，无本仓生成器。
 
@@ -207,7 +211,7 @@ ORB-SLAM3 / RGD-SLAM / RoDyn-SLAM / SplaTAM / WildGS-SLAM。
 其中 `ch3_figs.py`、`ch4_figs.py` 依赖 `/data/RoGS-SLAM`、`/data/RoGS-Map`
 与 `resources/baselines/` 的路径，跨机复跑前需先确认这些路径存在。
 
-复跑命令（在 `monogs-ours/` 根目录）：
+复跑命令（**历史：v049 旧稿时代的旧脚本，现行稿已改用 `research/r3_takeover/scripts/gen_rewrite_{tables,figures}.py`**；保留仅作记录）：
 
 ```bash
 /data/conda_envs/monogs-ours/bin/python scripts/paper3_bpw/fig_intro_teaser.py
@@ -218,5 +222,4 @@ ORB-SLAM3 / RGD-SLAM / RoDyn-SLAM / SplaTAM / WildGS-SLAM。
 /data/conda_envs/monogs-ours/bin/python scripts/paper3_bpw/gen_eval_tables.py
 ```
 
-注意：重跑会改写 `monogs-ours` 工作区（PDF 时间戳 / 表注释）。抽检完须
-`git checkout -- papers/paper3/` 还原，保持论文三 v049 提交状态干净。
+注意：重跑会改写 `monogs-ours` 工作区（PDF 时间戳 / 表注释）。旧路径 `papers/paper3/` 已归档，勿再执行；抽检只用现行脚本并 `git checkout -- research/r3_takeover/paper/rewrite/` 还原。
