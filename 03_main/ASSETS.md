@@ -5,8 +5,8 @@
 > 或者从哪个仓复制而来（见 §2.2a 的 8 张跨仓/裁切图）。
 >
 > 状态：**六章全部成文并已打磨**（2026-11-30）；第 3、4、5 章图表均已建立。
-> 17 图 24 表中，第 5 章的 4 图 5 表由生成器可复跑（另 1 图复用旧章），其余为跨仓复制、
-> PDF 裁切或本仓 `figure_src/` 脚本产出（详见 §三）。
+> 现行：20 图 28 表中（2027-01-01 按 v010 同步后），第 5 章的 8 图 9 表由生成器可复跑
+> （另 1 张为契约示意图），其余为跨仓复制、PDF 裁切或本仓 `figure_src/` 脚本产出（详见 §三）。
 >
 > 数字零手抄纪律（`WORKFLOW.md` 铁律 2）：本索引里的数字一律指出自哪个
 > 工件文件，不复制数值本体——数值本体在源工件里，避免两处维护。
@@ -20,11 +20,10 @@ TVC 投稿件 v049。该稿于 2026-12-05 编辑评估退稿（未附外审意�
 Takeover*，`CLAIMS.md` F0–F12 为唯一主张源（现行稿 v010，2026-12-31，23 页 / 9 表 / 7 图）。
 旧章与其图表已归档 `04_archive/ch5_contract_2026-12-13/`（含被证伪口径的说明）。
 
-> ⚠️ **本仓第 5 章的图表与数字是 2026-12-13 版（v003 口径），尚未同步论文三的 v004–v010**
-> （n=3→5、渲染评价/理想位姿、位置与地图几何、自载/T 误差扫描、链式三会话、先验规模梯度、
-> 作者变更）。同步属写作待办，见根 README「待决」。
+> ✅ **2027-01-01：第 5 章已同步论文三 v010**（n=5、渲染评价/理想位姿、放置与地图几何、
+> 先验规模、同会话载入/误差扫描/链式三会话、CI/MDE、先验混杂）；9 表 8 图全部为 v010 源。
 
-### 1.1 图（4 张，全部来自新稿）
+### 1.1 图（8 张，全部来自 v010）
 
 | 图 | 本仓文件 | 源文件（`monogs-ours/research/r3_takeover/paper/rewrite/figs/`） | 生成器 | 数据源 |
 |---|---|---|---|---|
@@ -32,7 +31,10 @@ Takeover*，`CLAIMS.md` F0–F12 为唯一主张源（现行稿 v010，2026-12-3
 | 图 5.2 契约形态 | `figures/ch5_contract_architecture.pdf` | 旧章复用（TVC v049 的 `contract_architecture.pdf`） | `research/r3_takeover/scripts/fig_contract_architecture.py` | 契约预注册件 §1 |
 | 图 5.3 必要性 | `figures/ch5_fig2_necessity.pdf` | `fig2_necessity.pdf` | `gen_rewrite_figures.py`（同上目录） | 三对场景三臂的 `trj_full_final.json`（清单见源 `figs/PROVENANCE.md`） |
 | 图 5.4 瞬态 | `figures/ch5_fig3_transient.pdf` | `fig3_transient.pdf` | 同上 | `per_frame_ape.csv`（BE×3 / pair1 修正×3 / C3 修正×2） |
-| 图 5.5 谱系 | `figures/ch5_fig4_lineage.pdf` | `fig4_lineage.pdf` | 同上 | `*_provenance.json`（B5 + C3 两个种子） |
+| 图 5.5 谱系 | `figures/ch5_fig4_lineage.pdf` | `fig4_lineage.pdf` | 同上 | `*_provenance.json`（P1 s0 + P3 s0、s1） |
+| 图 5.6 放置 | `figures/ch5_fig5_placement.pdf` | `fig5_placement.pdf` | 同上 | 三对配对全臂 `trj_full_final.json` |
+| 图 5.7 地图几何 | `figures/ch5_fig6_map_geometry.pdf` | `fig6_map_geometry.pdf` | 同上 | 终图对官方房间模型 `map_level_p3_2026-12-22.json` 等 |
+| 图 5.8 振荡 | `figures/ch5_fig7_oscillation.pdf` | `fig7_oscillation.pdf` | 同上 | `c3_oscillation_2026-12-27.json` |
 
 > **图号与文件名的对应不按数字走**：图 5.2 复用旧章的契约示意图（文件名
 > `ch5_contract_architecture`），图 5.3–5.5 对应新稿的 `fig2`–`fig4`。这是有意
@@ -41,15 +43,19 @@ Takeover*，`CLAIMS.md` F0–F12 为唯一主张源（现行稿 v010，2026-12-3
 `figs/PROVENANCE.md` 对每张图记录源文件路径与 sha256 前 12 位。本仓副本是该文件的
 逐字节复制，未改动。
 
-### 1.2 表（5 张，全部来自新稿）
+### 1.2 表（9 张，全部来自 v010）
 
 | 表 | 本仓文件 | 源（`research/r3_takeover/paper/rewrite/sections/tables/`） | 内容 |
 |---|---|---|---|
 | 表 5.1 C3 矩阵 | `tables/ch5_tab_rw_c3_matrix.tex` | `tab_rw_c3_matrix.tex` | 自建 / 修正 / 未修正三臂，含 KF-ATE 与 RPE |
 | 表 5.2 全部臂 | `tables/ch5_tab_rw_crossarm.tex` | `tab_rw_crossarm.tex` | 三对场景 × 三臂 × 逐种子，含基线与残余 |
 | 表 5.3 时间结构 | `tables/ch5_tab_rw_transient.tex` | `tab_rw_transient.tex` | 前 50 帧与其余帧的 ΔAPE |
-| 表 5.4 先验交叉 | `tables/ch5_tab_rw_prior_grid.tex` | `tab_rw_prior_grid.tex` | 两张先验 × 三接管种子 + 自建 |
+| 表 5.4 先验交叉 | `tables/ch5_tab_rw_prior_grid.tex` | `tab_rw_prior_grid.tex` | 两张先验 × 接管种子 + 自建（A/自建 n=5，B n=3） |
 | 表 5.5 谱系构成 | `tables/ch5_tab_rw_lineage.tex` | `tab_rw_lineage.tex` | 载入根与谱系占终图的份额 |
+| 表 5.6 离线渲染 | `tables/ch5_tab_rw_render.tex` | `tab_rw_render.tex` | 自位姿/理想位姿 PSNR 与静态 PSNR |
+| 表 5.7 先验规模 | `tables/ch5_tab_rw_prior_sub.tex` | `tab_rw_prior_sub.tex` | 先验 A 子采样 50/25/10% 的 ATE |
+| 表 5.8 控制实验 | `tables/ch5_tab_rw_followup.tex` | `tab_rw_followup.tex` | 同会话载入 + 四档 T 误差扫描 |
+| 表 5.9 链式接管 | `tables/ch5_tab_rw_chain.tex` | `tab_rw_chain.tex` | 链式修正三 seed 与未修正对照 |
 
 全部由 `research/r3_takeover/scripts/gen_rewrite_tables.py` 单脚本生成，带 fail-closed 断言
 （ATE 复算须等于 tracking_raw、三分类须相加等于终图）。本仓副本保留源文件的全部
@@ -70,7 +76,7 @@ provenance 注释（含逐文件 sha256），仅把列名与行名中文化，**
 
 ### 1.4 主张与红线
 
-主张的唯一来源是 `research/r3_takeover/paper/rewrite/CLAIMS.md`（F0–F12；本仓第 5 章当前只消费 F0–F8 那批）。写第 5 章时必须遵守
+主张的唯一来源是 `research/r3_takeover/paper/rewrite/CLAIMS.md`（F0–F12；第 5 章已消费至 F12）。写第 5 章时必须遵守
 其 §4 红线：禁写 constant cost / invariant / independent of pair or session /
 at or below seed-level variation / statistically indistinguishable / null result /
 三重逐位复现 / 差值幅度算术预测。平坦性只写「未检出」。不写「精度保持」。
@@ -117,7 +123,7 @@ at or below seed-level variation / statistically indistinguishable / null result
 `ch3_reliability_signal`、`ch3_map_appearance`（MMM2027 PDF 裁切）、
 `ch4_rd_curves`、`ch4_dyn_cost`、`ch5_contract_architecture`（旧章复用，跨仓复制），
 以及新第 5 章的 `ch5_fig1_failure_modes`、`ch5_fig2_necessity`、`ch5_fig3_transient`、
-`ch5_fig4_lineage` 四张中的生成器在 `monogs-ours/research/r3_takeover/scripts/gen_rewrite_figures.py`，
+`ch5_fig4_lineage`、`ch5_fig5_placement`、`ch5_fig6_map_geometry`、`ch5_fig7_oscillation` 的生成器在 `monogs-ours/research/r3_takeover/scripts/gen_rewrite_figures.py`，
 本仓不存生成器、只存产物。
 
 这些图的源头分别是 `/data/RoGS-SLAM`、`/data/RoGS-Map`、
