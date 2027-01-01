@@ -43,9 +43,10 @@
 由 86.5 与 147.5 厘米降至 2.3 与 2.2 厘米，分别降低约 38 倍与 67 倍；地图压缩 8.77 倍时全图 PSNR
 仅损失 0.06 分贝；反动态范式抹除的动态内容在冻结地图上带来 17.9～22.2 dB 的动态区 PSNR
 增益，离线修复二十一格全部通过预注册门。跨会话一方面，三对场景的接管运行全部跑满、一致性
-校验零触发；省掉坐标修正的代价是 1.18～1.46 厘米，随所需旋转增大；修正之后 crowd3 上的残余
-为 0.13～0.15 厘米，与参考自身的种子极差同量级，且在 83.6\% 到 28.6\% 的重叠变化上未见增长；
-终图中载入谱系占 43.5\%～46.5\%，而仍以根存活的载入基元不足 0.5\%。
+校验零触发；省掉坐标修正的代价是 1.17～1.42 厘米，随所需旋转增大；修正之后 crowd3 上的残余
+为 0.09～0.14 厘米，与参考自身的种子极差同量级，在 83.6\% 到 28.6\% 的重叠变化上未检出大于
+可检测量的额外退化；自位姿渲染看不出帧错位，理想会话位姿才把它显出来；终图中载入谱系占
+43.5\%～46.5\%，而仍以根存活的载入基元不足 0.5\%。
 
 上述结果表明，动态场景的高斯地图可以被系统地信任，前提是把「可信」拆分为输入、形态与
 状态三个可分别检验的部分，并为每一部分给出机制、证据与适用边界。
@@ -89,11 +90,13 @@ falls from 86.5 and 147.5 cm to 2.3 and 2.2 cm, about 38 and 67 times;
 compression at 8.77 times loses 0.06 dB in full-image PSNR; erased dynamic
 content adds 17.9 to 22.2 dB of dynamic-region PSNR, and offline repair passes
 all twenty-one gates. Cross-session takeover over three pairings completes with
-zero consistency-check triggers; omitting frame correction costs 1.18 to 1.46 cm,
-growing with rotation; after correction the residual on crowd3 is 0.13 to 0.15 cm,
-the same order as reference seed spread, with no detectable increase as overlap
-falls from 83.6\% to 28.6\%; loaded lineage accounts for 43.5\% to 46.5\% of
-the map while loaded roots stay below 0.5\%. A dynamic-scene Gaussian map
+zero consistency-check triggers; omitting frame correction costs 1.17 to 1.42 cm,
+growing with rotation; after correction the residual on crowd3 is 0.09 to 0.14 cm,
+the same order as reference seed spread, with no additional degradation larger
+than the design can detect as overlap falls from 83.6\% to 28.6\%; own-pose
+rendering does not show the frame failure while ideal session poses do; loaded
+lineage accounts for 43.5\% to 46.5\% of the map while loaded roots stay below
+0.5\%. A dynamic-scene Gaussian map
 can therefore be trusted once trust is split into inputs, form and state.
 
 \keywordsen{Dynamic SLAM; 3D Gaussian Splatting; Reliability Weighting; Map Compression; Multi-Session Map Reuse}
