@@ -22,12 +22,12 @@
 
 ## 当前状态
 
-六章全部成文并已定稿打磨：**95 页（真实字体）、20 图、28 表、77 条参考文献（零僵尸条目）**、
-正文约 5.1 万汉字（`check_style.py` 六章合计约 51,000 字）。编译零 error、零 undefined
+六章全部成文并已定稿打磨：**71 页（真实字体）、20 图、27 表、77 条参考文献（零僵尸条目）**、
+正文约 3.2 万汉字（`check_style.py` 六章合计约 31,700 字）。2027-01-01 v012 压缩自 95 页（v011）。编译零 error、零 undefined
 引用、零 overfull box。第 5 章按论文三 v010 重写（2027-01-01），9 表 8 图齐全；第 6 章按定稿目录压成 3 节；
 全书目录已按 2027-01-01 定稿版重组。
 版本归档见 `../05_submission/builds/INDEX.md`：一版一行（版本/tag/日期/提交/页数/改了什么），
-内容在 git tag 里。看某版 `git worktree add /tmp/x thesis-v011`，比较两版用 `git diff`。
+内容在 git tag 里。看某版 `git worktree add /tmp/x thesis-v012`，比较两版用 `git diff`。
 
 ## 常用命令
 

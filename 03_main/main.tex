@@ -49,6 +49,19 @@
 % 放在这里之后不再有东西覆盖它。
 \setlength{\parindent}{2em}
 
+% 浮动体放置参数（2027-01-01 压缩版）：放宽版心内浮动体的密度与占比，
+% 让图表更紧凑地排在正文之间，减少正文页底部留白。版式（字号/行距/页边距）不变。
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+
 % ---------------------------------------------------------------- 前置部分
 \frontmatterpagenumbering
 \input{frontmatter/cover}
