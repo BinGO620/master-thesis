@@ -17,9 +17,9 @@
 
 | 项 | 数值 |
 |---|---|
-| 页数 | 71 页（A4，真实字体 SimSun/SimHei/KaiTi/Times New Roman；v012 压缩，原 v011 为 95 页） |
+| 页数 | 74 页（A4，真实字体 SimSun/SimHei/KaiTi/Times New Roman；v012 压缩后插图统一重画 + 双语题注，2027-01-02） |
 | 正文 | 约 3.2 万汉字（`check_style.py` 六章合计约 31,700 字） |
-| 图 | 20 张 |
+| 图 | 21 张 |
 | 表 | 27 张 |
 | 参考文献 | 77 条，**全部被正文引用**（零僵尸条目） |
 | 编译 | 零 error、零 undefined 引用、**零 overfull box**、bibtex 零 warning |

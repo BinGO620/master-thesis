@@ -1,11 +1,10 @@
 % 由 resources/baselines/baselines_result/*/mapping_raw.csv 聚合（3 seed）
 \begin{table}[htbp]
 \centering
-\caption{六个公共 BONN 序列上的感知相似度 LPIPS（越低越好；三种子均值±标准差）}
+\bicaption{感知相似度 LPIPS}{Perceptual similarity LPIPS}
 \label{tab:study2-render-lpips}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccccr@{}}
 \toprule
 方法 & balloon & balloon2 & crowd & crowd2 & person\_tracking & person\_tracking2 & 平均 \\
@@ -18,8 +17,7 @@ WildGS-SLAM & 0.262$\pm$0.002 & 0.304$\pm$0.007 & 0.301$\pm$0.003 & 0.351$\pm$0.
 DynaGSLAM & 0.390$\pm$0.001 & 0.412$\pm$0.000 & 0.476$\pm$0.001 & 0.445$\pm$0.001 & 0.661$\pm$0.001 & 0.749$\pm$0.000 & 0.522 \\
 RoDyn-SLAM & 0.552$\pm$0.002 & 0.594$\pm$0.008 & 0.562$\pm$0.003 & 0.597$\pm$0.002 & 0.578$\pm$0.007 & 0.584$\pm$0.005 & 0.578 \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabular}
 \par\vspace{2pt}
-\raggedright\footnotesize 上标 $\dagger$ 标出序列平均最低者（本表方向与 PSNR、SSIM 相反）。LPIPS 衡量感知差异，与逐像素指标并不总是同序：RGD-SLAM 在两项上都最好，而 SplaTAM 的 LPIPS 优于其 PSNR 排名，说明它的误差更多落在高频细节而非整体结构上。
+\raggedright\footnotesize 六个公共 BONN 序列，越低越好，三种子均值±标准差。上标 $\dagger$ 标出序列平均最低者（本表方向与 PSNR、SSIM 相反）。LPIPS 衡量感知差异，与逐像素指标并不总是同序：RGD-SLAM 在两项上都最好，而 SplaTAM 的 LPIPS 优于其 PSNR 排名，说明它的误差更多落在高频细节而非整体结构上。
 \end{table}

@@ -49,7 +49,7 @@ Taming~3DGS~\cite{taming3dgs} 改成构造式精确预算，MCMC 视角~\cite{mc
 保留完整地图；WildGS-SLAM~\cite{WildGS} 为像素引入不确定性，让残差大的区域自动降权；
 同代还有 DGS-SLAM~\cite{DGSSlam}、Dy3DGS-SLAM~\cite{Dy3DGS}、GGD-SLAM~\cite{GGD}、
 DynGS-SLAM~\cite{dyngsslam}、GARAD-SLAM~\cite{garadslam}、DAGS-SLAM~\cite{dagsslam}、
-Gassidy~\cite{gassidy} 与 BDGS-SLAM~\cite{BDGSS}，差别主要在「用什么信号判断动态」，
+Gassidy~\cite{gassidy} 与 BDGS-SLAM~\cite{BDGSS}，差别主要在“用什么信号判断动态”，
 共同点是都在跟踪入口做文章。学习式路线 DROID-SLAM~\cite{droidslam} 用可微的稠密
 光束法平差更新光流与深度，代价是推理成本与训练数据依赖。本文作者此前的工作
 RoGS-SLAM~\cite{RoGSSLAM} 沿同一思路，用光流一致性构造可靠性权重，在跟踪与建图中
@@ -62,7 +62,7 @@ Flow-NeRF~\cite{flownerf} 把单目视频解耦成静态与动态两个场，Dyn
 可信度，与本文的处理位置互补。
 
 入口之后少有人问，观测被加权或剔除之后，地图依然按静态规则生长，致密化统计对
-「像素为什么不可信」没有概念。第 3 章补的是可靠性构造本身，并在第 3.4 节给出
+“像素为什么不可信”没有概念。第 3 章补的是可靠性构造本身，并在第 3.4 节给出
 组件必要性的分层结论。
 
 \section{运行后高斯地图的压缩与维护}
@@ -78,8 +78,8 @@ Compact~3D~\cite{Compact3D} 以自组织网格削减基元数，压缩综述~\ci
 KiloGS~\cite{kilogs} 与 PWAS~\cite{PWAS} 处理分块存取与大规模建图。
 
 这些工作的共同局限是只管一张已经建好的地图。压缩率能到多少、修复能补回多少都可以
-测，但这张地图在下一场会话里还能不能用，不在它们的视野内。第 4 章用冻结地图插入
-探针构造评价基准，把「如果动态内容保留下来会怎样」量成一个天花板。
+测，但这张地图能否在后续会话中复用，不在这些工作的讨论范围内。第 4 章用冻结地图插入
+探针构造评价基准，把“如果动态内容保留下来会怎样”量成一个天花板。
 
 \section{地图生命周期与跨会话状态}
 \label{sec:related-lifecycle}
@@ -88,7 +88,7 @@ KiloGS~\cite{kilogs} 与 PWAS~\cite{PWAS} 处理分块存取与大规模建图�
 演化，会话与会话之间状态如何交接，交接之后地图落在哪一套坐标系里。
 
 会话内部的状态演化已有初步处理，第 3 章的 lineage 生命周期记录每个高斯的来源与
-代际，让「何时可以提交、何时应当回收」成为可审计的判定。会话之间的状态交接几乎
+代际，让“何时可以提交、何时应当回收”成为可审计的判定。会话之间的状态交接几乎
 空白，坐标问题则有现成的方法面但对象不同。传统视觉 SLAM 的跨会话工作集中在位姿图
 层面，重定位、回环与地图融合都在路标点上做。Dellaert 与 Kaess~\cite{factorgraphs}
 把 SLAM 写成因子图上的最大后验估计，iSAM~\cite{isam} 给出增量式求解，LT-mapper~\cite{ltmapper}
@@ -100,12 +100,12 @@ KiloGS~\cite{kilogs} 与 PWAS~\cite{PWAS} 处理分块存取与大规模建图�
 账本张量却常被忽略，载入后系统处于混合状态，几何来自先前会话、生命周期记录来自当前
 会话的默认值，这种不一致在第一次参数变异时就会暴露。坐标一侧，每次会话的世界坐标系
 都锚在自己的首帧相机位姿上，同一房间的两次录制可以有几十度旋转和米级平移差。位姿层
-对齐能回答「两张图怎样摆到一起」，不能回答「摆过去之后，图里每个基元的状态对不对」；
+对齐能回答“两张图怎样摆到一起”，不能回答“摆过去之后，图里每个基元的状态对不对”；
 反过来，把逐基元状态修对也不会让地图自动落到正确位置。两条线因此不能互相替代。
 
 显式动态建模与四维形变表示不在本文范围；语义先验路线不是本文的重心，第 3 章把语义
 掩码作为可选组件保留；基础分割模型如 SAM~2~\cite{sam2} 仍需逐场景调参与额外推理，
-与「免类别先验、在线可用」的目标不一致；离线训练类方法同样不在比较范围内。
+与“免类别先验、在线可用”的目标不一致；离线训练类方法同样不在比较范围内。
 
 \section{三维高斯的数学表示与可微渲染}
 \label{sec:theory-3dgs}
@@ -138,9 +138,9 @@ C(\mathbf{p}) = \sum_{i\in\mathcal{N}(\mathbf{p})} c_i\,\alpha_i'(\mathbf{p})
 
 \begin{table}[htbp]
 \centering
-\caption{三维高斯地图的字段构成与本文后续章节的对应关系}
+\bicaption{三维高斯地图的字段构成}{Field composition of a 3D Gaussian map}
 \label{tab:theory-fields}
-\small
+\footnotesize
 \begin{tabular}{@{}llcl@{}}
 \toprule
 字段 & 维度 & 作用 & 本文何处使用 \\
@@ -158,8 +158,7 @@ C(\mathbf{p}) = \sum_{i\in\mathcal{N}(\mathbf{p})} c_i\,\alpha_i'(\mathbf{p})
 \bottomrule
 \end{tabular}
 \par\vspace{2pt}
-\raggedright\footnotesize 上半部分是参数张量，下半部分是随参数并排存储的账本与
-优化器状态。第 5 章要求这三族同长度，正是因为它们共享同一个基数。完整的 20 个字段见第 4.3.4 节。
+\raggedright\footnotesize 上半部分是参数张量，下半部分是随参数并排存储的账本与优化器状态。第 5 章要求这三族同长度，正是因为它们共享同一个基数。完整的 20 个字段见第 4.3.4 节。
 \end{table}
 
 \section{鲁棒估计与几何一致性}
@@ -180,7 +179,7 @@ Cauchy 估计走得更远，它的影响函数会回落，
 $\psi_C$ 在 $|r|=c$ 处取极大值，之后随 $|r|$ 增大而下降，称为红降（redescending）。
 第 3 章的降权形式 $w=1/(1+(d/\tau)^2)$ 就是 $\psi_C(r)/r$ 在 $c=\tau$ 时的取值。
 把 $\psi$ 写成 $w(r)\cdot r$ 的形式就定义了迭代重加权最小二乘（IRLS），即每轮用上一轮
-残差算权重，再解加权最小二乘。第 3 章强调「权重每次迭代重算」，就是让权重跟着残差走。
+残差算权重，再解加权最小二乘。第 3 章强调“权重每次迭代重算”，就是让权重跟着残差走。
 
 权重的尺度不能预先给定。常用做法是用中位数绝对偏差
 $\mathrm{MAD}(a) = \operatorname{median}(|a_i - \operatorname{median}(a)|)$，
@@ -199,8 +198,8 @@ $a(\mathbf{p}) = \left\|\mathbf{f}_{\text{obs}}(\mathbf{p}) - \mathbf{f}_{\text{
 \section{评测协议与可复现性}
 \label{sec:theory-eval}
 
-三项工作各用不同的指标与协议。轨迹类指标回答「相机在哪」，本文全部报绝对轨迹误差
-（ATE RMSE）；渲染类指标回答「地图像不像」，PSNR、SSIM 与 LPIPS 三者不总是同序，
+三项工作各用不同的指标与协议。轨迹类指标回答“相机在哪”，本文全部报绝对轨迹误差
+（ATE RMSE）；渲染类指标回答“地图像不像”，PSNR、SSIM 与 LPIPS 三者不总是同序，
 第 4 章报全部三项；系统类指标只在同一台机器、同一批次内比较。
 
 评测轨迹误差前把估计轨迹与真值对齐。本文统一用 Umeyama~\cite{umeyama} 的 SE(3) 解，
@@ -213,7 +212,7 @@ $a(\mathbf{p}) = \left\|\mathbf{f}_{\text{obs}}(\mathbf{p}) - \mathbf{f}_{\text{
 ATE 是整个会话的一个数，APE 是逐帧的序列；第 5 章用逐帧 APE 之差做瞬态分解，那个量
 不是 ATE 的差。评测基准是 BONN~\cite{BonnDataset} 与 TUM RGB-D~\cite{TUMBenchmark}。
 
-运行只有跑满 95\% 以上帧数才算完成，未完成的记作「未决」并在表注说明。三类实验的
+运行只有完成至少 95\% 的帧数才算完成，未完成的记作“未决”并在表注说明。三类实验的
 判读口径不同，不能混引。第 3、4 章是在线跑批，读数取多个种子的均值与离散；第 5 章
 在固定环境、同种子可逐位复现的配置上运行，报告的离散是跨种子变异，残余只与参考
 自身的种子极差相比，对亚厘米级的差不附加显著性主张。数字的复核靠三层机制，即工件

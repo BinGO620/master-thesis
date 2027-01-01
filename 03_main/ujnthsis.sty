@@ -73,8 +73,10 @@
 \RequirePackage{titlesec}
 \RequirePackage{tocloft}   % 目录格式（\cftchapfont 等需要它）
 \RequirePackage{caption}
+\RequirePackage{bicaption}   % 中英文双语题名（模板：中文图题和英文图题 / 中文表题和英文表题）
 \RequirePackage{graphicx}
 \RequirePackage{booktabs}
+\RequirePackage{makecell}   % 两行表头
 \RequirePackage{array}      % 表格列格式 >{\raggedright\arraybackslash}
 \RequirePackage{tabularx}   % 第 5 章契约状态表按版心定宽
 \RequirePackage{amsmath,amssymb}
@@ -195,6 +197,12 @@
 }
 \captionsetup[table]{position=top}
 \captionsetup[figure]{position=bottom}
+\captionsetup[bi-first]{font=ujncap,labelsep=quad,justification=centering,skip=6pt}
+\captionsetup[bi-second]{font=ujncap,labelsep=quad,justification=centering,skip=3pt}
+\captionsetup[figure][bi-first]{name=图}
+\captionsetup[figure][bi-second]{name=Fig}
+\captionsetup[table][bi-first]{name=表}
+\captionsetup[table][bi-second]{name=Tab}
 \renewcommand{\figurename}{图}
 \renewcommand{\tablename}{表}
 \renewcommand{\thefigure}{\arabic{chapter}.\arabic{figure}}

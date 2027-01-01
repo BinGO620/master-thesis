@@ -2,11 +2,10 @@
 % 口径：mask_type=full（全图）；DG-SLAM 为 static 口径，单列于表注说明
 \begin{table}[htbp]
 \centering
-\caption{六个公共 BONN 序列上的渲染质量：PSNR（dB，越高越好；三种子均值±标准差）}
+\bicaption{渲染质量 PSNR}{Rendering quality PSNR}
 \label{tab:study2-render-psnr}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccccr@{}}
 \toprule
 方法 & balloon & balloon2 & crowd & crowd2 & person\_tracking & person\_tracking2 & 平均 \\
@@ -19,8 +18,7 @@ WildGS-SLAM & 18.31$\pm$0.07 & 16.52$\pm$0.06 & 16.43$\pm$0.07 & 15.64$\pm$0.11 
 DynaGSLAM & 22.14$\pm$0.02 & 18.81$\pm$0.07 & 15.30$\pm$0.06 & 20.35$\pm$0.15 & 9.80$\pm$0.04 & 6.97$\pm$0.02 & 15.56 \\
 RoDyn-SLAM & 15.89$\pm$0.04 & 14.22$\pm$0.20 & 15.56$\pm$0.01 & 14.31$\pm$0.10 & 15.67$\pm$0.33 & 14.99$\pm$0.01 & 15.11 \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabular}
 \par\vspace{2pt}
-\raggedright\footnotesize 上标 $\dagger$ 标出序列平均最高者。全部行为同一台机器、同一套复现流程、同一渲染协议（全图口径，采样子集避开关键帧格点）。DG-SLAM 的建图记录采用静态区口径（其实现只对静态背景建图），与其余各行不可直接比较，故不列入本表；它与本文第 4 章的静态区读数属同一口径，仅供内部对照。
+\raggedright\footnotesize 六个公共 BONN 序列，dB，越高越好；三种子均值±标准差。上标 $\dagger$ 标出序列平均最高者。全部行为同一台机器、同一套复现流程、同一渲染协议（全图口径，采样子集避开关键帧格点）。DG-SLAM 的建图记录采用静态区口径（其实现只对静态背景建图），与其余各行不可直接比较，故不列入本表；它与本文第 4 章的静态区读数属同一口径，仅供内部对照。
 \end{table}

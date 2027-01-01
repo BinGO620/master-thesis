@@ -2,9 +2,9 @@
 % 口径：fps_end_to_end / gpu_memory_gb / num_gaussians；只报实测，不做跨方法判效
 \begin{table}[htbp]
 \centering
-\caption{六个公共 BONN 序列上的运行效率（三种子平均）}
+\bicaption{六个公共 BONN 序列上的运行效率}{Runtime efficiency on the six common BONN sequences}
 \label{tab:study2-efficiency}
-\small
+\footnotesize
 \begin{tabular}{@{}lccc@{}}
 \toprule
 方法 & 端到端 FPS & 峰值显存 (GB) & 末态基元数 \\
@@ -22,10 +22,5 @@ RoDyn-SLAM & 1.65 & 0.89 & --- \\
 \bottomrule
 \end{tabular}
 \par\vspace{2pt}
-\raggedright\footnotesize
-端到端 FPS 覆盖完整在线管线（含分段、跟踪、建图、候选准入），不含离线精修与渲染评测。
-显存与基元数只对建立稠密地图的方法有意义，关键点管线记作 ---。
-ORB-SLAM3、NGD-SLAM 与 DynaSLAM 是纯 CPU 的关键点管线，帧率高但地图是稀疏路标，
-与稠密方法不可直接比较，列入本表只为交代同批评测的范围。
-本表与跟踪精度表同批同机，但硬件负载逐次波动，FPS 只作量级参考，不作判据。
+\raggedright\footnotesize 三种子平均。端到端 FPS 覆盖完整在线管线（含分段、跟踪、建图、候选准入），不含离线精修与渲染评测。显存与基元数只对建立稠密地图的方法有意义，关键点管线记作 ---。ORB-SLAM3、NGD-SLAM 与 DynaSLAM 是纯 CPU 的关键点管线，帧率高但地图是稀疏路标，与稠密方法不可直接比较，列入本表只为交代同批评测的范围。本表与跟踪精度表同批同机，但硬件负载逐次波动，FPS 只作量级参考，不作判据。
 \end{table}
