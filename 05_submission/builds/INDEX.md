@@ -73,9 +73,7 @@ PDF 与 DOCX 副本，共 37MB 入库。这些文件能由对应 commit 用 `./b
 若需要某一份，`git log --diff-filter=A -- 05_submission/builds/` 找到对应提交后
 `git show <commit>:05_submission/builds/<文件名> > /tmp/x.pdf` 取出即可。
 
-**DOCX 的特殊性。** pandoc 每次转换的 XML 与时间戳都会变，DOCX **不能**由 PDF 反推。
-但 DOCX 能由 commit 重新跑 `./tools/to_docx.sh` 生成，所以同样不单独存档；
-若某版 DOCX 已交给学校而需要逐字节复现，只能从 git 历史取回。
+**DOCX 已弃用（2027-01-01）。** 用户决定不再维护 docx：`03_main/build/thesis.docx`、`03_main/tools/to_docx.sh` 等导出工具与 `03_main/figures/*.png` 均已删除；历史 DOCX 副本仍在 git 历史里，按需取回。
 
 **与 `midterm-v1` 的关系。** 那个 tag 标的是中期报告的一个版本，与本表的论文版本
 序列独立。

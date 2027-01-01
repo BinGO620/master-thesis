@@ -6,7 +6,6 @@
 #   ./build.sh clean    清掉 build/
 #
 # 中文需要 xelatex 系引擎，这里用 tectonic（会自动下载缺失的宏包与字体）。
-# 若要出 docx 交给学校，见 ./tools/to_docx.sh。
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -20,8 +19,7 @@ fi
 
 mkdir -p build
 # tectonic 的 --outdir 只放产物，源文件仍在当前目录，相对路径不会乱。
-# --keep-intermediates：留 main.aux，to_docx.sh 要从里面读交叉引用的真实编号
-# （pandoc 会把 \ref 静默丢掉，没有 aux 就只能导出「表 」+ 空白）。
+# --keep-intermediates：留 main.aux/main.toc，方便检查交叉引用与目录。
 "$TECTONIC" -X compile --keep-logs --keep-intermediates --outdir build main.tex
 
 if [ -f build/main.log ] && grep -q "^!" build/main.log; then

@@ -16,7 +16,7 @@
 | `chapters/` | 正文章节，一章一文件 |
 | `frontmatter/` | 封面、声明、摘要、参考文献、致谢、附录 |
 | `refs/` | 文献库 `references.bib` + 国标样式 |
-| `figures/` | 图（pdf 排版用，同名 png 供 docx） |
+| `figures/` | 图（pdf 排版用） |
 | `figure_src/` | 图生成器（5 个脚本，覆盖 20 张图中的 10 张） |
 | `tables/` | 第 5 章表生成器产出的独立表文件 |
 
@@ -36,7 +36,6 @@
 ./build.sh clean                # 清理
 
 python3 tools/check_style.py chapters/     # 写作风格自检（标点/套话/句长）
-./tools/to_docx.sh                         # 导出 docx（含质量门）
 ./tools/snapshot.sh "备注"                  # 打 tag thesis-vNNN 并追加 INDEX 一行
 ```
 
@@ -51,4 +50,3 @@ python3 tools/check_style.py chapters/     # 写作风格自检（标点/套话/
 
 - 编译器：`/data/conda_envs/tex/bin/tectonic`（0.17.0，xelatex 系，中文可用）
 - 字体：`~/.fonts/` 已装 SimSun、SimHei、KaiTi 与 Times New Roman，编译自动使用真字体。
-- 导出 docx：`./tools/to_docx.sh`（含质量门：图必须是 PNG、交叉引用不留 `??`、不残留 LaTeX 命令）

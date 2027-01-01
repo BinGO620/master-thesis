@@ -23,7 +23,7 @@
 | 表 | 27 张 |
 | 参考文献 | 77 条，**全部被正文引用**（零僵尸条目） |
 | 编译 | 零 error、零 undefined 引用、**零 overfull box**、bibtex 零 warning |
-| 交付物 | `03_main/build/main.pdf`、`03_main/build/thesis.docx`（质量门通过） |
+| 交付物 | `03_main/build/main.pdf`（DOCX 已弃用：2027-01-01 起不再维护，Pandoc 转换稿已删） |
 | 版本归档 | git tag `thesis-v001`…`thesis-v010` + `05_submission/builds/INDEX.md`（一版一行）。看某版用 `git worktree add /tmp/x thesis-vNNN`，比较两版用 `git diff thesis-vA thesis-vB -- 03_main/` |
 | 进度 | 题目定稿、致谢定稿、附录整理（v006）；目录学术化（v007）；英文扉页与封面字段对齐官方模板、声明合并同页（v008）；题目改为「面向动态场景的三维高斯泼溅 SLAM 地图可靠构建与复用研究」（v010）；2027-01-01 按定稿目录重组全书 + 第 5 章同步论文三 v010 + 第 6 章压成 3 节（v011，95 页）；**2027-01-01 全文压缩至 71 页（v012）**：第 1/2/6 章重写压缩、三条研究内容只删重复段落与讨论/小结复述、删表 1.1（与图 1.1 重复）、图表题注收紧、浮动体与参考文献间距收紧；方法/公式/结果表/结论未删 |
 
@@ -122,7 +122,6 @@ RoGS-SLAM（可靠观测）→ RoGS-Map（地图表示与维护）→ RoGS-Takeo
 
 ```bash
 cd 03_main && ./build.sh          # 大论文 → build/main.pdf
-cd 03_main && ./tools/to_docx.sh  # → build/thesis.docx（含质量门）
 cd 03_main && ./tools/snapshot.sh "备注"          # 打 tag thesis-vNNN + 追加 INDEX 一行
 
 # 论文一 camera-ready
@@ -178,7 +177,7 @@ LaTeX 的 `aux/log/blg/out/toc`、`build/`、`__pycache__`、`figure_src/` 下 m
 | **题目变更流程** | 已定稿为「面向动态场景的三维高斯泼溅 SLAM 地图可靠构建与复用研究」，与开题题目**不同**。中期报告 Word 仍为旧题名，待作者在 Word 中同步栏① 题目、栏③ 变更原因末句与栏⑤ 方向表述；系统改题申请待提交（英文题名：*Research on Reliable Map Construction and Reuse for 3D Gaussian Splatting SLAM in Dynamic Scenes*；5 个关键词不变） |
 | **英文扉页** | 已按官方模板补出整页（`03_main/frontmatter/en_title.tex`，九个段落齐全）。英文题目已按 2026-12-21 新题名改为 *Research on Reliable Map Construction and Reuse for 3D Gaussian Splatting SLAM in Dynamic Scenes* |
 | **封面三个空值** | 分类号、合作导师、答辩时间留空，集中在 `cover.tex` 文件头的 `\newcommand`；填值后中文封面与英文扉页同步生效 |
-| **Word 套模板** | `thesis.docx` 是 pandoc 转换稿，须在 Word 里套官方模板、更新目录、核对公式与图表编号 |
+| **Word 套模板** | 已弃用（2027-01-01）：不再维护 `thesis.docx`，交付只出 `main.pdf`；若学校强制要 Word，用 LaTeX 源另转 |
 | **签名与查重** | 声明页签名、导师签字、正式查重、答辩申请，均属学校流程 |
 | **研究内容三投稿** | 目标 MVA（Machine Vision and Applications）。现行稿 **v010**（2026-12-31，23 页，摘要 247 词，源提交 `89f94b975`，指纹 `7021175a8182`）已可投；投稿件在 `monogs-ours/research/r3_takeover/evidence_data/submission/`；**未投**（待作者在 EM 完成上传与声明） |
 | **附录第二篇署名** | 论文二 CVM 2027 为匿名投稿件，作者列表无法核实，现为「陈彬，苏洁」；若张菁为共同作者需补 |

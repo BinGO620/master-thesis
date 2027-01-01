@@ -103,6 +103,8 @@ GB/T 7714 样式由 `refs/gbt7714-numeric.bst` 负责，不需改 bib 格式。
 
 ### 第 5 步：理顺 to_docx（用户交付用）
 
+> 2027-01-01：用户决定不再维护 docx，导出工具 `tools/to_docx.sh`、`flatten.py`、`check_docx.py`、`make_docx_pngs.py` 已删除，本节仅作历史记录。
+
 `03_main/tools/to_docx.sh` 现有流程需实测一遍：pandoc 转 docx 时公式、图表、
 交叉引用能否保留。目标不是完美还原，而是**给用户一个可复制的基线**——
 用户最终在 Word 里手工排版，工具只需保证文字与图片完整搬过去。
